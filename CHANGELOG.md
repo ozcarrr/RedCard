@@ -3,6 +3,7 @@
 All notable changes to RedCard! are listed here. Challenge solutions live in `docs/spoilers/` and are never described here.
 
 ## [Unreleased]
+- Challenge `weak-password-hashing` (3★): Cracked shin pads.
 - Challenge `hidden-admin-route` (1★): Behind the tunnel.
 - Challenge `jwt-weak-secret` (3★): Forged captain's armband.
 - Challenge `stored-xss-player-bio` (2★): Diving in the box.

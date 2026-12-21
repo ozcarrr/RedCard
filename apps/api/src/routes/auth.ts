@@ -1,4 +1,6 @@
 // POST /api/auth/register, POST /api/auth/login
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { Router } from 'express';
 import type { AppContext } from '../context.ts';
 import { hashPassword, verifyPassword } from '../auth/password.ts';
@@ -9,6 +11,7 @@ import { solve } from '../challenges/engine.ts';
 import { HttpError, badRequest, conflict } from '../http/errors.ts';
 import { body, stringField } from '../http/params.ts';
 import { MANAGER_COLUMNS, managerSelf, type ManagerRow } from './shapes.ts';
+import { SEED_DATA_DIR } from '../paths.ts';
 
 export const STARTING_BUDGET = 100_000_000;
 const USERNAME_RE = /^[A-Za-z0-9_.-]{3,32}$/;
@@ -76,6 +79,44 @@ async function solveEnumeration(db: Queryable, ip: string | undefined, confirmed
     await solve('user-enumeration-login', { ip, confirmed_usernames: confirmed }, db);
   } catch (err) {
     console.error('[auth] could not record user-enumeration-login solve:', (err as Error).message);
+  }
+}
+
+// Detection for `weak-password-hashing`: the seed managers' passwords are only
+// stored as unsalted MD5 (auth/password.ts), so someone who dumped the hashes
+// through `sqli-player-search` can crack them and log in. A successful login as
+// a non-admin seed manager after that dump counts. Self-registered accounts and
+// the admin (random per-install password) never do.
+let seedManagerIds: Map<number, string> | null = null;
+
+/** Non-admin seed managers (id → username) from managers.json; read once, empty on error. */
+function seedManagers(): Map<number, string> {
+  if (seedManagerIds) return seedManagerIds;
+  try {
+    const list = JSON.parse(readFileSync(path.join(SEED_DATA_DIR, 'managers.json'), 'utf8')) as Array<{
+      id: number;
+      username: string;
+      role: string;
+    }>;
+    seedManagerIds = new Map(list.filter((m) => m.role === 'manager').map((m) => [m.id, m.username]));
+  } catch (err) {
+    console.error('[auth] could not read seed managers:', (err as Error).message);
+    seedManagerIds = new Map();
+  }
+  return seedManagerIds;
+}
+
+/** Marks `weak-password-hashing` solved for a cracked seed login; a failure is logged, never surfaced. */
+async function detectCrackedLogin(db: Queryable, row: ManagerRow): Promise<void> {
+  try {
+    if (row.role !== 'manager' || seedManagers().get(row.id) !== row.username) return;
+    const { rows } = await db.query<{ solved: boolean }>(
+      "SELECT solved_at IS NOT NULL AS solved FROM challenges WHERE id = 'sqli-player-search'",
+    );
+    if (!rows[0]?.solved) return;
+    await solve('weak-password-hashing', { manager_id: row.id }, db);
+  } catch (err) {
+    console.error('[auth] could not record weak-password-hashing solve:', (err as Error).message);
   }
 }
 
@@ -160,6 +201,7 @@ export function authRouter(ctx: AppContext): Router {
       if (confirmed) await solveEnumeration(ctx.db, req.ip, confirmed);
       throw new HttpError(401, 'WRONG_PASSWORD', 'Wrong password');
     }
+    await detectCrackedLogin(ctx.db, row);
     const signed = signToken({ id: row.id, username: row.username, role: row.role }, ctx.config.jwtSecret);
     await recordIssuedToken(ctx.db, signed, row.id);
     res.json({ token: signed.token, manager: managerSelf(row) });

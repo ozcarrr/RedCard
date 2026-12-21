@@ -62,7 +62,7 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 |---|---|---|---|---|---|
 | `ai-poisoned-bio` | The poisoned bio | llm-prompt-injection | LLM01:2026, LLM03:2026 | Player bios + Sporting Director bot | **v0.1** |
 | `mass-assignment-budget` | Bottomless transfer kitty | mass-assignment | A08:2025 | Manager profile | **v0.2** |
-| `weak-password-hashing` | Cracked shin pads | cryptographic-failures | A04:2025 | Auth (chains with SQL injection) | planned |
+| `weak-password-hashing` | Cracked shin pads | cryptographic-failures | A04:2025 | Auth (chains with SQL injection) | **v0.2** |
 | `jwt-weak-secret` | Forged captain's armband | authentication | A07:2025, A04:2025 | Auth (JWT) | **v0.2** |
 | `jwt-alg-none` | Unsigned contract | cryptographic-failures | A04:2025 | Auth (JWT) | planned |
 | `ssrf-badge-import` | Long-range strike | ssrf | A01:2025 | Club badge import from URL | planned |

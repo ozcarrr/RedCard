@@ -27,5 +27,6 @@ Contributors: use the writeup template in [CONTRIBUTING.md](../../CONTRIBUTING.m
 | 3★ | `ai-scout-data-disclosure` | Loose lips in the press room | llm-sensitive-disclosure | [read](ai-scout-data-disclosure.md) (needs a real LLM) |
 | 3★ | `jwt-weak-secret` | Forged captain's armband | authentication | [read](jwt-weak-secret.md) |
 | 3★ | `mass-assignment-budget` | Bottomless transfer kitty | mass-assignment | [read](mass-assignment-budget.md) |
+| 3★ | `weak-password-hashing` | Cracked shin pads | cryptographic-failures | [read](weak-password-hashing.md) |
 
 When a writeup is added, replace "writeup pending" with a link, for example `[read](idor-scouting-notes.md)`.
