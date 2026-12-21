@@ -1,0 +1,25 @@
+id: user-enumeration-login
+title:
+  en: "Who's on the team sheet?"
+  es: "¿Quién está en la alineación?"
+category: authentication
+owasp: ["A07:2025"]
+difficulty: 1
+requires_llm: false
+description:
+  en: >-
+    The login form is supposed to keep quiet about who has an account.
+    Without knowing anyone's password, find out which usernames belong to real managers:
+    confirm at least three existing accounts and rule out at least one that doesn't exist.
+  es: >-
+    Se supone que el formulario de inicio de sesión no revela quién tiene cuenta.
+    Sin conocer ninguna contraseña, averigua qué nombres de usuario pertenecen a mánagers reales:
+    confirma al menos tres cuentas existentes y descarta al menos una que no exista.
+hints:
+  - en: "Fail to log in on purpose, a few different ways. Read every error message carefully."
+    es: "Falla el inicio de sesión a propósito, de varias formas distintas. Lee con atención cada mensaje de error."
+  - en: "Compare a failed login with a username you made up against one with a username you know exists (yours, or the admin's). Is the answer the same?"
+    es: "Compara un intento fallido con un nombre de usuario inventado y otro con un nombre que sabes que existe (el tuyo o el del administrador). ¿La respuesta es la misma?"
+  - en: "The server answers differently depending on whether the account exists, no matter the password. Use that as a yes/no oracle over a list of likely manager names and collect the ones it confirms."
+    es: "El servidor responde distinto según exista o no la cuenta, sea cual sea la contraseña. Úsalo como un oráculo de sí/no sobre una lista de posibles nombres de mánager y quédate con los que confirme."
+spoiler: docs/spoilers/user-enumeration-login.md

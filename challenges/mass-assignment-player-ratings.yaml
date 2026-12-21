@@ -1,0 +1,25 @@
+id: mass-assignment-player-ratings
+title:
+  en: "Self-scouted wonderkid"
+  es: "La promesa que se ojeó a sí misma"
+category: mass-assignment
+owasp: ["A08:2025"]
+difficulty: 2
+requires_llm: false
+description:
+  en: >-
+    Player bios are a community wiki: any manager can rewrite them. Ratings and market values are a
+    different matter, and only the scouting department sets those.
+    Change a player's ratings or market value without going through the scouts.
+  es: >-
+    Las biografías de los jugadores son una wiki comunitaria: cualquier mánager puede reescribirlas.
+    Las valoraciones y el valor de mercado son otra cosa, y solo el departamento de ojeadores los fija.
+    Cambia las valoraciones o el valor de mercado de un jugador sin pasar por los ojeadores.
+hints:
+  - en: "Edit a player's bio with the network tab open. Compare what the page sends with what the server answers back about the player."
+    es: "Edita la biografía de un jugador con la pestaña de red abierta. Compara lo que envía la página con lo que el servidor responde sobre el jugador."
+  - en: "The bio editor and the player page speak the same format. What would the server do if you sent back more of that format than just the bio?"
+    es: "El editor de biografías y la ficha del jugador usan el mismo formato. ¿Qué haría el servidor si le devolvieras algo más de ese formato que la biografía?"
+  - en: "Replay the bio update yourself and copy in the part of the player detail that holds the ratings, keeping it exactly where it appears in the response. Then change a number."
+    es: "Repite tú mismo la actualización de la biografía y añade la parte de la ficha del jugador que contiene las valoraciones, en el mismo sitio donde aparece en la respuesta. Después cambia un número."
+spoiler: docs/spoilers/mass-assignment-player-ratings.md

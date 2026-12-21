@@ -4,6 +4,7 @@ import { RequireAuth } from './auth/RequireAuth.tsx';
 import { ChallengesProvider } from './challenges/ChallengesContext.tsx';
 import { Layout } from './components/Layout.tsx';
 import { ToastProvider } from './components/Toasts.tsx';
+import { AdminPage } from './pages/AdminPage.tsx';
 import { ClubDetailPage } from './pages/ClubDetailPage.tsx';
 import { ClubsPage } from './pages/ClubsPage.tsx';
 import { FixturesPage } from './pages/FixturesPage.tsx';
@@ -79,6 +80,15 @@ export function App() {
                   element={
                     <RequireAuth>
                       <ProfilePage />
+                    </RequireAuth>
+                  }
+                />
+                {/* The nav only links here for admins; the API decides who may read the data. */}
+                <Route
+                  path="admin"
+                  element={
+                    <RequireAuth>
+                      <AdminPage />
                     </RequireAuth>
                   }
                 />

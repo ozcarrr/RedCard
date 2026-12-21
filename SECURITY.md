@@ -20,7 +20,7 @@ The challenges are meant to stay inside the app. Several defences exist for that
 - **Host header check.** The API answers only requests addressed to `127.0.0.1`, `localhost` or `[::1]` and returns `421` otherwise, so a malicious web page can't use DNS rebinding to drive the app from your browser.
 - **Unprivileged database role.** The app connects as `redcard`, which is not a PostgreSQL superuser. SQL injection reaches the app's own tables, not `COPY … TO PROGRAM`, server files or new roles. Queries time out after 5 seconds.
 - **Hardened containers.** The app runs as the unprivileged `node` user with all capabilities dropped and `no-new-privileges`, with no Docker socket and no host mounts. No container restarts on its own.
-- **No shared JWT secret.** Unless you set `JWT_SECRET`, each server start uses a fresh random secret.
+- **Set a strong JWT secret for real use.** Tokens are signed with `JWT_SECRET`; left empty or `change-me`, the server falls back to a fixed, guessable built-in secret (fine for a throwaway local instance, but it is a deliberate weakness — the `jwt-weak-secret` challenge). Set a long random `JWT_SECRET` to turn it off.
 
 ## What to report
 

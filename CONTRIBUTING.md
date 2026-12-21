@@ -126,7 +126,8 @@ Example: `ai-poisoned-bio` (`apps/api/test/director.test.ts`, `docs/spoilers/ai-
 - [ ] Exploit test in `apps/api/test/exploits/<id>.test.ts`, passing with `npm test`
 - [ ] AI challenges: `requires_llm: true`, deterministic tests with fixed-script fakes (or a real-LLM-only note in the writeup), graceful behaviour when the LLM is disabled
 - [ ] Spoiler writeup `docs/spoilers/<id>.md` and a row in `docs/spoilers/README.md`
-- [ ] ROADMAP status updated
+- [ ] ROADMAP status updated and a line added under `[Unreleased]` in CHANGELOG.md
+- [ ] CI is green (it runs every exploit test)
 - [ ] Solved by hand on a fresh `docker compose up --build`; unsolved again after `db:reset`
 - [ ] No other part of the app made vulnerable by accident
 - [ ] No API keys, real personal data or real player names in the diff

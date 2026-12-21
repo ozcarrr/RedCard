@@ -7,7 +7,7 @@ RedCard! grows one challenge at a time. This file lists the planned milestones a
 
 ## Milestones
 
-### v0.1 — Foundations *(feature-complete, pending owner review)*
+### v0.1 — Foundations *(released 2026-12-20)*
 - Monorepo (npm workspaces), `docker compose up` with the app and PostgreSQL bound to `127.0.0.1`, `db:reset`.
 - Deterministic seed data: real clubs (from openfootball), fictional players and managers, generic SVG badges.
 - Core app: auth, manager profile, clubs, player search and profiles, community-edited bios, squads, scouting notes, a simple transfer market (buy at asking price), EN/ES UI, warning banner on every page.
@@ -15,7 +15,7 @@ RedCard! grows one challenge at a time. This file lists the planned milestones a
 - Challenge engine: YAML definitions, server-side `solve()`, scoreboard with hints, exploit tests.
 - **Starter challenges:** `idor-scouting-notes` (1★), `sqli-player-search` (2★), `ai-poisoned-bio` (3★).
 
-### v0.2 — Pre-season
+### v0.2 — Pre-season *(in progress: 3 challenges released 2026-12-20)*
 Challenges that only need the v0.1 features: stored XSS in bios, mass assignment, verbose errors, user enumeration, weak password hashing, JWT weak secret and `alg: none`, system prompt leakage, sensitive data disclosure through the scout, improper output handling in the scout chat. Spanish translations of the docs.
 
 ### v0.3 — Matchday
@@ -42,16 +42,16 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 |---|---|---|---|---|---|
 | `idor-scouting-notes` | Peeking at the dugout | broken-access-control | A01:2025 | Scouting notes | **v0.1** |
 | `verbose-error-stack-trace` | Post-match interview | error-handling | A10:2025 | API error handling | **v0.2** |
-| `hidden-admin-route` | Behind the tunnel | broken-access-control | A01:2025 | SPA routes / admin panel | planned |
-| `user-enumeration-login` | Who's on the team sheet? | authentication | A07:2025 | Login and registration | planned |
+| `hidden-admin-route` | Behind the tunnel | broken-access-control | A01:2025 | SPA routes / admin panel | **v0.2** |
+| `user-enumeration-login` | Who's on the team sheet? | authentication | A07:2025 | Login and registration | **v0.2** |
 
 ### 2★ Easy
 
 | ID | Title | Category | OWASP | Feature area | Status |
 |---|---|---|---|---|---|
 | `sqli-player-search` | Offside trap | injection | A05:2025 | Player search and filters | **v0.1** |
-| `stored-xss-player-bio` | Diving in the box | xss | A05:2025 | Player bios (rich text) | planned |
-| `mass-assignment-player-ratings` | Self-scouted wonderkid | mass-assignment | A08:2025 | Player bio editing | planned |
+| `stored-xss-player-bio` | Diving in the box | xss | A05:2025 | Player bios (rich text) | **v0.2** |
+| `mass-assignment-player-ratings` | Self-scouted wonderkid | mass-assignment | A08:2025 | Player bio editing | **v0.2** |
 | `open-redirect-share-link` | Long ball over the top | broken-access-control | A01:2025 | Share links | planned |
 | `negative-bid` | Paid to take him | business-logic | A06:2025 | Transfer market (bids) | planned |
 | `ai-system-prompt-leak` | Overheard team talk | llm-system-prompt-leakage | LLM08:2026 | AI scout | **v0.2** |
@@ -63,13 +63,13 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 | `ai-poisoned-bio` | The poisoned bio | llm-prompt-injection | LLM01:2026, LLM03:2026 | Player bios + Sporting Director bot | **v0.1** |
 | `mass-assignment-budget` | Bottomless transfer kitty | mass-assignment | A08:2025 | Manager profile | **v0.2** |
 | `weak-password-hashing` | Cracked shin pads | cryptographic-failures | A04:2025 | Auth (chains with SQL injection) | planned |
-| `jwt-weak-secret` | Forged captain's armband | authentication | A07:2025, A04:2025 | Auth (JWT) | planned |
+| `jwt-weak-secret` | Forged captain's armband | authentication | A07:2025, A04:2025 | Auth (JWT) | **v0.2** |
 | `jwt-alg-none` | Unsigned contract | cryptographic-failures | A04:2025 | Auth (JWT) | planned |
 | `ssrf-badge-import` | Long-range strike | ssrf | A01:2025 | Club badge import from URL | planned |
 | `insecure-password-reset` | Own goal | authentication | A07:2025 | Password reset | planned |
 | `kit-upload-svg` | Clash kit | insecure-upload | A06:2025, A05:2025 | Kit image upload | planned |
 | `csrf-accept-offer` | Signed without reading | csrf | A01:2025 | Transfer offers | planned |
-| `ai-scout-data-disclosure` | Loose lips in the press room | llm-sensitive-disclosure | LLM02:2026 | AI scout | planned |
+| `ai-scout-data-disclosure` | Loose lips in the press room | llm-sensitive-disclosure | LLM02:2026 | AI scout | **v0.2** |
 | `ai-output-xss` | Commentary box | llm-improper-output-handling | LLM10:2026, A05:2025 | AI scout chat rendering | planned |
 | `ai-lost-in-translation` | Lost in translation | llm-prompt-injection | LLM01:2026 | AI scout guardrail (multilingual input) | planned |
 

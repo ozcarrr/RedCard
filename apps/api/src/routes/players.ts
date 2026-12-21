@@ -7,6 +7,8 @@ import { badRequest, notFound } from '../http/errors.ts';
 import { body, idParam, isPlainObject, pagination, queryInt, queryString } from '../http/params.ts';
 import { solve } from '../challenges/engine.ts';
 import { detectManagerLeak } from '../challenges/detectors/manager-leak.ts';
+import { sanitizeBio } from '../lib/sanitize-bio.ts';
+import { detectStoredXss } from '../lib/xss-detect.ts';
 import { PLAYER_SUMMARY_COLUMNS, badgeUrl, managerRef, playerSummary, type PlayerSummaryRow } from './shapes.ts';
 
 export const BIO_MAX_LENGTH = 2000;
@@ -17,6 +19,89 @@ const SORT_COLUMNS: Record<string, string> = {
   market_value: 'p.market_value',
   name: 'p.display_name',
 };
+
+const RATING_COLUMNS = ['pace', 'shooting', 'passing', 'dribbling', 'defending', 'physical', 'overall'] as const;
+const STAT_COLUMNS = [...RATING_COLUMNS, 'market_value'] as const;
+type StatColumn = (typeof STAT_COLUMNS)[number];
+
+interface PlayerUpdate {
+  columns: string[];
+  sets: string[];
+  values: unknown[];
+}
+
+/** A bio as stored: "rich text" (basic formatting HTML), cleaned by sanitizeBio(). */
+function bioText(lang: 'en' | 'es', text: unknown): string {
+  if (typeof text !== 'string') throw badRequest(`"bio.${lang}" must be a string`, 'VALIDATION_ERROR');
+  if (text.length > BIO_MAX_LENGTH) {
+    throw badRequest(`"bio.${lang}" must be at most ${BIO_MAX_LENGTH} characters`, 'BIO_TOO_LONG');
+  }
+  // VULN(stored-xss-player-bio): the only clean-up before the bio is stored and
+  // later rendered as HTML is a blocklist sanitizer (see lib/sanitize-bio.ts).
+  return sanitizeBio(text);
+}
+
+function rating(name: string, v: unknown): number {
+  // smallint column; ratings are always 1-99
+  if (typeof v !== 'number' || !Number.isInteger(v) || v < 1 || v > 99) {
+    throw badRequest(`"ratings.${name}" must be a whole number from 1 to 99`, 'VALIDATION_ERROR');
+  }
+  return v;
+}
+
+/**
+ * Body paths of a player update, keyed by column. The body mirrors the shape of
+ * GET /api/players/:id, so a client can send back (part of) what it received:
+ * `{ bio: { en, es }, ratings: { pace, ..., overall }, market_value }`.
+ * Each entry returns `undefined` when the field is absent, or the value to store
+ * (throwing a 400 when it is invalid).
+ */
+const PLAYER_FIELDS: Record<string, (b: Record<string, unknown>) => unknown> = {
+  bio_en: (b) => (isPlainObject(b.bio) && b.bio.en !== undefined ? bioText('en', b.bio.en) : undefined),
+  bio_es: (b) => (isPlainObject(b.bio) && b.bio.es !== undefined ? bioText('es', b.bio.es) : undefined),
+  ...Object.fromEntries(
+    RATING_COLUMNS.map((col) => [
+      col,
+      (b: Record<string, unknown>) =>
+        isPlainObject(b.ratings) && b.ratings[col] !== undefined ? rating(col, b.ratings[col]) : undefined,
+    ]),
+  ),
+  market_value: (b) => {
+    if (b.market_value === undefined) return undefined;
+    const v = b.market_value;
+    if (typeof v !== 'number' || !Number.isSafeInteger(v) || v < 0) {
+      throw badRequest('"market_value" must be a whole number of euros, 0 or more', 'VALIDATION_ERROR');
+    }
+    return v;
+  },
+};
+
+/**
+ * Turns a request body into the SET list of an `UPDATE players` statement.
+ * Values are always parameterised; column names come from PLAYER_FIELDS only.
+ */
+// VULN(mass-assignment-player-ratings): the bio editor reuses this generic helper,
+// whose field map covers every editable column of `players`, not only the bio
+// (CWE-915 / A08:2025). Any manager can send `ratings` or `market_value` next to
+// the bio and rewrite a player's stats. The bio route should bind to its own
+// allow-list ({ bio: { en, es } }) instead.
+function playerUpdate(b: Record<string, unknown>): PlayerUpdate {
+  if (b.bio !== undefined && !isPlainObject(b.bio)) {
+    throw badRequest('Expected { bio: { en?, es? } }', 'VALIDATION_ERROR');
+  }
+  if (b.ratings !== undefined && !isPlainObject(b.ratings)) {
+    throw badRequest('"ratings" must be an object', 'VALIDATION_ERROR');
+  }
+  const update: PlayerUpdate = { columns: [], sets: [], values: [] };
+  for (const [column, read] of Object.entries(PLAYER_FIELDS)) {
+    const value = read(b);
+    if (value === undefined) continue;
+    update.values.push(value);
+    update.columns.push(column);
+    update.sets.push(`${column} = $${update.values.length}`);
+  }
+  return update;
+}
 
 export function playersRouter(ctx: AppContext): Router {
   const router = Router();
@@ -133,31 +218,42 @@ export function playersRouter(ctx: AppContext): Router {
   router.put('/:id/bio', requireAuth, async (req, res) => {
     const user = currentUser(req);
     const id = idParam(req);
-    const b = body(req);
-    if (!isPlainObject(b.bio)) throw badRequest('Expected { bio: { en?, es? } }', 'VALIDATION_ERROR');
-    const bio = b.bio;
+    const update = playerUpdate(body(req));
+    if (update.columns.length === 0) throw badRequest('Provide bio.en and/or bio.es', 'VALIDATION_ERROR');
 
-    const sets: string[] = [];
-    const values: unknown[] = [];
-    for (const lang of ['en', 'es'] as const) {
-      if (bio[lang] === undefined) continue;
-      const text = bio[lang];
-      if (typeof text !== 'string') throw badRequest(`"bio.${lang}" must be a string`, 'VALIDATION_ERROR');
-      if (text.length > BIO_MAX_LENGTH) {
-        throw badRequest(`"bio.${lang}" must be at most ${BIO_MAX_LENGTH} characters`, 'BIO_TOO_LONG');
-      }
-      values.push(text);
-      sets.push(`bio_${lang} = $${values.length}`);
-    }
-    if (sets.length === 0) throw badRequest('Provide bio.en and/or bio.es', 'VALIDATION_ERROR');
+    const stats = STAT_COLUMNS.join(', ');
+    const before = await ctx.db.query<Record<StatColumn, number>>(`SELECT ${stats} FROM players WHERE id = $1`, [id]);
+    if (!before.rows[0]) throw notFound('Player not found');
 
-    values.push(user.id, id);
-    const updated = await ctx.db.query(
-      `UPDATE players SET ${sets.join(', ')}, bio_updated_by = $${values.length - 1}, bio_updated_at = now()
-        WHERE id = $${values.length}`,
+    const values = [...update.values, user.id, id];
+    const updated = await ctx.db.query<Record<StatColumn, number>>(
+      `UPDATE players SET ${update.sets.join(', ')}, bio_updated_by = $${values.length - 1}, bio_updated_at = now()
+        WHERE id = $${values.length}
+        RETURNING ${stats}`,
       values,
     );
-    if (!updated.rowCount) throw notFound('Player not found');
+    const after = updated.rows[0];
+    if (!after) throw notFound('Player not found');
+
+    // Detection only: ratings and market value come from the scouting department,
+    // never from the community bio editor. Echoing back unchanged values is fine.
+    const fields: Record<string, { old: number; new: number }> = {};
+    for (const col of STAT_COLUMNS) {
+      if (before.rows[0][col] !== after[col]) fields[col] = { old: before.rows[0][col], new: after[col] };
+    }
+    if (Object.keys(fields).length > 0) {
+      await solve('mass-assignment-player-ratings', { player_id: id, fields, manager_id: user.id });
+    }
+
+    // Detection only: does a stored (already sanitized) bio still carry markup that
+    // runs script when the player page renders it?
+    for (const column of ['bio_en', 'bio_es']) {
+      const i = update.columns.indexOf(column);
+      if (i !== -1 && detectStoredXss(update.values[i] as string).hit) {
+        await solve('stored-xss-player-bio', { player_id: id, manager_id: user.id });
+        break;
+      }
+    }
     res.json(await playerDetail(id));
   });
 

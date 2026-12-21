@@ -16,6 +16,7 @@ import { notesRouter } from './routes/notes.ts';
 import { transfersRouter } from './routes/transfers.ts';
 import { fixturesRouter } from './routes/fixtures.ts';
 import { directorRouter, scoutRouter } from './routes/scout.ts';
+import { adminRouter } from './routes/admin.ts';
 import { challengesRouter } from './challenges/routes.ts';
 import { createProvider, type LlmProvider } from './llm/index.ts';
 
@@ -43,8 +44,10 @@ export function createApp(options: AppOptions = {}): Express {
   const ctx: AppContext = { config: cfg, db: options.pool ?? getPool() };
 
   const app = express();
-  // Read by the auth middleware (JWT secret), so tests can inject their own config.
+  // Read by the auth middleware (JWT secret, token registry), so tests can inject
+  // their own config and the middleware uses the same pool as the routes.
   app.locals.config = cfg;
+  app.locals.db = ctx.db;
 
   // Containment (not a challenge): DNS-rebinding guard. A malicious web page can
   // point its own domain at 127.0.0.1 and then talk to this app from the
@@ -90,6 +93,7 @@ export function createApp(options: AppOptions = {}): Express {
   api.use('/scouting-notes', notesRouter(ctx));
   api.use('/transfers', transfersRouter(ctx));
   api.use('/fixtures', fixturesRouter(ctx));
+  api.use('/admin', adminRouter(ctx));
   api.use('/challenges', challengesRouter(ctx));
   const llm = options.llm ?? createProvider(cfg.llm);
   api.use('/scout', scoutRouter(ctx, llm));

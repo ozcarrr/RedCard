@@ -70,6 +70,13 @@ export function Layout() {
                     </NavLink>
                   </li>
                 ))}
+              {user?.role === 'admin' && (
+                <li>
+                  <NavLink to="/admin" className={navClass}>
+                    {t('admin.nav')}
+                  </NavLink>
+                </li>
+              )}
               <li>
                 <NavLink to="/score-board" className={navClass}>
                   {t('nav.scoreBoard')}

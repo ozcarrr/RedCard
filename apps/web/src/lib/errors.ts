@@ -9,6 +9,8 @@ const TRANSLATED_CODES: Record<string, string> = {
   LLM_ERROR: 'errors.llmError',
   NOT_IMPLEMENTED: 'errors.notImplemented',
   INVALID_CREDENTIALS: 'errors.codes.INVALID_CREDENTIALS',
+  USER_NOT_FOUND: 'errors.codes.USER_NOT_FOUND',
+  WRONG_PASSWORD: 'errors.codes.WRONG_PASSWORD',
   ACCOUNT_EXISTS: 'errors.codes.ACCOUNT_EXISTS',
   INSUFFICIENT_FUNDS: 'errors.codes.INSUFFICIENT_FUNDS',
   SQUAD_FULL: 'errors.codes.SQUAD_FULL',

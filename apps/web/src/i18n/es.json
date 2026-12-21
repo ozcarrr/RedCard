@@ -57,6 +57,8 @@
     "unknown": "Algo ha salido mal.",
     "codes": {
       "INVALID_CREDENTIALS": "Usuario o contraseña incorrectos.",
+      "USER_NOT_FOUND": "No hay ningún mánager con ese nombre de usuario.",
+      "WRONG_PASSWORD": "Contraseña incorrecta.",
       "ACCOUNT_EXISTS": "Ese nombre de usuario o correo ya está en uso.",
       "INSUFFICIENT_FUNDS": "Tu presupuesto no alcanza para este fichaje.",
       "SQUAD_FULL": "Tu plantilla está completa (15 jugadores). Libera o vende a alguien primero.",
@@ -192,7 +194,7 @@
     "lastEditedBy": "Última edición de {{name}} · {{date}}",
     "originalBio": "Biografía original (sin ediciones de la comunidad).",
     "editBio": "Editar la biografía",
-    "editBioHelp": "Las biografías son una wiki de la comunidad: cualquier mánager con sesión iniciada puede editarlas. Texto plano, hasta 2000 caracteres por idioma.",
+    "editBioHelp": "Las biografías son una wiki de la comunidad: cualquier mánager con sesión iniciada puede editarlas. Se admite formato HTML básico (negrita, cursiva, párrafos, listas y enlaces), hasta 2000 caracteres por idioma.",
     "bioEn": "Biografía (inglés)",
     "bioEs": "Biografía (español)",
     "saveBio": "Guardar biografía",
@@ -429,6 +431,23 @@
     "favouriteClub": "Club favorito",
     "noClub": "— Ninguno —",
     "saved": "Perfil guardado."
+  },
+  "admin": {
+    "nav": "Admin",
+    "title": "Operaciones del club",
+    "intro": "Vista interna de toda la liga de RedCard!",
+    "managers": "Mánagers",
+    "players": "Jugadores",
+    "openListings": "Fichajes abiertos",
+    "totalBudget": "Presupuesto total",
+    "challengesSolved": "Retos superados",
+    "challengesOf": "{{solved}} / {{total}}",
+    "recentRegistrations": "Últimos registros",
+    "noRegistrations": "Todavía no se ha registrado nadie.",
+    "id": "ID",
+    "username": "Usuario",
+    "displayName": "Nombre visible",
+    "registered": "Registro"
   },
   "notFound": {
     "title": "404 — Fuera del campo",

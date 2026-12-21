@@ -1,0 +1,66 @@
+# CI for RedCard! — Deliberately Vulnerable Football App.
+# Runs the full test suite (including every challenge's exploit test) so refactors
+# never "fix" a planted vulnerability by accident, plus typecheck, the i18n check
+# and a Docker build. No LLM key is used: AI challenges are tested with fixed-script fakes.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        # CI-only, throwaway database. The superuser here never ships anywhere.
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: redcard
+          POSTGRES_PASSWORD: redcard
+          POSTGRES_DB: redcard
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U redcard -d redcard"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://redcard:redcard@127.0.0.1:5432/redcard_test
+      DATABASE_URL: postgres://redcard:redcard@127.0.0.1:5432/redcard
+      LLM_PROVIDER: disabled
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Seed data is valid and deterministic
+        run: npm run validate -w @redcard/seed
+      - run: npm run typecheck
+      - name: Tests (incl. exploit tests and i18n parity)
+        run: npm test
+      - run: npm run build
+
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build images
+        run: docker compose build

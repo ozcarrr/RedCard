@@ -40,7 +40,7 @@ The first start creates the schema and loads the seed data automatically. Later 
 
 **Admin account.** The `admin` password is not in the repo: a random one is generated when the seed is loaded, and it is not printed. Getting admin access is part of the game. To choose it yourself (for example while developing), set `REDCARD_ADMIN_PASSWORD` in `.env` before the first start or before `db:reset`.
 
-**Logins reset on restart.** Unless you set `JWT_SECRET` in `.env`, the server signs logins with a random secret generated at every start, so you have to log in again after a restart.
+**Logins survive restarts.** The server signs logins with `JWT_SECRET`, or a fixed built-in default if you leave it unset, so your session keeps working after a restart. Set a long random `JWT_SECRET` for anything beyond a throwaway local instance — the built-in default is weak on purpose.
 
 ### Resetting
 

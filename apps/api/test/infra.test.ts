@@ -44,14 +44,19 @@ describe('Host header guard (DNS rebinding)', () => {
 });
 
 describe('JWT secret fallback', () => {
-  it('generates one random per-process secret when JWT_SECRET is empty or the placeholder', () => {
+  // VULN(jwt-weak-secret): when JWT_SECRET is empty/unset/change-me the server
+  // signs with a fixed, guessable built-in secret (same value across restarts),
+  // which is the `jwt-weak-secret` challenge.
+  it('falls back to the weak built-in secret when JWT_SECRET is empty or the placeholder', () => {
     const a = loadConfig({});
     const b = loadConfig({ JWT_SECRET: 'change-me' });
     const c = loadConfig({ JWT_SECRET: '   ' });
-    expect(a.jwtSecret).toMatch(/^[0-9a-f]{64}$/);
+    expect(a.jwtSecret).toBe('football');
     expect(a.jwtSecretGenerated).toBe(true);
     expect(b.jwtSecret).toBe(a.jwtSecret);
+    expect(b.jwtSecretGenerated).toBe(true);
     expect(c.jwtSecret).toBe(a.jwtSecret);
+    expect(c.jwtSecretGenerated).toBe(true);
     expect(a.jwtSecret).not.toBe('change-me');
   });
 

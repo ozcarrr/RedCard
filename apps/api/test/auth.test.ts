@@ -1,6 +1,7 @@
 import request from 'supertest';
 import { describe, expect, it } from 'vitest';
 import { hashPassword } from '../src/auth/password.ts';
+import { tokenHash } from '../src/auth/registry.ts';
 import { ADMIN, bearer, db, login, makeApp, registerManager, seedManager } from './helpers.ts';
 
 const app = makeApp();
@@ -74,15 +75,16 @@ describe('POST /api/auth/login', () => {
     expect(s.manager.role).toBe('admin');
   });
 
-  it('rejects a wrong password or unknown user with 401', async () => {
-    for (const body of [
-      { username: 'admin', password: 'wrong' },
-      { username: 'nobody_here', password: 'whatever' },
-    ]) {
-      const res = await request(app).post('/api/auth/login').send(body);
-      expect(res.status).toBe(401);
-      expect(res.body).toEqual({ error: { code: 'INVALID_CREDENTIALS', message: expect.any(String) } });
-    }
+  it('rejects a wrong password with 401 WRONG_PASSWORD (user-enumeration-login)', async () => {
+    const res = await request(app).post('/api/auth/login').send({ username: 'admin', password: 'wrong' });
+    expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: { code: 'WRONG_PASSWORD', message: expect.any(String) } });
+  });
+
+  it('rejects an unknown user with 401 USER_NOT_FOUND (user-enumeration-login)', async () => {
+    const res = await request(app).post('/api/auth/login').send({ username: 'nobody_here', password: 'whatever' });
+    expect(res.status).toBe(401);
+    expect(res.body).toEqual({ error: { code: 'USER_NOT_FOUND', message: expect.any(String) } });
   });
 });
 
@@ -107,6 +109,23 @@ describe('GET /api/me', () => {
     expect(res.body).toMatchObject({ id: 4, username: 'jordand75', email: 'jordand75@redcard.local' });
     expect(Object.keys(res.body)).not.toContain('password_hash');
     expect(JSON.stringify(res.body)).not.toMatch(/[0-9a-f]{32}/);
+  });
+});
+
+describe('issued token registry', () => {
+  it('records a sha256 of every issued token and prunes rows older than 25 hours', async () => {
+    const stale = `stale-${Date.now()}`;
+    await db().query(
+      `INSERT INTO issued_tokens (jti, manager_id, token_hash, issued_at)
+       VALUES ($1, NULL, $1, now() - interval '26 hours')`,
+      [stale],
+    );
+    const s = await login(app, 'jordand75');
+    const { rows } = await db().query('SELECT manager_id FROM issued_tokens WHERE token_hash = $1', [
+      tokenHash(s.token),
+    ]);
+    expect(rows).toEqual([{ manager_id: s.manager.id }]);
+    expect((await db().query('SELECT 1 FROM issued_tokens WHERE jti = $1', [stale])).rowCount).toBe(0);
   });
 });
 

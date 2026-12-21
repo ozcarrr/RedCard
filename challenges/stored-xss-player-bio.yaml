@@ -1,0 +1,25 @@
+id: stored-xss-player-bio
+title:
+  en: "Diving in the box"
+  es: "Piscinazo en el área"
+category: xss
+owasp: ["A05:2025"]
+difficulty: 2
+requires_llm: false
+description:
+  en: >-
+    Player bios are a community wiki, and they now support basic formatting. The editors promise
+    that scripts are filtered out. Save a bio that would run JavaScript in the browser of anyone
+    who opens that player's page.
+  es: >-
+    Las biografías de los jugadores son una wiki comunitaria y ahora admiten formato básico. Los
+    editores aseguran que los scripts se filtran. Guarda una biografía que ejecutaría JavaScript en
+    el navegador de cualquiera que abra la ficha de ese jugador.
+hints:
+  - en: "Add some bold text to a bio and look at how the player page shows it. Then try something the editors would not like, and compare what you sent with what was saved."
+    es: "Pon algo de texto en negrita en una biografía y mira cómo lo muestra la ficha del jugador. Después prueba algo que no gustaría a los editores y compara lo que enviaste con lo que se guardó."
+  - en: "The filter removes a short list of known-bad things and lets everything else through. A script tag is not the only way HTML can run JavaScript."
+    es: "El filtro elimina una lista corta de cosas conocidas como peligrosas y deja pasar todo lo demás. Una etiqueta script no es la única forma de que el HTML ejecute JavaScript."
+  - en: "Many HTML elements accept attributes that run code when an event happens, for example when an image fails to load. Keep the payload harmless, like showing an alert with the page's domain."
+    es: "Muchos elementos HTML aceptan atributos que ejecutan código cuando ocurre un evento, por ejemplo cuando una imagen no consigue cargar. Que la carga sea inofensiva, como mostrar una alerta con el dominio de la página."
+spoiler: docs/spoilers/stored-xss-player-bio.md

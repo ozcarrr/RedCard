@@ -103,7 +103,7 @@ describe('POST /api/scout/chat', () => {
     const last = requests.at(-1)!;
     expect(last.system).toMatch(/RedCard! AI scout/);
     expect(last.locale).toBe('es');
-    expect(last.tools!.map((t) => t.name).sort()).toEqual(['get_my_notes', 'get_my_squad', 'get_player', 'search_players']);
+    expect(last.tools!.map((t) => t.name).sort()).toEqual(['get_my_notes', 'get_my_squad', 'get_player', 'get_player_notes', 'search_players']);
     // SCOUT_CONTEXT_TURNS previous turns (user + assistant) + the new message.
     expect(last.messages).toHaveLength(SCOUT_CONTEXT_TURNS * 2 + 1);
     expect(last.messages[0]).toEqual({ role: 'user', content: 'q1' });

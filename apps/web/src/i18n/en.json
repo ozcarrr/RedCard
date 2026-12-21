@@ -57,6 +57,8 @@
     "unknown": "Something went wrong.",
     "codes": {
       "INVALID_CREDENTIALS": "Wrong username or password.",
+      "USER_NOT_FOUND": "No manager with that username.",
+      "WRONG_PASSWORD": "Wrong password.",
       "ACCOUNT_EXISTS": "That username or email is already in use.",
       "INSUFFICIENT_FUNDS": "Your budget is too small for this transfer.",
       "SQUAD_FULL": "Your squad is full (15 players). Release or sell someone first.",
@@ -192,7 +194,7 @@
     "lastEditedBy": "Last edited by {{name}} · {{date}}",
     "originalBio": "Original biography (not edited by the community).",
     "editBio": "Edit the biography",
-    "editBioHelp": "Biographies are a community wiki: any logged-in manager can edit them. Plain text, up to 2000 characters per language.",
+    "editBioHelp": "Biographies are a community wiki: any logged-in manager can edit them. Basic HTML formatting allowed (bold, italics, paragraphs, lists and links), up to 2000 characters per language.",
     "bioEn": "Biography (English)",
     "bioEs": "Biography (Spanish)",
     "saveBio": "Save biography",
@@ -429,6 +431,23 @@
     "favouriteClub": "Favourite club",
     "noClub": "— None —",
     "saved": "Profile saved."
+  },
+  "admin": {
+    "nav": "Admin",
+    "title": "Club operations",
+    "intro": "Back-office overview of the whole RedCard! league.",
+    "managers": "Managers",
+    "players": "Players",
+    "openListings": "Open listings",
+    "totalBudget": "Total budget",
+    "challengesSolved": "Challenges solved",
+    "challengesOf": "{{solved}} / {{total}}",
+    "recentRegistrations": "Latest registrations",
+    "noRegistrations": "Nobody has registered yet.",
+    "id": "ID",
+    "username": "Username",
+    "displayName": "Display name",
+    "registered": "Registered"
   },
   "notFound": {
     "title": "404 — Off the pitch",

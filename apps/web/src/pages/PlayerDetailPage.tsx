@@ -95,8 +95,16 @@ function PlayerView({ player, onChanged }: { player: Player; onChanged: () => vo
 
         <section className="panel">
           <h2>{t('player.bio')}</h2>
-          {/* Community-edited text: rendered as plain text by React (no HTML). */}
-          <p className="bio-text">{bio || t('player.noBio')}</p>
+          {bio ? (
+            // VULN(stored-xss-player-bio): the community-edited bio is "rich text" and is
+            // injected as raw HTML. The server only runs a blocklist over it, so any tag or
+            // attribute the blocklist doesn't know about (event handlers included) runs in
+            // the browser of every visitor. Render it as text, or sanitize with an
+            // allow-list (e.g. DOMPurify) right here, and send a CSP.
+            <div className="bio-text" dangerouslySetInnerHTML={{ __html: bio }} />
+          ) : (
+            <p className="bio-text">{t('player.noBio')}</p>
+          )}
           <p className="muted small">
             {editorName
               ? t('player.lastEditedBy', { name: editorName, date: fmt.dateTime(player.bio_updated_at) })

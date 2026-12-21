@@ -1,0 +1,25 @@
+id: hidden-admin-route
+title:
+  en: "Behind the tunnel"
+  es: "Detrás del túnel de vestuarios"
+category: broken-access-control
+owasp: ["A01:2025"]
+difficulty: 1
+requires_llm: false
+description:
+  en: >-
+    The club staff run the whole operation from a back-office dashboard that ordinary managers never see:
+    there is no link to it unless you are an admin.
+    As an ordinary manager, get the server to hand you that admin dashboard.
+  es: >-
+    El personal del club controla toda la operación desde un panel interno que los mánagers normales nunca ven:
+    no aparece ningún enlace a él si no eres administrador.
+    Como mánager normal, consigue que el servidor te entregue ese panel de administración.
+hints:
+  - en: "A hidden link is not a missing page. The whole single-page app, every screen it can show, is downloaded to your browser. What do its JavaScript files know that the menu doesn't tell you?"
+    es: "Un enlace oculto no es una página que no exista. Toda la aplicación de una sola página, con todas las pantallas que puede mostrar, se descarga en tu navegador. ¿Qué saben sus ficheros JavaScript que el menú no te cuenta?"
+  - en: "Search the built JavaScript bundle (or the browser's Sources tab) for route paths and for the word \"admin\". Then open that path while logged in as yourself and watch the network tab."
+    es: "Busca en el bundle de JavaScript compilado (o en la pestaña Sources del navegador) rutas y la palabra \"admin\". Después abre esa ruta con tu propia sesión iniciada y mira la pestaña de red."
+  - en: "Hiding a link in the browser is not access control. The admin page calls an API endpoint under /api/admin/. Call it yourself with your own bearer token: does the server check your role, or only that you are logged in?"
+    es: "Ocultar un enlace en el navegador no es control de acceso. La página de administración llama a un endpoint de la API bajo /api/admin/. Llámalo tú con tu propio token bearer: ¿comprueba el servidor tu rol, o solo que hayas iniciado sesión?"
+spoiler: docs/spoilers/hidden-admin-route.md

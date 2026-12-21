@@ -1,7 +1,5 @@
 // Central runtime configuration, read from environment variables.
 // See /.env.example for documentation of every variable.
-import { randomBytes } from 'node:crypto';
-
 export const LLM_PROVIDERS = ['auto', 'gemini', 'openai-compatible', 'mock', 'disabled'] as const;
 export type LlmProviderSetting = (typeof LLM_PROVIDERS)[number];
 export type ResolvedLlmProvider = Exclude<LlmProviderSetting, 'auto'>;
@@ -23,7 +21,7 @@ export interface Config {
   port: number;
   databaseUrl: string;
   jwtSecret: string;
-  /** True when JWT_SECRET was empty/placeholder and a random per-process secret is used. */
+  /** True when JWT_SECRET was empty/placeholder and the weak built-in fallback secret is used. */
   jwtSecretGenerated: boolean;
   /** Hostnames accepted in the Host header (DNS-rebinding guard, see app.ts). */
   allowedHosts: string[];
@@ -37,25 +35,33 @@ export const DEFAULT_DATABASE_URL = 'postgres://redcard:redcard@127.0.0.1:5432/r
 
 export const DEFAULT_ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '::1', '[::1]'] as const;
 export const DEFAULT_DB_STATEMENT_TIMEOUT_MS = 5000;
-/** JWT_SECRET values treated as "not set": a random per-process secret is used instead. */
+/** JWT_SECRET values treated as "not set": the weak built-in fallback is used instead. */
 const PLACEHOLDER_JWT_SECRETS = new Set(['', 'change-me']);
+
+// VULN(jwt-weak-secret): when JWT_SECRET is empty, unset or still `change-me`, the
+// server signs session tokens with this fixed, guessable secret. It is a common
+// dictionary word, so an attacker who grabs any token can crack the HS256 secret
+// offline (e.g. hashcat -m 16500 + a wordlist) and then mint their own valid
+// tokens for any manager. A strong JWT_SECRET set by the user overrides this and
+// makes the challenge unsolvable. The same fixed secret across restarts is also
+// why logins now survive a restart.
+const WEAK_FALLBACK_SECRET = 'football';
 
 type Env = Record<string, string | undefined>;
 
-let generatedJwtSecret: string | undefined;
+let weakSecretLogged = false;
 
 /**
- * Random JWT secret, generated once per process. Used when JWT_SECRET is empty
- * or still the placeholder, so a fresh install never signs tokens with a
- * well-known value. Tokens therefore stop working when the server restarts.
- * The secret itself is never logged.
+ * The weak built-in JWT secret, used when JWT_SECRET is empty or still the
+ * placeholder. Fixed (so logins survive restarts) but well-known, which is the
+ * `jwt-weak-secret` challenge. The secret value itself is never logged.
  */
-function processJwtSecret(): string {
-  if (!generatedJwtSecret) {
-    generatedJwtSecret = randomBytes(32).toString('hex');
-    console.log('[config] JWT_SECRET not set: using a random per-process secret (logins reset on restart).');
+function fallbackJwtSecret(): string {
+  if (!weakSecretLogged) {
+    weakSecretLogged = true;
+    console.log('[config] JWT_SECRET not set: using a weak built-in secret. Set a strong JWT_SECRET for real use.');
   }
-  return generatedJwtSecret;
+  return WEAK_FALLBACK_SECRET;
 }
 
 function parseNonNegativeInt(raw: string, fallback: number): number {
@@ -136,7 +142,7 @@ export function loadConfig(env: Env = process.env): Config {
     isProduction: nodeEnv === 'production',
     port: parsePort(str(env, 'PORT'), 3000),
     databaseUrl: str(env, 'DATABASE_URL', DEFAULT_DATABASE_URL),
-    jwtSecret: jwtSecretGenerated ? processJwtSecret() : rawJwtSecret,
+    jwtSecret: jwtSecretGenerated ? fallbackJwtSecret() : rawJwtSecret,
     jwtSecretGenerated,
     allowedHosts: resolveAllowedHosts(env),
     dbStatementTimeoutMs: parseNonNegativeInt(str(env, 'DB_STATEMENT_TIMEOUT_MS'), DEFAULT_DB_STATEMENT_TIMEOUT_MS),
