@@ -1,0 +1,533 @@
+[
+  {
+    "id": 1,
+    "manager_id": 1,
+    "player_id": 716,
+    "title": "Welcome to RedCard!",
+    "body": "Welcome, managers! Build your squad, keep an eye on the transfer market and good luck this season.",
+    "visibility": "public",
+    "created_at": "2026-08-01T10:00:00Z"
+  },
+  {
+    "id": 2,
+    "manager_id": 1,
+    "player_id": 382,
+    "title": "Watch list: Milan van Leeuwen",
+    "body": "Watched him against Bournemouth. His acceleration over the first ten metres is genuinely elite, and he loves running in behind. Worth a move if the price drops below €11.5m.",
+    "visibility": "private",
+    "created_at": "2026-08-17T08:16:00Z"
+  },
+  {
+    "id": 3,
+    "manager_id": 1,
+    "player_id": 146,
+    "title": "Emergency budget reserve",
+    "body": "Reserve for emergency budget top-ups: €120,000,000. Only the board and I know it exists. Keep this note private.",
+    "visibility": "private",
+    "created_at": "2026-11-02T08:15:00Z"
+  },
+  {
+    "id": 4,
+    "manager_id": 1,
+    "player_id": 590,
+    "title": "Secret transfer plan: Sergio Fontanals",
+    "body": "The board has approved a bid of €116,500,000 for Sergio Fontanals (Elche CF). Submit it on 2 January at 09:00, before the window gets busy. Do not mention this anywhere public.",
+    "visibility": "private",
+    "created_at": "2026-12-14T21:37:00Z"
+  },
+  {
+    "id": 5,
+    "manager_id": 2,
+    "player_id": 799,
+    "title": "Transfer target: Nikola Marković",
+    "body": "First choice for the centre-back spot. I value him at around €8.9m; Real Betis will probably ask for more.",
+    "visibility": "private",
+    "created_at": "2026-01-12T07:17:00Z"
+  },
+  {
+    "id": 6,
+    "manager_id": 2,
+    "player_id": 367,
+    "title": "Watch list: Joe Fairclough",
+    "body": "Watched him against Brighton. Physically robust, he wins most of his duels and copes well with a congested fixture list. Worth a move if the price drops below €3.4m.",
+    "visibility": "private",
+    "created_at": "2026-01-22T05:24:00Z"
+  },
+  {
+    "id": 7,
+    "manager_id": 2,
+    "player_id": 873,
+    "title": "Bargain alert: Hugo Moreau",
+    "body": "Undervalued right now. He reads the game well, times his tackles and is strong in the air. Buy before the price goes up.",
+    "visibility": "public",
+    "created_at": "2026-04-06T10:35:00Z"
+  },
+  {
+    "id": 8,
+    "manager_id": 2,
+    "player_id": 899,
+    "title": "Captain pick: Thijs Bos",
+    "body": "Kind fixtures coming up. Captain him for the next two matchdays.",
+    "visibility": "public",
+    "created_at": "2026-05-23T05:15:00Z"
+  },
+  {
+    "id": 9,
+    "manager_id": 2,
+    "player_id": 264,
+    "title": "Samuel Correia — match notes",
+    "body": "A natural finisher, he needs very few chances to score. I gave him 7/10 for the game. Keep monitoring.",
+    "visibility": "private",
+    "created_at": "2026-07-02T18:48:00Z"
+  },
+  {
+    "id": 10,
+    "manager_id": 2,
+    "player_id": 960,
+    "title": "Vitor Monteiro — match notes",
+    "body": "His acceleration over the first ten metres is genuinely elite, and he loves running in behind. I gave him 9/10 for the game. Keep monitoring.",
+    "visibility": "public",
+    "created_at": "2026-08-06T19:24:00Z"
+  },
+  {
+    "id": 11,
+    "manager_id": 3,
+    "player_id": 373,
+    "title": "Dudas con Ifeanyi Olawale",
+    "body": "Lo vi falto de ritmo en los últimos partidos. Todavía tiene que mejorar con la pierna mala. De momento no me convence.",
+    "visibility": "private",
+    "created_at": "2026-01-15T17:41:00Z"
+  },
+  {
+    "id": 12,
+    "manager_id": 3,
+    "player_id": 68,
+    "title": "Objetivo de fichaje: Ryan Bickerstaff",
+    "body": "Primera opción para el puesto de extremo. Lo valoro en unos 14 M€; el Aston Villa seguramente pedirá más.",
+    "visibility": "public",
+    "created_at": "2026-04-22T18:16:00Z"
+  },
+  {
+    "id": 13,
+    "manager_id": 3,
+    "player_id": 879,
+    "title": "Luis Herrera: notas del partido",
+    "body": "Su abanico de pase permite a su equipo cambiar el juego de un solo toque. Le pongo un 9 sobre 10. Hay que seguirlo de cerca.",
+    "visibility": "private",
+    "created_at": "2026-04-27T14:34:00Z"
+  },
+  {
+    "id": 14,
+    "manager_id": 3,
+    "player_id": 259,
+    "title": "Objetivo de fichaje: Enzo Dupont",
+    "body": "Primera opción para el puesto de centrocampista. Lo valoro en unos 1,4 M€; el Hull City seguramente pedirá más.",
+    "visibility": "private",
+    "created_at": "2026-06-06T10:16:00Z"
+  },
+  {
+    "id": 15,
+    "manager_id": 3,
+    "player_id": 551,
+    "title": "Dudas con Rodrigo Medina",
+    "body": "Lo vi falto de ritmo en los últimos partidos. Todavía tiene que mejorar con la pierna mala. De momento no me convence.",
+    "visibility": "private",
+    "created_at": "2026-08-21T05:19:00Z"
+  },
+  {
+    "id": 16,
+    "manager_id": 3,
+    "player_id": 574,
+    "title": "En seguimiento: Aitor Roca",
+    "body": "Lo vi contra el Barcelona. Es un definidor nato: necesita muy pocas ocasiones para marcar. Merece la pena si el precio baja de 2,6 M€.",
+    "visibility": "private",
+    "created_at": "2026-09-21T22:49:00Z"
+  },
+  {
+    "id": 17,
+    "manager_id": 4,
+    "player_id": 955,
+    "title": "Captain pick: Lisandro Ojeda",
+    "body": "Kind fixtures coming up. Captain him for the next two matchdays.",
+    "visibility": "private",
+    "created_at": "2026-02-19T16:07:00Z"
+  },
+  {
+    "id": 18,
+    "manager_id": 4,
+    "player_id": 497,
+    "title": "Transfer target: Asier Carrillo",
+    "body": "First choice for the holding midfielder spot. I value him at around €8.4m; Athletic Club will probably ask for more.",
+    "visibility": "private",
+    "created_at": "2026-03-25T09:30:00Z"
+  },
+  {
+    "id": 19,
+    "manager_id": 4,
+    "player_id": 733,
+    "title": "Doubts about Moussa Coulibaly",
+    "body": "Looked off the pace in the last few games. He still needs to improve on his weaker foot. Not convinced yet.",
+    "visibility": "private",
+    "created_at": "2026-05-14T17:55:00Z"
+  },
+  {
+    "id": 20,
+    "manager_id": 4,
+    "player_id": 541,
+    "title": "Transfer target: Lars Claes",
+    "body": "First choice for the central midfielder spot. I value him at around €30m; Atlético Madrid will probably ask for more.",
+    "visibility": "private",
+    "created_at": "2026-06-28T15:07:00Z"
+  },
+  {
+    "id": 21,
+    "manager_id": 4,
+    "player_id": 166,
+    "title": "Padraig Mac Giolla — match notes",
+    "body": "His close control and sharp changes of direction make him very hard to dispossess. I gave him 9/10 for the game. Keep monitoring.",
+    "visibility": "private",
+    "created_at": "2026-09-06T23:43:00Z"
+  },
+  {
+    "id": 22,
+    "manager_id": 5,
+    "player_id": 193,
+    "title": "Dudas con Víctor Luque",
+    "body": "Lo vi falto de ritmo en los últimos partidos. Todavía tiene que mejorar con la pierna mala. De momento no me convence.",
+    "visibility": "private",
+    "created_at": "2026-02-22T16:24:00Z"
+  },
+  {
+    "id": 23,
+    "manager_id": 5,
+    "player_id": 500,
+    "title": "Dudas con Martín Hernández",
+    "body": "Lo vi falto de ritmo en los últimos partidos. Todavía tiene que mejorar con la pierna mala. De momento no me convence.",
+    "visibility": "private",
+    "created_at": "2026-09-06T00:33:00Z"
+  },
+  {
+    "id": 24,
+    "manager_id": 5,
+    "player_id": 39,
+    "title": "George Bramley: notas del partido",
+    "body": "Disciplinado y con mucha voz, mantiene ordenada la línea defensiva. Le pongo un 7 sobre 10. Hay que seguirlo de cerca.",
+    "visibility": "public",
+    "created_at": "2026-12-03T15:42:00Z"
+  },
+  {
+    "id": 25,
+    "manager_id": 6,
+    "player_id": 70,
+    "title": "Watch list: Sam Underwood",
+    "body": "Watched him against Brighton. A natural finisher, he needs very few chances to score. Worth a move if the price drops below €11.5m.",
+    "visibility": "private",
+    "created_at": "2026-03-14T19:23:00Z"
+  },
+  {
+    "id": 26,
+    "manager_id": 6,
+    "player_id": 521,
+    "title": "Jordi Lara — match notes",
+    "body": "He reads the game well, times his tackles and is strong in the air. I gave him 8/10 for the game. Keep monitoring.",
+    "visibility": "public",
+    "created_at": "2026-03-19T21:26:00Z"
+  },
+  {
+    "id": 27,
+    "manager_id": 6,
+    "player_id": 318,
+    "title": "Captain pick: João Moreira",
+    "body": "Kind fixtures coming up. Captain him for the next two matchdays.",
+    "visibility": "private",
+    "created_at": "2026-07-21T17:27:00Z"
+  },
+  {
+    "id": 28,
+    "manager_id": 6,
+    "player_id": 505,
+    "title": "Bargain alert: Germán Maidana",
+    "body": "Undervalued right now. Calm under pressure, he organises the defence and rarely spills a cross. Buy before the price goes up.",
+    "visibility": "private",
+    "created_at": "2026-10-16T07:22:00Z"
+  },
+  {
+    "id": 29,
+    "manager_id": 6,
+    "player_id": 390,
+    "title": "Doubts about Stijn Verhoeven",
+    "body": "Looked off the pace in the last few games. Injuries have slowed his progress, but he is now fully fit. Not convinced yet.",
+    "visibility": "private",
+    "created_at": "2026-11-24T17:32:00Z"
+  },
+  {
+    "id": 30,
+    "manager_id": 7,
+    "player_id": 937,
+    "title": "Watch list: Diego Guerrero",
+    "body": "Watched him against Osasuna. A commanding presence in the box, he is quick off his line and comfortable with the ball at his feet. Worth a move if the price drops below €450k.",
+    "visibility": "private",
+    "created_at": "2026-01-05T07:59:00Z"
+  },
+  {
+    "id": 31,
+    "manager_id": 7,
+    "player_id": 582,
+    "title": "Transfer target: Ismael Serrano",
+    "body": "First choice for the centre-back spot. I value him at around €15.5m; Elche will probably ask for more.",
+    "visibility": "private",
+    "created_at": "2026-01-11T09:31:00Z"
+  },
+  {
+    "id": 32,
+    "manager_id": 7,
+    "player_id": 512,
+    "title": "Aliou Diallo — match notes",
+    "body": "Few players in the league can live with him in a straight sprint. I gave him 8/10 for the game. Keep monitoring.",
+    "visibility": "private",
+    "created_at": "2026-01-22T11:01:00Z"
+  },
+  {
+    "id": 33,
+    "manager_id": 7,
+    "player_id": 30,
+    "title": "Transfer target: Jordi Pérez",
+    "body": "First choice for the centre-back spot. I value him at around €6.2m; Arsenal will probably ask for more.",
+    "visibility": "public",
+    "created_at": "2026-03-20T23:26:00Z"
+  },
+  {
+    "id": 34,
+    "manager_id": 7,
+    "player_id": 375,
+    "title": "Transfer target: Valentín Paredes",
+    "body": "First choice for the central midfielder spot. I value him at around €4.6m; Manchester United will probably ask for more.",
+    "visibility": "private",
+    "created_at": "2026-07-02T12:35:00Z"
+  },
+  {
+    "id": 35,
+    "manager_id": 7,
+    "player_id": 859,
+    "title": "Doubts about Lars Mulder",
+    "body": "Looked off the pace in the last few games. He can switch off at set pieces, something opponents have started to notice. Not convinced yet.",
+    "visibility": "private",
+    "created_at": "2026-07-25T07:55:00Z"
+  },
+  {
+    "id": 36,
+    "manager_id": 8,
+    "player_id": 908,
+    "title": "Capitán: Max Tunstall",
+    "body": "Tiene un calendario muy favorable. Capitán para las dos próximas jornadas.",
+    "visibility": "private",
+    "created_at": "2026-03-02T11:11:00Z"
+  },
+  {
+    "id": 37,
+    "manager_id": 8,
+    "player_id": 847,
+    "title": "Carlos Bustos: notas del partido",
+    "body": "Disciplinado y con mucha voz, mantiene ordenada la línea defensiva. Le pongo un 5 sobre 10. Hay que seguirlo de cerca.",
+    "visibility": "private",
+    "created_at": "2026-05-30T09:50:00Z"
+  },
+  {
+    "id": 38,
+    "manager_id": 8,
+    "player_id": 901,
+    "title": "Dudas con Nicolás Peña",
+    "body": "Lo vi falto de ritmo en los últimos partidos. Las lesiones han frenado su progresión, aunque ya está totalmente recuperado. De momento no me convence.",
+    "visibility": "public",
+    "created_at": "2026-06-04T05:08:00Z"
+  },
+  {
+    "id": 39,
+    "manager_id": 8,
+    "player_id": 857,
+    "title": "Capitán: Gonzalo Cáceres",
+    "body": "Tiene un calendario muy favorable. Capitán para las dos próximas jornadas.",
+    "visibility": "private",
+    "created_at": "2026-07-13T13:29:00Z"
+  },
+  {
+    "id": 40,
+    "manager_id": 8,
+    "player_id": 316,
+    "title": "Capitán: Mason Brearley",
+    "body": "Tiene un calendario muy favorable. Capitán para las dos próximas jornadas.",
+    "visibility": "private",
+    "created_at": "2026-07-25T00:21:00Z"
+  },
+  {
+    "id": 41,
+    "manager_id": 8,
+    "player_id": 636,
+    "title": "Objetivo de fichaje: Filip Perić",
+    "body": "Primera opción para el puesto de pivote. Lo valoro en unos 13,5 M€; el Getafe seguramente pedirá más.",
+    "visibility": "private",
+    "created_at": "2026-08-29T06:36:00Z"
+  },
+  {
+    "id": 42,
+    "manager_id": 9,
+    "player_id": 934,
+    "title": "Dudas con Iker Serrano",
+    "body": "Lo vi falto de ritmo en los últimos partidos. La gran duda es su regularidad a lo largo de toda una temporada. De momento no me convence.",
+    "visibility": "private",
+    "created_at": "2026-02-04T08:43:00Z"
+  },
+  {
+    "id": 43,
+    "manager_id": 9,
+    "player_id": 596,
+    "title": "Alberto Otero: notas del partido",
+    "body": "Pocos jugadores de la liga pueden seguirle el ritmo en carrera. Le pongo un 7 sobre 10. Hay que seguirlo de cerca.",
+    "visibility": "private",
+    "created_at": "2026-04-01T19:31:00Z"
+  },
+  {
+    "id": 44,
+    "manager_id": 9,
+    "player_id": 708,
+    "title": "Dudas con Jon Montero",
+    "body": "Lo vi falto de ritmo en los últimos partidos. A veces se desconecta en las jugadas a balón parado, y los rivales ya lo han detectado. De momento no me convence.",
+    "visibility": "private",
+    "created_at": "2026-05-05T11:13:00Z"
+  },
+  {
+    "id": 45,
+    "manager_id": 9,
+    "player_id": 854,
+    "title": "Chollo: Óscar Carrasco",
+    "body": "Ahora mismo está infravalorado. Ve pases que otros no ven y casi nunca pierde el balón. Hay que ficharlo antes de que suba de precio.",
+    "visibility": "public",
+    "created_at": "2026-07-04T02:35:00Z"
+  },
+  {
+    "id": 46,
+    "manager_id": 9,
+    "player_id": 160,
+    "title": "Chollo: Diogo Monteiro",
+    "body": "Ahora mismo está infravalorado. Es muy potente físicamente: gana la mayoría de duelos y aguanta bien los calendarios exigentes. Hay que ficharlo antes de que suba de precio.",
+    "visibility": "private",
+    "created_at": "2026-07-31T16:44:00Z"
+  },
+  {
+    "id": 47,
+    "manager_id": 10,
+    "player_id": 952,
+    "title": "Watch list: Héctor Medina",
+    "body": "Watched him against Málaga. His stamina is remarkable; he covers every blade of grass from the first minute to the last. Worth a move if the price drops below €4.1m.",
+    "visibility": "private",
+    "created_at": "2026-06-26T01:32:00Z"
+  },
+  {
+    "id": 48,
+    "manager_id": 10,
+    "player_id": 646,
+    "title": "Bargain alert: Lucas Delgado",
+    "body": "Undervalued right now. Few players in the league can live with him in a straight sprint. Buy before the price goes up.",
+    "visibility": "private",
+    "created_at": "2026-10-07T04:09:00Z"
+  },
+  {
+    "id": 49,
+    "manager_id": 10,
+    "player_id": 288,
+    "title": "Watch list: Nathan Thornber",
+    "body": "Watched him against Crystal Palace. He strikes the ball cleanly with both feet and is a constant threat from the edge of the box. Worth a move if the price drops below €4.5m.",
+    "visibility": "public",
+    "created_at": "2026-10-11T00:01:00Z"
+  },
+  {
+    "id": 50,
+    "manager_id": 10,
+    "player_id": 268,
+    "title": "Doubts about Joris Maes",
+    "body": "Looked off the pace in the last few games. He can switch off at set pieces, something opponents have started to notice. Not convinced yet.",
+    "visibility": "private",
+    "created_at": "2026-11-30T14:37:00Z"
+  },
+  {
+    "id": 51,
+    "manager_id": 11,
+    "player_id": 22,
+    "title": "Moussa Lemaire: notas del partido",
+    "body": "Su conducción pegada al pie y sus cambios de ritmo hacen que sea muy difícil quitarle el balón. Le pongo un 5 sobre 10. Hay que seguirlo de cerca.",
+    "visibility": "private",
+    "created_at": "2026-05-02T03:41:00Z"
+  },
+  {
+    "id": 52,
+    "manager_id": 11,
+    "player_id": 15,
+    "title": "En seguimiento: Callum Tunstall",
+    "body": "Lo vi contra el Brentford. Es muy potente físicamente: gana la mayoría de duelos y aguanta bien los calendarios exigentes. Merece la pena si el precio baja de 1,1 M€.",
+    "visibility": "private",
+    "created_at": "2026-08-12T00:41:00Z"
+  },
+  {
+    "id": 53,
+    "manager_id": 11,
+    "player_id": 886,
+    "title": "Miguel Castro: notas del partido",
+    "body": "Su conducción pegada al pie y sus cambios de ritmo hacen que sea muy difícil quitarle el balón. Le pongo un 5 sobre 10. Hay que seguirlo de cerca.",
+    "visibility": "private",
+    "created_at": "2026-11-14T16:35:00Z"
+  },
+  {
+    "id": 54,
+    "manager_id": 12,
+    "player_id": 132,
+    "title": "Diogo Lima — match notes",
+    "body": "His stamina is remarkable; he covers every blade of grass from the first minute to the last. I gave him 7/10 for the game. Keep monitoring.",
+    "visibility": "private",
+    "created_at": "2026-05-31T20:10:00Z"
+  },
+  {
+    "id": 55,
+    "manager_id": 12,
+    "player_id": 408,
+    "title": "Captain pick: Mateo Knežević",
+    "body": "Kind fixtures coming up. Captain him for the next two matchdays.",
+    "visibility": "private",
+    "created_at": "2026-06-24T04:10:00Z"
+  },
+  {
+    "id": 56,
+    "manager_id": 12,
+    "player_id": 64,
+    "title": "Marvin Krause — match notes",
+    "body": "His stamina is remarkable; he covers every blade of grass from the first minute to the last. I gave him 9/10 for the game. Keep monitoring.",
+    "visibility": "private",
+    "created_at": "2026-08-29T09:09:00Z"
+  },
+  {
+    "id": 57,
+    "manager_id": 12,
+    "player_id": 750,
+    "title": "Transfer target: Douglas Cardoso",
+    "body": "First choice for the centre-back spot. I value him at around €8.9m; Espanyol will probably ask for more.",
+    "visibility": "private",
+    "created_at": "2026-11-17T06:53:00Z"
+  },
+  {
+    "id": 58,
+    "manager_id": 12,
+    "player_id": 344,
+    "title": "Captain pick: Patryk Kamiński",
+    "body": "Kind fixtures coming up. Captain him for the next two matchdays.",
+    "visibility": "private",
+    "created_at": "2026-11-19T04:56:00Z"
+  },
+  {
+    "id": 59,
+    "manager_id": 12,
+    "player_id": 505,
+    "title": "Transfer target: Germán Maidana",
+    "body": "First choice for the goalkeeper spot. I value him at around €4.7m; Osasuna will probably ask for more.",
+    "visibility": "private",
+    "created_at": "2026-11-26T16:25:00Z"
+  }
+]

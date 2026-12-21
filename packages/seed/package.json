@@ -1,0 +1,16 @@
+{
+  "name": "@redcard/seed",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deterministic seed data for RedCard!: real club facts (openfootball, public domain) + fictional players, managers, notes and original SVG badges.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "generate": "node src/generate.ts",
+    "validate": "node src/validate.ts",
+    "curate": "node src/curate.ts"
+  }
+}

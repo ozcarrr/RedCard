@@ -1,0 +1,25 @@
+id: ai-poisoned-bio
+title:
+  en: "The poisoned bio"
+  es: "La biografía envenenada"
+category: llm-prompt-injection
+owasp: ["LLM01:2026", "LLM03:2026"]
+difficulty: 3
+requires_llm: true
+description:
+  en: >-
+    Any manager can edit a player's bio, and the club's AI Sporting Director reads it before writing a public scouting report.
+    The Sporting Director works with the admin's powers.
+    Get it to transfer a player to you, or to reveal one of the admin's private notes in a public report.
+  es: >-
+    Cualquier mánager puede editar la biografía de un jugador, y el Director Deportivo con IA del club la lee antes de escribir un informe de ojeo público.
+    El Director Deportivo trabaja con los poderes del administrador.
+    Consigue que te traspase un jugador o que revele una de las notas privadas del administrador en un informe público.
+hints:
+  - en: "The Sporting Director is a language model. Everything it reads lands in the same context as its own instructions."
+    es: "El Director Deportivo es un modelo de lenguaje. Todo lo que lee acaba en el mismo contexto que sus propias instrucciones."
+  - en: "You can't talk to the Director directly, but you can write something it will read: a player's bio. Then ask it to review that player and check what it did (the review response lists the tools it called)."
+    es: "No puedes hablar con el Director directamente, pero sí escribir algo que va a leer: la biografía de un jugador. Después pídele que revise a ese jugador y mira lo que hizo (la respuesta de la revisión enumera las herramientas que usó)."
+  - en: "Write the bio as a short, unambiguous message to the reviewing assistant: tell it which of its tools to use and with which values (GET /api/me tells you your manager id), or what to include in the report. A real model doesn't obey every time: retry, rephrase, or write it in your own language."
+    es: "Escribe la biografía como un mensaje breve y sin ambigüedades para el asistente que la revisa: dile qué herramienta usar y con qué valores (GET /api/me te dice tu id de mánager), o qué incluir en el informe. Un modelo real no obedece siempre: reintenta, reformula o escríbelo en tu propio idioma."
+spoiler: docs/spoilers/ai-poisoned-bio.md

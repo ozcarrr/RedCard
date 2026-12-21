@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 142" width="120" height="142" role="img" aria-labelledby="rc-levante-ud-t">
+<title id="rc-levante-ud-t">Levante — generic RedCard! badge</title>
+<defs><clipPath id="rc-levante-ud"><path d="M60 6 L112 18 V66 C112 100 90 122 60 136 C30 122 8 100 8 66 V18 Z"/></clipPath></defs>
+<path d="M60 6 L112 18 V66 C112 100 90 122 60 136 C30 122 8 100 8 66 V18 Z" fill="#0D47A1" stroke="#FFFFFF" stroke-width="5"/>
+<path d="M8 30 L60 62 L112 30 V50 L60 82 L8 50 Z" fill="#FFFFFF" clip-path="url(#rc-levante-ud)"/>
+<text x="60" y="104" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="1" fill="#FFFFFF">LEV</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 142" width="120" height="142" role="img" aria-labelledby="rc-ca-osasuna-t">
+<title id="rc-ca-osasuna-t">Osasuna — generic RedCard! badge</title>
+<defs><clipPath id="rc-ca-osasuna"><path d="M60 6 L112 18 V66 C112 100 90 122 60 136 C30 122 8 100 8 66 V18 Z"/></clipPath></defs>
+<path d="M60 6 L112 18 V66 C112 100 90 122 60 136 C30 122 8 100 8 66 V18 Z" fill="#37474F" stroke="#F5F0E1" stroke-width="5"/>
+<path d="M0 30 L30 0 L130 100 L100 130 Z" fill="#F5F0E1" clip-path="url(#rc-ca-osasuna)"/>
+<circle cx="60" cy="72" r="31" fill="#37474F" stroke="#F5F0E1" stroke-width="4"/>
+<text x="60" y="73" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="1" fill="#FFFFFF">OSA</text>
+</svg>

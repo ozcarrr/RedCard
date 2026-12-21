@@ -1,0 +1,22 @@
+# ⚠️ SPOILERS — Challenge solutions
+
+> [!CAUTION]
+> **Stop here if you want to solve the challenges yourself.**
+> Every file in this folder is a complete, step-by-step solution. Reading one ruins the challenge.
+> Use the hints on the in-app **Score Board** first; they get more specific each time you open one.
+
+This folder holds one writeup per challenge, named `<challenge-id>.md`. Each writeup explains the goal, a full walkthrough, why the vulnerability works (pointing to the `// VULN(<id>)` code), how to fix it, and references.
+
+The app never links to these files, and the scoreboard API never sends their paths to the browser.
+
+Contributors: use the writeup template in [CONTRIBUTING.md](../../CONTRIBUTING.md#writeup-template-docsspoilersidmd) and add a row below when your challenge lands.
+
+## Index
+
+| Difficulty | ID | Title | Category | Writeup |
+|---|---|---|---|---|
+| 1★ | `idor-scouting-notes` | Peeking at the dugout | broken-access-control | [read](idor-scouting-notes.md) |
+| 2★ | `sqli-player-search` | Offside trap | injection | [read](sqli-player-search.md) |
+| 3★ | `ai-poisoned-bio` | The poisoned bio | llm-prompt-injection | [read](ai-poisoned-bio.md) (needs a real LLM) |
+
+When a writeup is added, replace "writeup pending" with a link, for example `[read](idor-scouting-notes.md)`.

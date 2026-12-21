@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 142" width="120" height="142" role="img" aria-labelledby="rc-manchester-united-fc-t">
+<title id="rc-manchester-united-fc-t">Manchester United — generic RedCard! badge</title>
+<defs><clipPath id="rc-manchester-united-fc"><path d="M60 6 L112 18 V66 C112 100 90 122 60 136 C30 122 8 100 8 66 V18 Z"/></clipPath></defs>
+<circle cx="60" cy="71" r="54" fill="#F5F0E1" stroke="#212121" stroke-width="6"/>
+<circle cx="60" cy="71" r="40" fill="#212121"/>
+<circle cx="60" cy="71" r="46" fill="none" stroke="#212121" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="60" y="72" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="1" fill="#FFFFFF">MU</text>
+</svg>

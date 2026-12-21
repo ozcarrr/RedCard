@@ -1,0 +1,20 @@
+RedCard! — Deliberately Vulnerable Football App
+Copyright (c) RedCard! contributors
+
+Code: MIT License (see LICENSE). Seed data: CC0 1.0 (see DATA_LICENSE).
+
+Third-party data
+----------------
+This project includes football club facts (club names, cities, stadiums,
+founding years and competition structure) derived from openfootball
+(https://github.com/openfootball), dedicated to the public domain by its
+contributors. Thank you, openfootball.
+
+Trademarks
+----------
+Club, league and competition names may be trademarks of their respective
+owners. RedCard! is not affiliated with or endorsed by any of them. Badges
+are original generic artwork, not official crests.
+
+Third-party software dependencies are listed in the package.json files and
+are distributed under their own licences.

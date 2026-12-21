@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "slug": "premier-league",
+    "name": "English Premier League",
+    "country": "England",
+    "season": "2026/27",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.1.json"
+  },
+  {
+    "id": 2,
+    "slug": "primera-division",
+    "name": "Primera División",
+    "country": "Spain",
+    "season": "2026/27",
+    "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json"
+  }
+]

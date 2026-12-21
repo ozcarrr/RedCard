@@ -1,0 +1,602 @@
+[
+  {
+    "id": 1,
+    "slug": "afc-bournemouth",
+    "name": "AFC Bournemouth",
+    "short_name": "Bournemouth",
+    "league_id": 1,
+    "city": "Bournemouth",
+    "stadium": "Dean Court",
+    "founded": 1890,
+    "colors": {
+      "primary": "#4E342E",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/afc-bournemouth.svg"
+  },
+  {
+    "id": 2,
+    "slug": "arsenal-fc",
+    "name": "Arsenal FC",
+    "short_name": "Arsenal",
+    "league_id": 1,
+    "city": "London",
+    "stadium": "Emirates Stadium",
+    "founded": 1886,
+    "colors": {
+      "primary": "#455A64",
+      "secondary": "#90CAF9"
+    },
+    "badge": "badges/arsenal-fc.svg"
+  },
+  {
+    "id": 3,
+    "slug": "aston-villa-fc",
+    "name": "Aston Villa FC",
+    "short_name": "Aston Villa",
+    "league_id": 1,
+    "city": "Birmingham",
+    "stadium": "Villa Park",
+    "founded": 1874,
+    "colors": {
+      "primary": "#1F3A93",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/aston-villa-fc.svg"
+  },
+  {
+    "id": 4,
+    "slug": "brentford-fc",
+    "name": "Brentford FC",
+    "short_name": "Brentford",
+    "league_id": 1,
+    "city": "London",
+    "stadium": "Griffin Park",
+    "founded": null,
+    "colors": {
+      "primary": "#1565C0",
+      "secondary": "#FFFFFF"
+    },
+    "badge": "badges/brentford-fc.svg"
+  },
+  {
+    "id": 5,
+    "slug": "brighton-hove-albion-fc",
+    "name": "Brighton & Hove Albion FC",
+    "short_name": "Brighton",
+    "league_id": 1,
+    "city": "Falmer",
+    "stadium": "American Express Stadium",
+    "founded": null,
+    "colors": {
+      "primary": "#558B2F",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/brighton-hove-albion-fc.svg"
+  },
+  {
+    "id": 6,
+    "slug": "chelsea-fc",
+    "name": "Chelsea FC",
+    "short_name": "Chelsea",
+    "league_id": 1,
+    "city": "London",
+    "stadium": "Stamford Bridge",
+    "founded": 1905,
+    "colors": {
+      "primary": "#B22222",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/chelsea-fc.svg"
+  },
+  {
+    "id": 7,
+    "slug": "coventry-city-fc",
+    "name": "Coventry City FC",
+    "short_name": "Coventry City",
+    "league_id": 1,
+    "city": "Coventry",
+    "stadium": "Ricoh Arena",
+    "founded": null,
+    "colors": {
+      "primary": "#1565C0",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/coventry-city-fc.svg"
+  },
+  {
+    "id": 8,
+    "slug": "crystal-palace-fc",
+    "name": "Crystal Palace FC",
+    "short_name": "Crystal Palace",
+    "league_id": 1,
+    "city": "London",
+    "stadium": "Selhurst Park",
+    "founded": 1905,
+    "colors": {
+      "primary": "#6A1B9A",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/crystal-palace-fc.svg"
+  },
+  {
+    "id": 9,
+    "slug": "everton-fc",
+    "name": "Everton FC",
+    "short_name": "Everton",
+    "league_id": 1,
+    "city": "Liverpool",
+    "stadium": "Goodison Park",
+    "founded": 1878,
+    "colors": {
+      "primary": "#1F3A93",
+      "secondary": "#90CAF9"
+    },
+    "badge": "badges/everton-fc.svg"
+  },
+  {
+    "id": 10,
+    "slug": "fulham-fc",
+    "name": "Fulham FC",
+    "short_name": "Fulham",
+    "league_id": 1,
+    "city": "London",
+    "stadium": "Craven Cottage",
+    "founded": 1879,
+    "colors": {
+      "primary": "#00838F",
+      "secondary": "#90CAF9"
+    },
+    "badge": "badges/fulham-fc.svg"
+  },
+  {
+    "id": 11,
+    "slug": "hull-city-afc",
+    "name": "Hull City AFC",
+    "short_name": "Hull City",
+    "league_id": 1,
+    "city": "Hull",
+    "stadium": "KC Stadium",
+    "founded": 1904,
+    "colors": {
+      "primary": "#EF6C00",
+      "secondary": "#FFFFFF"
+    },
+    "badge": "badges/hull-city-afc.svg"
+  },
+  {
+    "id": 12,
+    "slug": "ipswich-town-fc",
+    "name": "Ipswich Town FC",
+    "short_name": "Ipswich Town",
+    "league_id": 1,
+    "city": "Ipswich",
+    "stadium": "Portman Road",
+    "founded": null,
+    "colors": {
+      "primary": "#5D4037",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/ipswich-town-fc.svg"
+  },
+  {
+    "id": 13,
+    "slug": "leeds-united-fc",
+    "name": "Leeds United FC",
+    "short_name": "Leeds United",
+    "league_id": 1,
+    "city": "Leeds",
+    "stadium": "Elland Road",
+    "founded": null,
+    "colors": {
+      "primary": "#B22222",
+      "secondary": "#FFAB91"
+    },
+    "badge": "badges/leeds-united-fc.svg"
+  },
+  {
+    "id": 14,
+    "slug": "liverpool-fc",
+    "name": "Liverpool FC",
+    "short_name": "Liverpool",
+    "league_id": 1,
+    "city": "Liverpool",
+    "stadium": "Anfield",
+    "founded": 1892,
+    "colors": {
+      "primary": "#AD1457",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/liverpool-fc.svg"
+  },
+  {
+    "id": 15,
+    "slug": "manchester-city-fc",
+    "name": "Manchester City FC",
+    "short_name": "Manchester City",
+    "league_id": 1,
+    "city": "Manchester",
+    "stadium": "Etihad Stadium",
+    "founded": 1880,
+    "colors": {
+      "primary": "#8E2430",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/manchester-city-fc.svg"
+  },
+  {
+    "id": 16,
+    "slug": "manchester-united-fc",
+    "name": "Manchester United FC",
+    "short_name": "Manchester United",
+    "league_id": 1,
+    "city": "Manchester",
+    "stadium": "Old Trafford",
+    "founded": 1878,
+    "colors": {
+      "primary": "#212121",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/manchester-united-fc.svg"
+  },
+  {
+    "id": 17,
+    "slug": "newcastle-united-fc",
+    "name": "Newcastle United FC",
+    "short_name": "Newcastle United",
+    "league_id": 1,
+    "city": "Newcastle upon Tyne",
+    "stadium": "St James' Park",
+    "founded": 1892,
+    "colors": {
+      "primary": "#0D47A1",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/newcastle-united-fc.svg"
+  },
+  {
+    "id": 18,
+    "slug": "nottingham-forest-fc",
+    "name": "Nottingham Forest FC",
+    "short_name": "Nottingham Forest",
+    "league_id": 1,
+    "city": "West Bridgford",
+    "stadium": "City Ground",
+    "founded": null,
+    "colors": {
+      "primary": "#AD1457",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/nottingham-forest-fc.svg"
+  },
+  {
+    "id": 19,
+    "slug": "sunderland-afc",
+    "name": "Sunderland AFC",
+    "short_name": "Sunderland",
+    "league_id": 1,
+    "city": "Sunderland",
+    "stadium": "Stadium of Light",
+    "founded": 1879,
+    "colors": {
+      "primary": "#2E7D32",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/sunderland-afc.svg"
+  },
+  {
+    "id": 20,
+    "slug": "tottenham-hotspur-fc",
+    "name": "Tottenham Hotspur FC",
+    "short_name": "Tottenham Hotspur",
+    "league_id": 1,
+    "city": "London",
+    "stadium": "White Hart Lane",
+    "founded": 1882,
+    "colors": {
+      "primary": "#4E342E",
+      "secondary": "#FFAB91"
+    },
+    "badge": "badges/tottenham-hotspur-fc.svg"
+  },
+  {
+    "id": 21,
+    "slug": "athletic-club",
+    "name": "Athletic Club",
+    "short_name": "Athletic Club",
+    "league_id": 2,
+    "city": "Bilbao",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#00695C",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/athletic-club.svg"
+  },
+  {
+    "id": 22,
+    "slug": "ca-osasuna",
+    "name": "CA Osasuna",
+    "short_name": "Osasuna",
+    "league_id": 2,
+    "city": "Pamplona",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#37474F",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/ca-osasuna.svg"
+  },
+  {
+    "id": 23,
+    "slug": "club-atletico-de-madrid",
+    "name": "Club Atlético de Madrid",
+    "short_name": "Atlético Madrid",
+    "league_id": 2,
+    "city": "Madrid",
+    "stadium": "Estadio Metropolitano",
+    "founded": null,
+    "colors": {
+      "primary": "#C62828",
+      "secondary": "#FFFFFF"
+    },
+    "badge": "badges/club-atletico-de-madrid.svg"
+  },
+  {
+    "id": 24,
+    "slug": "deportivo-alaves",
+    "name": "Deportivo Alavés",
+    "short_name": "Alavés",
+    "league_id": 2,
+    "city": "Vitoria",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#00695C",
+      "secondary": "#FFFFFF"
+    },
+    "badge": "badges/deportivo-alaves.svg"
+  },
+  {
+    "id": 25,
+    "slug": "elche-cf",
+    "name": "Elche CF",
+    "short_name": "Elche",
+    "league_id": 2,
+    "city": "Elche",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#00838F",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/elche-cf.svg"
+  },
+  {
+    "id": 26,
+    "slug": "fc-barcelona",
+    "name": "FC Barcelona",
+    "short_name": "Barcelona",
+    "league_id": 2,
+    "city": "Barcelona",
+    "stadium": "Camp Nou",
+    "founded": null,
+    "colors": {
+      "primary": "#00695C",
+      "secondary": "#FFAB91"
+    },
+    "badge": "badges/fc-barcelona.svg"
+  },
+  {
+    "id": 27,
+    "slug": "getafe-cf",
+    "name": "Getafe CF",
+    "short_name": "Getafe",
+    "league_id": 2,
+    "city": "Madrid",
+    "stadium": "Coliseum Alfonso Pérez",
+    "founded": null,
+    "colors": {
+      "primary": "#558B2F",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/getafe-cf.svg"
+  },
+  {
+    "id": 28,
+    "slug": "levante-ud",
+    "name": "Levante UD",
+    "short_name": "Levante",
+    "league_id": 2,
+    "city": "Valencia",
+    "stadium": "Estadi Ciutat de València",
+    "founded": null,
+    "colors": {
+      "primary": "#0D47A1",
+      "secondary": "#FFFFFF"
+    },
+    "badge": "badges/levante-ud.svg"
+  },
+  {
+    "id": 29,
+    "slug": "malaga-cf",
+    "name": "Málaga CF",
+    "short_name": "Málaga",
+    "league_id": 2,
+    "city": "Málaga",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#6A1B9A",
+      "secondary": "#FFFFFF"
+    },
+    "badge": "badges/malaga-cf.svg"
+  },
+  {
+    "id": 30,
+    "slug": "rc-celta-de-vigo",
+    "name": "RC Celta de Vigo",
+    "short_name": "Celta Vigo",
+    "league_id": 2,
+    "city": "Vigo",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#283593",
+      "secondary": "#FFFFFF"
+    },
+    "badge": "badges/rc-celta-de-vigo.svg"
+  },
+  {
+    "id": 31,
+    "slug": "rc-deportivo-la-coruna",
+    "name": "RC Deportivo La Coruña",
+    "short_name": "Deportivo La Coruña",
+    "league_id": 2,
+    "city": "La Coruña",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#8E2430",
+      "secondary": "#B0BEC5"
+    },
+    "badge": "badges/rc-deportivo-la-coruna.svg"
+  },
+  {
+    "id": 32,
+    "slug": "rcd-espanyol-de-barcelona",
+    "name": "RCD Espanyol de Barcelona",
+    "short_name": "Espanyol",
+    "league_id": 2,
+    "city": "Barcelona",
+    "stadium": "Estadi Olímpic Lluís Companys",
+    "founded": null,
+    "colors": {
+      "primary": "#5D4037",
+      "secondary": "#B0BEC5"
+    },
+    "badge": "badges/rcd-espanyol-de-barcelona.svg"
+  },
+  {
+    "id": 33,
+    "slug": "rayo-vallecano-de-madrid",
+    "name": "Rayo Vallecano de Madrid",
+    "short_name": "Rayo Vallecano",
+    "league_id": 2,
+    "city": "Madrid",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#AD1457",
+      "secondary": "#90CAF9"
+    },
+    "badge": "badges/rayo-vallecano-de-madrid.svg"
+  },
+  {
+    "id": 34,
+    "slug": "real-betis-balompie",
+    "name": "Real Betis Balompié",
+    "short_name": "Real Betis",
+    "league_id": 2,
+    "city": "Sevilla",
+    "stadium": "Estadio Benito Villamarín",
+    "founded": null,
+    "colors": {
+      "primary": "#F9A825",
+      "secondary": "#212121"
+    },
+    "badge": "badges/real-betis-balompie.svg"
+  },
+  {
+    "id": 35,
+    "slug": "real-madrid-cf",
+    "name": "Real Madrid CF",
+    "short_name": "Real Madrid",
+    "league_id": 2,
+    "city": "Madrid",
+    "stadium": "Estadio Santiago Bernabéu",
+    "founded": null,
+    "colors": {
+      "primary": "#1F3A93",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/real-madrid-cf.svg"
+  },
+  {
+    "id": 36,
+    "slug": "real-racing-club-de-santander",
+    "name": "Real Racing Club de Santander",
+    "short_name": "Racing Santander",
+    "league_id": 2,
+    "city": "Santander",
+    "stadium": null,
+    "founded": 1913,
+    "colors": {
+      "primary": "#5D4037",
+      "secondary": "#FFFFFF"
+    },
+    "badge": "badges/real-racing-club-de-santander.svg"
+  },
+  {
+    "id": 37,
+    "slug": "real-sociedad-de-futbol",
+    "name": "Real Sociedad de Fútbol",
+    "short_name": "Real Sociedad",
+    "league_id": 2,
+    "city": "San Sebastián",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#1F3A93",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/real-sociedad-de-futbol.svg"
+  },
+  {
+    "id": 38,
+    "slug": "sevilla-fc",
+    "name": "Sevilla FC",
+    "short_name": "Sevilla",
+    "league_id": 2,
+    "city": "Sevilla",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#6A1B9A",
+      "secondary": "#90CAF9"
+    },
+    "badge": "badges/sevilla-fc.svg"
+  },
+  {
+    "id": 39,
+    "slug": "valencia-cf",
+    "name": "Valencia CF",
+    "short_name": "Valencia",
+    "league_id": 2,
+    "city": "Valencia",
+    "stadium": "Estadio Mestalla",
+    "founded": null,
+    "colors": {
+      "primary": "#212121",
+      "secondary": "#F5F0E1"
+    },
+    "badge": "badges/valencia-cf.svg"
+  },
+  {
+    "id": 40,
+    "slug": "villarreal-cf",
+    "name": "Villarreal CF",
+    "short_name": "Villarreal",
+    "league_id": 2,
+    "city": "Villarreal",
+    "stadium": null,
+    "founded": null,
+    "colors": {
+      "primary": "#8E2430",
+      "secondary": "#FFD54F"
+    },
+    "badge": "badges/villarreal-cf.svg"
+  }
+]

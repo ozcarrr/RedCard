@@ -1,0 +1,470 @@
+{
+  "leagues": [
+    {
+      "slug": "premier-league",
+      "name": "English Premier League",
+      "country": "England",
+      "season": "2026/27",
+      "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/en.1.json",
+      "clubs": [
+        {
+          "name": "AFC Bournemouth",
+          "short_name": "Bournemouth",
+          "city": "Bournemouth",
+          "stadium": "Dean Court",
+          "founded": 1890,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L384"
+          ]
+        },
+        {
+          "name": "Arsenal FC",
+          "short_name": "Arsenal",
+          "city": "London",
+          "stadium": "Emirates Stadium",
+          "founded": 1886,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L8"
+          ]
+        },
+        {
+          "name": "Aston Villa FC",
+          "short_name": "Aston Villa",
+          "city": "Birmingham",
+          "stadium": "Villa Park",
+          "founded": 1874,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L171"
+          ]
+        },
+        {
+          "name": "Brentford FC",
+          "short_name": "Brentford",
+          "city": "London",
+          "stadium": "Griffin Park",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L49"
+          ]
+        },
+        {
+          "name": "Brighton & Hove Albion FC",
+          "short_name": "Brighton",
+          "city": "Falmer",
+          "stadium": "American Express Stadium",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L401"
+          ]
+        },
+        {
+          "name": "Chelsea FC",
+          "short_name": "Chelsea",
+          "city": "London",
+          "stadium": "Stamford Bridge",
+          "founded": 1905,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L14"
+          ]
+        },
+        {
+          "name": "Coventry City FC",
+          "short_name": "Coventry City",
+          "city": "Coventry",
+          "stadium": "Ricoh Arena",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L226"
+          ]
+        },
+        {
+          "name": "Crystal Palace FC",
+          "short_name": "Crystal Palace",
+          "city": "London",
+          "stadium": "Selhurst Park",
+          "founded": 1905,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L30"
+          ]
+        },
+        {
+          "name": "Everton FC",
+          "short_name": "Everton",
+          "city": "Liverpool",
+          "stadium": "Goodison Park",
+          "founded": 1878,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L93"
+          ]
+        },
+        {
+          "name": "Fulham FC",
+          "short_name": "Fulham",
+          "city": "London",
+          "stadium": "Craven Cottage",
+          "founded": 1879,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L24"
+          ]
+        },
+        {
+          "name": "Hull City AFC",
+          "short_name": "Hull City",
+          "city": "Hull",
+          "stadium": "KC Stadium",
+          "founded": 1904,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L288"
+          ]
+        },
+        {
+          "name": "Ipswich Town FC",
+          "short_name": "Ipswich Town",
+          "city": "Ipswich",
+          "stadium": "Portman Road",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L372"
+          ]
+        },
+        {
+          "name": "Leeds United FC",
+          "short_name": "Leeds United",
+          "city": "Leeds",
+          "stadium": "Elland Road",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L266"
+          ]
+        },
+        {
+          "name": "Liverpool FC",
+          "short_name": "Liverpool",
+          "city": "Liverpool",
+          "stadium": "Anfield",
+          "founded": 1892,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L96"
+          ]
+        },
+        {
+          "name": "Manchester City FC",
+          "short_name": "Manchester City",
+          "city": "Manchester",
+          "stadium": "Etihad Stadium",
+          "founded": 1880,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L128"
+          ]
+        },
+        {
+          "name": "Manchester United FC",
+          "short_name": "Manchester United",
+          "city": "Manchester",
+          "stadium": "Old Trafford",
+          "founded": 1878,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L124"
+          ]
+        },
+        {
+          "name": "Newcastle United FC",
+          "short_name": "Newcastle United",
+          "city": "Newcastle upon Tyne",
+          "stadium": "St James' Park",
+          "founded": 1892,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L181"
+          ]
+        },
+        {
+          "name": "Nottingham Forest FC",
+          "short_name": "Nottingham Forest",
+          "city": "West Bridgford",
+          "stadium": "City Ground",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L378"
+          ]
+        },
+        {
+          "name": "Sunderland AFC",
+          "short_name": "Sunderland",
+          "city": "Sunderland",
+          "stadium": "Stadium of Light",
+          "founded": 1879,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L212"
+          ]
+        },
+        {
+          "name": "Tottenham Hotspur FC",
+          "short_name": "Tottenham Hotspur",
+          "city": "London",
+          "stadium": "White Hart Lane",
+          "founded": 1882,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/en.1.json",
+            "sources/openfootball/clubs/europe/england/eng.clubs.txt#L18"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "primera-division",
+      "name": "Primera División",
+      "country": "Spain",
+      "season": "2026/27",
+      "source_url": "https://github.com/openfootball/football.json/blob/e6744429ee395bc86f247348c6184bb08d4eb361/2026-27/es.1.json",
+      "clubs": [
+        {
+          "name": "Athletic Club",
+          "short_name": "Athletic Club",
+          "city": "Bilbao",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L184"
+          ]
+        },
+        {
+          "name": "CA Osasuna",
+          "short_name": "Osasuna",
+          "city": "Pamplona",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L289"
+          ]
+        },
+        {
+          "name": "Club Atlético de Madrid",
+          "short_name": "Atlético Madrid",
+          "city": "Madrid",
+          "stadium": "Estadio Metropolitano",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L7",
+            "sources/openfootball/clubs/europe/spain/es.stadiums.txt#L11"
+          ]
+        },
+        {
+          "name": "Deportivo Alavés",
+          "short_name": "Alavés",
+          "city": "Vitoria",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L179"
+          ]
+        },
+        {
+          "name": "Elche CF",
+          "short_name": "Elche",
+          "city": "Elche",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L148"
+          ]
+        },
+        {
+          "name": "FC Barcelona",
+          "short_name": "Barcelona",
+          "city": "Barcelona",
+          "stadium": "Camp Nou",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L80",
+            "sources/openfootball/clubs/europe/spain/es.stadiums.txt#L24"
+          ]
+        },
+        {
+          "name": "Getafe CF",
+          "short_name": "Getafe",
+          "city": "Madrid",
+          "stadium": "Coliseum Alfonso Pérez",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L18",
+            "sources/openfootball/clubs/europe/spain/es.stadiums.txt#L44"
+          ]
+        },
+        {
+          "name": "Levante UD",
+          "short_name": "Levante",
+          "city": "Valencia",
+          "stadium": "Estadi Ciutat de València",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L138",
+            "sources/openfootball/clubs/europe/spain/es.stadiums.txt#L42"
+          ]
+        },
+        {
+          "name": "Málaga CF",
+          "short_name": "Málaga",
+          "city": "Málaga",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L38"
+          ]
+        },
+        {
+          "name": "RC Celta de Vigo",
+          "short_name": "Celta Vigo",
+          "city": "Vigo",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L123"
+          ]
+        },
+        {
+          "name": "RC Deportivo La Coruña",
+          "short_name": "Deportivo La Coruña",
+          "city": "La Coruña",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L118"
+          ]
+        },
+        {
+          "name": "RCD Espanyol de Barcelona",
+          "short_name": "Espanyol",
+          "city": "Barcelona",
+          "stadium": "Estadi Olímpic Lluís Companys",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L85",
+            "sources/openfootball/clubs/europe/spain/es.stadiums.txt#L28"
+          ]
+        },
+        {
+          "name": "Rayo Vallecano de Madrid",
+          "short_name": "Rayo Vallecano",
+          "city": "Madrid",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L21"
+          ]
+        },
+        {
+          "name": "Real Betis Balompié",
+          "short_name": "Real Betis",
+          "city": "Sevilla",
+          "stadium": "Estadio Benito Villamarín",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L52",
+            "sources/openfootball/clubs/europe/spain/es.stadiums.txt#L35"
+          ]
+        },
+        {
+          "name": "Real Madrid CF",
+          "short_name": "Real Madrid",
+          "city": "Madrid",
+          "stadium": "Estadio Santiago Bernabéu",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L13",
+            "sources/openfootball/clubs/europe/spain/es.stadiums.txt#L7"
+          ]
+        },
+        {
+          "name": "Real Racing Club de Santander",
+          "short_name": "Racing Santander",
+          "city": "Santander",
+          "stadium": null,
+          "founded": 1913,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L340"
+          ]
+        },
+        {
+          "name": "Real Sociedad de Fútbol",
+          "short_name": "Real Sociedad",
+          "city": "San Sebastián",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L173"
+          ]
+        },
+        {
+          "name": "Sevilla FC",
+          "short_name": "Sevilla",
+          "city": "Sevilla",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L45"
+          ]
+        },
+        {
+          "name": "Valencia CF",
+          "short_name": "Valencia",
+          "city": "Valencia",
+          "stadium": "Estadio Mestalla",
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L136",
+            "sources/openfootball/clubs/europe/spain/es.stadiums.txt#L41"
+          ]
+        },
+        {
+          "name": "Villarreal CF",
+          "short_name": "Villarreal",
+          "city": "Villarreal",
+          "stadium": null,
+          "founded": null,
+          "sources": [
+            "sources/openfootball/football.json/2026-27/es.1.json",
+            "sources/openfootball/clubs/europe/spain/es.clubs.txt#L157"
+          ]
+        }
+      ]
+    }
+  ]
+}

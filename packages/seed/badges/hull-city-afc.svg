@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 142" width="120" height="142" role="img" aria-labelledby="rc-hull-city-afc-t">
+<title id="rc-hull-city-afc-t">Hull City — generic RedCard! badge</title>
+<defs><clipPath id="rc-hull-city-afc"><path d="M60 6 L112 18 V66 C112 100 90 122 60 136 C30 122 8 100 8 66 V18 Z"/></clipPath></defs>
+<path d="M60 6 L112 18 V66 C112 100 90 122 60 136 C30 122 8 100 8 66 V18 Z" fill="#EF6C00" stroke="#FFFFFF" stroke-width="5"/>
+<rect x="8" y="50" width="104" height="36" fill="#FFFFFF" clip-path="url(#rc-hull-city-afc)"/>
+<text x="60" y="69" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="700" letter-spacing="1" fill="#111111">HC</text>
+<path d="M60 20 l4 9 h9 l-7 6 l3 9 l-9 -6 l-9 6 l3 -9 l-7 -6 h9 Z" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,82 @@
+# RedCard! — Deliberately Vulnerable Football App
+#
+# ⚠ SECURITY NOTE — READ BEFORE EDITING
+# This application is INTENTIONALLY VULNERABLE. Every published port below is
+# bound to 127.0.0.1 ON PURPOSE so the app is reachable only from this machine.
+# Do NOT change "127.0.0.1:..." to "0.0.0.0:..." (or drop the IP), do not put
+# it behind a public reverse proxy, and never deploy it on a public server.
+#
+# Usage:  docker compose up -d --build   ->  http://127.0.0.1:3000
+#         (the first start migrates and seeds the database automatically)
+#         docker compose down            (add -v to also wipe the database)
+# Local development (PostgreSQL published on 127.0.0.1:5432):
+#         docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d db
+#
+# Containment (not challenges — see SECURITY.md):
+# - The app connects as `redcard`, a NON-superuser role (db/init/01-app-role.sql);
+#   `postgres` is only the bootstrap superuser and is never used by the app.
+# - The database is on an internal-only network: no published port, no internet.
+# - Nothing restarts on its own: the app is not running after a reboot.
+
+name: redcard
+
+services:
+  db:
+    build: ./db
+    image: redcard-db:local
+    environment:
+      # Bootstrap superuser, used only by the image's init scripts.
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - redcard-db:/var/lib/postgresql/data
+    networks:
+      - backend
+    # No `ports:` here on purpose. docker-compose.dev.yml publishes 5432 on
+    # 127.0.0.1 for local development.
+    healthcheck:
+      # TCP (-h 127.0.0.1) so it only passes once the init scripts have run
+      # (the image's temporary init server listens on the unix socket only).
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U redcard -d redcard"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+  app:
+    build: .
+    image: redcard-app:local
+    env_file:
+      - path: .env
+        required: false # the app runs fine without a .env (AI challenges disabled)
+    environment:
+      DATABASE_URL: postgres://redcard:redcard@db:5432/redcard
+      PORT: "3000"
+    # Apply pending migrations, seed an empty database (first start only), then
+    # start the server. Existing data is kept across restarts.
+    command: ["sh", "-c", "node apps/api/src/db/bootstrap.ts && exec node apps/api/src/server.ts"]
+    ports:
+      # Localhost only. Do NOT change to 0.0.0.0 — see the note at the top.
+      - "127.0.0.1:3000:3000"
+    networks:
+      - default # egress for the optional LLM provider
+      - backend # database
+    depends_on:
+      db:
+        condition: service_healthy
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: "no"
+
+networks:
+  # Internal: containers on it can talk to each other but not to the internet,
+  # and nothing on it can be published to the host.
+  backend:
+    internal: true
+
+volumes:
+  redcard-db:

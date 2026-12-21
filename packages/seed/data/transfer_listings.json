@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "player_id": 566,
+    "seller_manager_id": null,
+    "asking_price": 16300000,
+    "status": "open",
+    "created_at": "2026-11-15T17:51:00Z"
+  },
+  {
+    "id": 2,
+    "player_id": 103,
+    "seller_manager_id": 6,
+    "asking_price": 3700000,
+    "status": "open",
+    "created_at": "2026-11-17T07:12:00Z"
+  },
+  {
+    "id": 3,
+    "player_id": 397,
+    "seller_manager_id": null,
+    "asking_price": 21800000,
+    "status": "open",
+    "created_at": "2026-11-20T05:18:00Z"
+  },
+  {
+    "id": 4,
+    "player_id": 830,
+    "seller_manager_id": null,
+    "asking_price": 1600000,
+    "status": "open",
+    "created_at": "2026-11-20T10:22:00Z"
+  },
+  {
+    "id": 5,
+    "player_id": 669,
+    "seller_manager_id": null,
+    "asking_price": 4900000,
+    "status": "open",
+    "created_at": "2026-11-20T16:50:00Z"
+  },
+  {
+    "id": 6,
+    "player_id": 146,
+    "seller_manager_id": 4,
+    "asking_price": 2500000,
+    "status": "open",
+    "created_at": "2026-11-21T11:32:00Z"
+  },
+  {
+    "id": 7,
+    "player_id": 690,
+    "seller_manager_id": null,
+    "asking_price": 200000,
+    "status": "open",
+    "created_at": "2026-11-21T18:42:00Z"
+  },
+  {
+    "id": 8,
+    "player_id": 520,
+    "seller_manager_id": 10,
+    "asking_price": 15100000,
+    "status": "open",
+    "created_at": "2026-11-22T02:59:00Z"
+  },
+  {
+    "id": 9,
+    "player_id": 22,
+    "seller_manager_id": null,
+    "asking_price": 4800000,
+    "status": "open",
+    "created_at": "2026-11-27T03:42:00Z"
+  },
+  {
+    "id": 10,
+    "player_id": 176,
+    "seller_manager_id": null,
+    "asking_price": 3100000,
+    "status": "open",
+    "created_at": "2026-11-27T21:54:00Z"
+  },
+  {
+    "id": 11,
+    "player_id": 816,
+    "seller_manager_id": null,
+    "asking_price": 9600000,
+    "status": "open",
+    "created_at": "2026-11-28T02:42:00Z"
+  },
+  {
+    "id": 12,
+    "player_id": 349,
+    "seller_manager_id": 8,
+    "asking_price": 30300000,
+    "status": "open",
+    "created_at": "2026-11-28T19:53:00Z"
+  },
+  {
+    "id": 13,
+    "player_id": 386,
+    "seller_manager_id": 2,
+    "asking_price": 5500000,
+    "status": "open",
+    "created_at": "2026-11-29T16:17:00Z"
+  },
+  {
+    "id": 14,
+    "player_id": 264,
+    "seller_manager_id": 2,
+    "asking_price": 5600000,
+    "status": "open",
+    "created_at": "2026-12-01T16:00:00Z"
+  },
+  {
+    "id": 15,
+    "player_id": 177,
+    "seller_manager_id": null,
+    "asking_price": 6400000,
+    "status": "open",
+    "created_at": "2026-12-04T13:15:00Z"
+  },
+  {
+    "id": 16,
+    "player_id": 331,
+    "seller_manager_id": null,
+    "asking_price": 2300000,
+    "status": "open",
+    "created_at": "2026-12-08T05:05:00Z"
+  },
+  {
+    "id": 17,
+    "player_id": 465,
+    "seller_manager_id": null,
+    "asking_price": 3300000,
+    "status": "open",
+    "created_at": "2026-12-08T23:42:00Z"
+  },
+  {
+    "id": 18,
+    "player_id": 193,
+    "seller_manager_id": 5,
+    "asking_price": 7700000,
+    "status": "open",
+    "created_at": "2026-12-09T05:59:00Z"
+  },
+  {
+    "id": 19,
+    "player_id": 886,
+    "seller_manager_id": 11,
+    "asking_price": 27100000,
+    "status": "open",
+    "created_at": "2026-12-10T15:51:00Z"
+  },
+  {
+    "id": 20,
+    "player_id": 70,
+    "seller_manager_id": 6,
+    "asking_price": 12100000,
+    "status": "open",
+    "created_at": "2026-12-12T03:41:00Z"
+  },
+  {
+    "id": 21,
+    "player_id": 801,
+    "seller_manager_id": 11,
+    "asking_price": 3900000,
+    "status": "open",
+    "created_at": "2026-12-12T10:37:00Z"
+  },
+  {
+    "id": 22,
+    "player_id": 52,
+    "seller_manager_id": null,
+    "asking_price": 3400000,
+    "status": "open",
+    "created_at": "2026-12-13T07:02:00Z"
+  },
+  {
+    "id": 23,
+    "player_id": 300,
+    "seller_manager_id": null,
+    "asking_price": 15100000,
+    "status": "open",
+    "created_at": "2026-12-13T19:42:00Z"
+  },
+  {
+    "id": 24,
+    "player_id": 824,
+    "seller_manager_id": null,
+    "asking_price": 2000000,
+    "status": "open",
+    "created_at": "2026-12-14T11:23:00Z"
+  },
+  {
+    "id": 25,
+    "player_id": 460,
+    "seller_manager_id": 7,
+    "asking_price": 2000000,
+    "status": "open",
+    "created_at": "2026-12-14T23:15:00Z"
+  },
+  {
+    "id": 26,
+    "player_id": 512,
+    "seller_manager_id": null,
+    "asking_price": 2800000,
+    "status": "open",
+    "created_at": "2026-12-15T08:46:00Z"
+  },
+  {
+    "id": 27,
+    "player_id": 444,
+    "seller_manager_id": null,
+    "asking_price": 6200000,
+    "status": "open",
+    "created_at": "2026-12-16T03:52:00Z"
+  },
+  {
+    "id": 28,
+    "player_id": 110,
+    "seller_manager_id": 8,
+    "asking_price": 5500000,
+    "status": "open",
+    "created_at": "2026-12-16T19:51:00Z"
+  },
+  {
+    "id": 29,
+    "player_id": 127,
+    "seller_manager_id": null,
+    "asking_price": 5400000,
+    "status": "open",
+    "created_at": "2026-12-19T03:22:00Z"
+  },
+  {
+    "id": 30,
+    "player_id": 15,
+    "seller_manager_id": null,
+    "asking_price": 1500000,
+    "status": "open",
+    "created_at": "2026-12-19T14:22:00Z"
+  }
+]

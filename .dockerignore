@@ -1,0 +1,22 @@
+**/node_modules
+**/dist
+**/coverage
+**/*.log
+**/*.tsbuildinfo
+# Secrets: never copy any .env file (root or nested) into the image.
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+Dockerfile
+docker-compose.yml
+docker-compose.*.yml
+.dockerignore
+db

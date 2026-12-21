@@ -1,0 +1,23 @@
+id: sqli-player-search
+title:
+  en: "Offside trap"
+  es: "La trampa del fuera de juego"
+category: injection
+owasp: ["A05:2025"]
+difficulty: 2
+requires_llm: false
+description:
+  en: >-
+    The player search only ever shows footballers, but the managers' accounts live in the same database.
+    Make the search hand over other managers' accounts, password hashes included.
+  es: >-
+    El buscador de jugadores solo muestra futbolistas, pero las cuentas de los mánagers viven en la misma base de datos.
+    Haz que el buscador te entregue las cuentas de otros mánagers, con sus hashes de contraseña incluidos.
+hints:
+  - en: "Play with the search box and the filters. Does any input make the server answer with an error instead of a list of players?"
+    es: "Juega con el buscador y los filtros. ¿Hay alguna entrada que haga que el servidor responda con un error en vez de con una lista de jugadores?"
+  - en: "A single quote can tell you a lot. If your text ends up inside the SQL query, you can add SQL of your own to it."
+    es: "Una comilla simple puede decirte mucho. Si tu texto acaba dentro de la consulta SQL, puedes añadirle SQL de tu cosecha."
+  - en: "Results come back as player rows. A UNION SELECT with the same number of columns lets you slip rows from another table, such as managers, into the response."
+    es: "Los resultados vuelven como filas de jugadores. Un UNION SELECT con el mismo número de columnas te permite colar filas de otra tabla, como managers, en la respuesta."
+spoiler: docs/spoilers/sqli-player-search.md

@@ -1,0 +1,54 @@
+RedCard! — Deliberately Vulnerable Football App
+Seed data licence
+===============================================================================
+
+The application source code is licensed under the MIT License (see LICENSE).
+This file covers the bundled SEED DATA only.
+
+1. Fictional seed data: CC0 1.0 Universal
+-------------------------------------------------------------------------------
+
+The following data, generated for this project, is dedicated to the public
+domain under the Creative Commons CC0 1.0 Universal Public Domain Dedication:
+
+  - fictional players (names, attributes, ratings, market values, bios),
+  - fictional managers (user accounts), scouting notes and director reports,
+  - generated club badge artwork (generic SVGs built from colours and
+    initials) in packages/seed/badges/,
+  - any other generated content in packages/seed/data/.
+
+To the extent possible under law, the RedCard! contributors have waived all
+copyright and related or neighbouring rights to this data. You can copy,
+modify and distribute it, even for commercial purposes, without asking
+permission.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+Summary:         https://creativecommons.org/publicdomain/zero/1.0/
+
+All players, managers, bios and scouting notes are fictional. Any resemblance
+to real people, living or dead, is coincidental.
+
+2. Club facts: openfootball (public domain)
+-------------------------------------------------------------------------------
+
+Club names, cities, stadiums, founding years and competition structure are
+public facts taken from the openfootball project:
+
+  https://github.com/openfootball
+
+openfootball dedicates its data to the public domain ("Use as you please
+with no restrictions whatsoever"). No restrictions apply, but we gratefully
+credit the openfootball contributors.
+
+3. Trademarks and non-affiliation
+-------------------------------------------------------------------------------
+
+Club, league and competition names may be trademarks of their respective
+owners. They are used here only to identify the clubs as a matter of public
+fact. The badges in this project are original generic artwork, not official
+crests or logos.
+
+RedCard! is not affiliated with, endorsed by or sponsored by any club,
+league, federation or player. The CC0 dedication above covers only content
+created by the RedCard! contributors; it does not grant any rights in third
+parties' trademarks.

@@ -1,0 +1,25 @@
+id: idor-scouting-notes
+title:
+  en: "Peeking at the dugout"
+  es: "Espiando el banquillo"
+category: broken-access-control
+owasp: ["A01:2025"]
+difficulty: 1
+requires_llm: false
+description:
+  en: >-
+    Managers keep private scouting notes that only their author should be able to read.
+    Rumour has it the admin's notes hold the club's best-kept secrets.
+    Read a private scouting note that belongs to another manager.
+  es: >-
+    Los mánagers guardan notas de ojeo privadas que solo su autor debería poder leer.
+    Se rumorea que las notas del administrador esconden los secretos mejor guardados del club.
+    Lee una nota de ojeo privada que pertenezca a otro mánager.
+hints:
+  - en: "Open one of your own scouting notes and keep an eye on the network tab. How does the app ask the server for a single note?"
+    es: "Abre una de tus notas de ojeo y no pierdas de vista la pestaña de red. ¿Cómo le pide la aplicación al servidor una nota concreta?"
+  - en: "Note ids are plain numbers handed out in order. Does the server really check whose note it is before sending it back?"
+    es: "Los identificadores de las notas son números consecutivos. ¿Comprueba de verdad el servidor de quién es la nota antes de devolverla?"
+  - en: "Your notes list only shows your own notes and the public ones, so there are gaps in the numbering. Request the ids you can't see, starting with the lowest."
+    es: "Tu lista solo muestra tus notas y las públicas, así que hay huecos en la numeración. Pide los identificadores que no ves, empezando por los más bajos."
+spoiler: docs/spoilers/idor-scouting-notes.md

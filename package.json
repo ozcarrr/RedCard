@@ -1,0 +1,38 @@
+{
+  "name": "redcard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "RedCard! — Deliberately Vulnerable Football App. Intentionally insecure security-training app. Run on localhost only.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ozcarrr/RedCard.git"
+  },
+  "homepage": "https://github.com/ozcarrr/RedCard#readme",
+  "bugs": {
+    "url": "https://github.com/ozcarrr/RedCard/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors red,cyan \"npm run dev -w @redcard/api\" \"npm run dev -w @redcard/web\"",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "start": "npm run start -w @redcard/api",
+    "seed:generate": "npm run generate -w @redcard/seed --if-present",
+    "db:migrate": "npm run db:migrate -w @redcard/api",
+    "db:reset": "npm run db:reset -w @redcard/api",
+    "db:bootstrap": "npm run db:bootstrap -w @redcard/api"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2"
+  }
+}
