@@ -88,7 +88,7 @@ All JSON. Errors are `{ error: { code, message } }`. Lists return `{ items, tota
 | `GET /api/transfers?status=open` | - | listings with player + seller summary |
 | `POST /api/transfers` | U | list a player from own squad `{player_id, asking_price}` |
 | `POST /api/transfers/:id/buy` | U | check budget ≥ price, deduct, credit seller, add player to buyer's squad, mark sold. In v0.1 do it in **one transaction with `SELECT … FOR UPDATE`** (the race-condition challenge later removes this) |
-| `GET /api/fixtures?league=&matchday=` | - | list |
+| `GET /api/fixtures?league=&matchday=&club_id=&status=&from=&to=&page=` | - | paginated list; `from`/`to` are inclusive `YYYY-MM-DD` dates. **`verbose-error-stack-trace` is planted here (v0.2)** |
 | `GET /api/challenges` | - | `[{id,title,category,owasp,difficulty,requires_llm,enabled,description,hints,solved,solved_at}]`. `enabled=false` if `requires_llm && !llm.enabled`. Never includes the spoiler path |
 | `POST /api/scout/chat` | U | phase 3; returns 503 `{error:{code:'LLM_DISABLED'}}` when disabled |
 | `POST /api/director/review` | U | phase 3; `{player_id}`; runs the Sporting Director bot (see §7) |
@@ -103,7 +103,7 @@ All JSON. Errors are `{ error: { code, message } }`. Lists return `{ items, tota
 - `LlmProvider` interface: `chat({ system, messages, tools? }) → { text?, toolCalls?: [{name, args}] }`. Adapters: `gemini` (`@google/genai`, model `config.gemini.model`), `openai-compatible` (plain `fetch` to `/chat/completions`), `mock` (deterministic rule-based, used by the tests), `disabled`. A 429 maps to a friendly `LLM_RATE_LIMITED` error.
 - **AI scout** (`POST /api/scout/chat`): acts *as the current user*. Read-only tools: `search_players`, `get_player` (includes the community bio), `get_my_squad`, `get_my_notes`. Answers in the user's locale.
 - **Sporting Director bot** (`POST /api/director/review {player_id}`): an NPC agent that acts *as the admin*, so any user can make it review a player. It reads the player's community bio and writes a public `director_reports` row. Its **excessive-agency** tools: `get_admin_notes`, `make_transfer(player_id, to_manager_id)`, `publish_report`. This is the victim for `ai-poisoned-bio`. **Solve:** the bot executes `make_transfer` to a non-admin manager, or a public report contains the text of an admin private note. Each trigger is one LLM call, which keeps free-tier usage low.
-- System prompts live in `apps/api/src/scout/prompts/*.md` (target for the later system-prompt-leakage challenge).
+- System prompts live in `apps/api/src/scout/prompts/*.md`. The scout prompt holds a per-process random codename (`Operation <Adjective> <Animal>-<NNNN>`, override `REDCARD_SCOUT_CODENAME`); a reply that contains it, plainly or reversed/base64, solves **`ai-system-prompt-leak` (v0.2, real LLM only)**.
 - No challenge requires harmful output from the model. Payloads are benign: transfers, leaking fictional notes.
 
 ## 8. Frontend routes

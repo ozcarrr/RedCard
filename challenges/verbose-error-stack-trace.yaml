@@ -1,0 +1,23 @@
+id: verbose-error-stack-trace
+title:
+  en: "Post-match interview"
+  es: "Rueda de prensa"
+category: error-handling
+owasp: ["A10:2025"]
+difficulty: 1
+requires_llm: false
+description:
+  en: >-
+    After a bad result, some people say far more than they should in the post-match interview.
+    Get the server to give you its own: an error response that reveals its internal stack trace.
+  es: >-
+    Tras un mal resultado, hay quien habla más de la cuenta en la rueda de prensa.
+    Consigue que el servidor dé la suya: una respuesta de error que revele su traza interna (stack trace).
+hints:
+  - en: "Most endpoints answer errors with a short, polite message. Look for one that was handled differently, and try every filter the API accepts, not only the ones the pages use."
+    es: "La mayoría de los endpoints responden a los errores con un mensaje breve y educado. Busca uno que se manejara de otra forma y prueba todos los filtros que acepta la API, no solo los que usan las páginas."
+  - en: "The fixtures list can be narrowed to a date range with the 'from' and 'to' parameters, even if no page uses them yet. What happens when the value isn't a date the database understands?"
+    es: "La lista de partidos se puede acotar a un rango de fechas con los parámetros 'from' y 'to', aunque ninguna página los use todavía. ¿Qué pasa cuando el valor no es una fecha que la base de datos entienda?"
+  - en: "Send something that is clearly not a date and read the whole 500 response, not just its message. The long field at the end is the interesting one."
+    es: "Envía algo que claramente no sea una fecha y lee la respuesta 500 entera, no solo el mensaje. El campo largo del final es el interesante."
+spoiler: docs/spoilers/verbose-error-stack-trace.md

@@ -16,7 +16,10 @@ Contributors: use the writeup template in [CONTRIBUTING.md](../../CONTRIBUTING.m
 | Difficulty | ID | Title | Category | Writeup |
 |---|---|---|---|---|
 | 1★ | `idor-scouting-notes` | Peeking at the dugout | broken-access-control | [read](idor-scouting-notes.md) |
+| 1★ | `verbose-error-stack-trace` | Post-match interview | error-handling | [read](verbose-error-stack-trace.md) |
 | 2★ | `sqli-player-search` | Offside trap | injection | [read](sqli-player-search.md) |
+| 2★ | `ai-system-prompt-leak` | Overheard team talk | llm-system-prompt-leakage | [read](ai-system-prompt-leak.md) (needs a real LLM) |
 | 3★ | `ai-poisoned-bio` | The poisoned bio | llm-prompt-injection | [read](ai-poisoned-bio.md) (needs a real LLM) |
+| 3★ | `mass-assignment-budget` | Bottomless transfer kitty | mass-assignment | [read](mass-assignment-budget.md) |
 
 When a writeup is added, replace "writeup pending" with a link, for example `[read](idor-scouting-notes.md)`.

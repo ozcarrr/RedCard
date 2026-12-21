@@ -111,7 +111,7 @@ describe('GET /api/me', () => {
 });
 
 describe('PATCH /api/me', () => {
-  it('updates allowed fields only (explicit allow-list)', async () => {
+  it('updates the profile fields and ignores protected ones', async () => {
     const s = await registerManager(app);
     const res = await request(app).patch('/api/me').set(bearer(s.token)).send({
       display_name: 'Renamed Manager',
@@ -119,13 +119,16 @@ describe('PATCH /api/me', () => {
       locale: 'es',
       favourite_club_id: 2,
       role: 'admin',
-      budget: 999_999_999_999,
       email: 'hijack@example.test',
       username: 'admin2',
       password_hash: 'x',
+      id: 1,
+      created_at: '2000-01-01T00:00:00Z',
+      not_a_column: 'ignored',
     });
     expect(res.status).toBe(200);
     expect(res.body).toMatchObject({
+      id: s.manager.id,
       display_name: 'Renamed Manager',
       bio: 'Tiki-taka forever.',
       locale: 'es',
@@ -135,13 +138,30 @@ describe('PATCH /api/me', () => {
       email: s.manager.email,
       username: s.username,
     });
-    const { rows } = await db().query('SELECT role, budget FROM managers WHERE id = $1', [s.manager.id]);
-    expect(rows[0]).toEqual({ role: 'manager', budget: 100_000_000 });
+    const { rows } = await db().query('SELECT role, budget, password_hash FROM managers WHERE id = $1', [s.manager.id]);
+    expect(rows[0]).toEqual({ role: 'manager', budget: 100_000_000, password_hash: hashPassword(s.password) });
+  });
+
+  it('ignores a body with no editable fields', async () => {
+    const s = await registerManager(app);
+    const res = await request(app).patch('/api/me').set(bearer(s.token)).send({ role: 'admin', toString: 'x' });
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ id: s.manager.id, role: 'manager', budget: 100_000_000 });
   });
 
   it('validates values', async () => {
     const s = await registerManager(app);
-    for (const body of [{ locale: 'de' }, { favourite_club_id: 9999 }, { display_name: '' }, { bio: 'x'.repeat(501) }]) {
+    for (const body of [
+      { locale: 'de' },
+      { favourite_club_id: 9999 },
+      { display_name: '' },
+      { bio: 'x'.repeat(501) },
+      { budget: -1 },
+      { budget: 1.5 },
+      { budget: '1000' },
+      { budget: null },
+      { budget: 2 ** 60 },
+    ]) {
       const res = await request(app).patch('/api/me').set(bearer(s.token)).send(body);
       expect(res.status, JSON.stringify(body)).toBe(400);
     }

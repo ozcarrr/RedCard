@@ -14,13 +14,20 @@ import { db, getChallenge, makeApp, resetChallenge } from './helpers.ts';
 
 const app = makeApp();
 const STARTERS = ['idor-scouting-notes', 'sqli-player-search', 'ai-poisoned-bio'];
+// Every committed challenge, in the loader's order (difficulty, then id). New challenges are picked up automatically.
+const ALL_IDS = loadChallengeDefinitions().map((d) => d.id);
+const byDifficultyThenId = (a: { difficulty: number; id: string }, b: { difficulty: number; id: string }) =>
+  a.difficulty - b.difficulty || a.id.localeCompare(b.id);
 
 describe('GET /api/challenges', () => {
   it('lists the starter challenges in difficulty order without spoilers', async () => {
     const res = await request(app).get('/api/challenges');
     expect(res.status).toBe(200);
     expect(Array.isArray(res.body)).toBe(true);
-    expect(res.body.map((c: { id: string }) => c.id)).toEqual(STARTERS);
+    const ids = res.body.map((c: { id: string }) => c.id);
+    expect(ids).toEqual(ALL_IDS);
+    for (const id of STARTERS) expect(ids).toContain(id);
+    expect([...res.body].sort(byDifficultyThenId).map((c: { id: string }) => c.id)).toEqual(ids);
     for (const c of res.body) {
       expect(Object.keys(c).sort()).toEqual(
         ['category', 'description', 'difficulty', 'enabled', 'hints', 'id', 'owasp', 'requires_llm', 'solved', 'solved_at', 'title'].sort(),
@@ -72,7 +79,7 @@ describe('GET /api/challenges', () => {
 
   it('db:reset synced one row per challenge', async () => {
     const { rows } = await db().query('SELECT id FROM challenges ORDER BY id');
-    expect(rows.map((r) => r.id).sort()).toEqual([...STARTERS].sort());
+    expect(rows.map((r) => r.id).sort()).toEqual([...ALL_IDS].sort());
   });
 });
 
@@ -147,7 +154,8 @@ spoiler: docs/spoilers/demo-challenge.md
 
   it('the committed challenges/*.yaml files are valid', () => {
     const defs = loadChallengeDefinitions();
-    expect(defs.map((d) => d.id)).toEqual(STARTERS);
+    for (const id of STARTERS) expect(defs.map((d) => d.id)).toContain(id);
+    expect([...defs].sort(byDifficultyThenId).map((d) => d.id)).toEqual(defs.map((d) => d.id));
     for (const d of defs) expect(d.spoiler).toBe(`docs/spoilers/${d.id}.md`);
   });
 });

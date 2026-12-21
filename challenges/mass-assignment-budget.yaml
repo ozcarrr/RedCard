@@ -1,0 +1,25 @@
+id: mass-assignment-budget
+title:
+  en: "Bottomless transfer kitty"
+  es: "Hucha de fichajes sin fondo"
+category: mass-assignment
+owasp: ["A08:2025"]
+difficulty: 3
+requires_llm: false
+description:
+  en: >-
+    Every new manager starts with a €100M transfer budget, and the only honest way to grow it is to
+    sell players. The board would never sign off on more money for you.
+    Top up your own transfer budget without selling anyone.
+  es: >-
+    Cada mánager nuevo empieza con un presupuesto de fichajes de 100 M€, y la única forma honrada de
+    aumentarlo es vender jugadores. La directiva jamás te daría más dinero.
+    Aumenta tu propio presupuesto de fichajes sin vender a nadie.
+hints:
+  - en: "Save your profile with the network tab open. Compare what the page sends with what the server answers back about you."
+    es: "Guarda tu perfil con la pestaña de red abierta. Compara lo que envía la página con lo que el servidor responde sobre ti."
+  - en: "The profile form only sends a handful of fields, but your manager record has more. What does the server do with fields the form never sends?"
+    es: "El formulario de perfil solo envía unos pocos campos, pero tu ficha de mánager tiene más. ¿Qué hace el servidor con los campos que el formulario nunca envía?"
+  - en: "The server protects some fields of your record from changes, but not all of them. Replay the profile update yourself and add the one that matters for the transfer market."
+    es: "El servidor protege algunos campos de tu ficha, pero no todos. Repite tú mismo la actualización del perfil y añade el que importa en el mercado de fichajes."
+spoiler: docs/spoilers/mass-assignment-budget.md

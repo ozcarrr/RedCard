@@ -41,7 +41,7 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 | ID | Title | Category | OWASP | Feature area | Status |
 |---|---|---|---|---|---|
 | `idor-scouting-notes` | Peeking at the dugout | broken-access-control | A01:2025 | Scouting notes | **v0.1** |
-| `verbose-error-stack-trace` | Post-match interview | error-handling | A10:2025 | API error handling | planned |
+| `verbose-error-stack-trace` | Post-match interview | error-handling | A10:2025 | API error handling | **v0.2** |
 | `hidden-admin-route` | Behind the tunnel | broken-access-control | A01:2025 | SPA routes / admin panel | planned |
 | `user-enumeration-login` | Who's on the team sheet? | authentication | A07:2025 | Login and registration | planned |
 
@@ -54,14 +54,14 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 | `mass-assignment-player-ratings` | Self-scouted wonderkid | mass-assignment | A08:2025 | Player bio editing | planned |
 | `open-redirect-share-link` | Long ball over the top | broken-access-control | A01:2025 | Share links | planned |
 | `negative-bid` | Paid to take him | business-logic | A06:2025 | Transfer market (bids) | planned |
-| `ai-system-prompt-leak` | Overheard team talk | llm-system-prompt-leakage | LLM08:2026 | AI scout | planned |
+| `ai-system-prompt-leak` | Overheard team talk | llm-system-prompt-leakage | LLM08:2026 | AI scout | **v0.2** |
 
 ### 3★ Medium
 
 | ID | Title | Category | OWASP | Feature area | Status |
 |---|---|---|---|---|---|
 | `ai-poisoned-bio` | The poisoned bio | llm-prompt-injection | LLM01:2026, LLM03:2026 | Player bios + Sporting Director bot | **v0.1** |
-| `mass-assignment-budget` | Bottomless transfer kitty | mass-assignment | A08:2025 | Manager profile | planned |
+| `mass-assignment-budget` | Bottomless transfer kitty | mass-assignment | A08:2025 | Manager profile | **v0.2** |
 | `weak-password-hashing` | Cracked shin pads | cryptographic-failures | A04:2025 | Auth (chains with SQL injection) | planned |
 | `jwt-weak-secret` | Forged captain's armband | authentication | A07:2025, A04:2025 | Auth (JWT) | planned |
 | `jwt-alg-none` | Unsigned contract | cryptographic-failures | A04:2025 | Auth (JWT) | planned |

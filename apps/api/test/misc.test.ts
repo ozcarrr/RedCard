@@ -66,6 +66,26 @@ describe('leagues, clubs, fixtures', () => {
     expect(all.body.total).toBe(760);
     expect((await request(app).get('/api/fixtures?matchday=x')).status).toBe(400);
   });
+
+  it('GET /api/fixtures filters by an inclusive date range', async () => {
+    const res = await request(app).get('/api/fixtures?from=2026-08-14&to=2026-08-16&page_size=100');
+    expect(res.status).toBe(200);
+    expect(res.body.total).toBeGreaterThan(0);
+    expect(res.body.items).toHaveLength(res.body.total);
+    for (const f of res.body.items) {
+      expect(f.kickoff >= '2026-08-14T00:00:00' && f.kickoff < '2026-08-17T00:00:00', f.kickoff).toBe(true);
+    }
+    // `to` includes the whole day: the fixtures on 2026-08-14 are found with from = to.
+    const oneDay = await request(app).get('/api/fixtures?from=2026-08-14&to=2026-08-14');
+    expect(oneDay.body.total).toBeGreaterThan(0);
+    expect(oneDay.body.total).toBeLessThanOrEqual(res.body.total);
+    // Combines with the other filters; an empty range is just empty.
+    const pl = await request(app).get('/api/fixtures?league=premier-league&from=2026-08-14&to=2026-08-16');
+    for (const f of pl.body.items) expect(f.league.slug).toBe('premier-league');
+    const none = await request(app).get('/api/fixtures?from=2030-01-01');
+    expect(none.status).toBe(200);
+    expect(none.body).toMatchObject({ items: [], total: 0 });
+  });
 });
 
 describe('LLM stubs (phase 3 placeholders)', () => {
