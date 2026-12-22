@@ -5,6 +5,14 @@
  * missing or mistyped field degrades to a safe default instead of crashing a page.
  */
 import { request } from './client.ts';
+import type {
+  FixturePrediction,
+  LeaderboardQuery,
+  LeaderboardRow,
+  MyPrediction,
+  SavedPrediction,
+  SeasonClock,
+} from './types.ts';
 import {
   RATING_KEYS,
   type AuthResponse,
@@ -33,6 +41,7 @@ import {
   type RegisterInput,
   type ScoutHistoryItem,
   type ScoutingNote,
+  type ShareLink,
   type Squad,
   type SquadUpdate,
   type ToolCall,
@@ -448,6 +457,81 @@ export async function getFixtures(query: FixtureQuery, signal?: AbortSignal): Pr
   return paginated(raw, normalizeFixture, query.page ?? 1);
 }
 
+// ---- predictions & leaderboard (v0.3 "Matchday") -------------------------
+
+export async function getSeason(signal?: AbortSignal): Promise<SeasonClock> {
+  const o = obj(await request('/api/season', { signal }));
+  return { season_now: str(o.season_now), anchor: str(o.anchor) };
+}
+
+function normalizeMyPrediction(raw: unknown): MyPrediction {
+  const o = obj(raw);
+  return {
+    id: num(o.id),
+    fixture: { ...normalizeFixture(o.fixture), locked: obj(o.fixture).locked === true },
+    home_goals: num(o.home_goals),
+    away_goals: num(o.away_goals),
+    points: numOrNull(o.points),
+    updated_at: strOrNull(o.updated_at),
+  };
+}
+
+export async function getMyPredictions(
+  query: { league?: string; matchday?: number },
+  signal?: AbortSignal,
+): Promise<MyPrediction[]> {
+  return list(await request('/api/predictions/me', { query: { ...query }, signal })).map(normalizeMyPrediction);
+}
+
+export async function savePrediction(fixtureId: number, home_goals: number, away_goals: number): Promise<SavedPrediction> {
+  const o = obj(await request(`/api/predictions/${fixtureId}`, { method: 'PUT', body: { home_goals, away_goals } }));
+  return {
+    id: num(o.id),
+    fixture_id: num(o.fixture_id, fixtureId),
+    home_goals: num(o.home_goals),
+    away_goals: num(o.away_goals),
+    points: numOrNull(o.points),
+  };
+}
+
+export async function deletePrediction(fixtureId: number): Promise<void> {
+  await request(`/api/predictions/${fixtureId}`, { method: 'DELETE' });
+}
+
+/** Everyone's predictions for a fixture; the API answers 403 PREDICTIONS_HIDDEN before kickoff. */
+export async function getFixturePredictions(fixtureId: number, signal?: AbortSignal): Promise<FixturePrediction[]> {
+  return list(await request(`/api/fixtures/${fixtureId}/predictions`, { signal })).map((raw) => {
+    const o = obj(raw);
+    return {
+      id: num(o.id),
+      manager: normalizeManagerRef(o.manager),
+      home_goals: num(o.home_goals),
+      away_goals: num(o.away_goals),
+      points: numOrNull(o.points),
+    };
+  });
+}
+
+function normalizeLeaderboardRow(raw: unknown): LeaderboardRow {
+  const o = obj(raw);
+  const username = str(o.username);
+  return {
+    rank: num(o.rank),
+    manager_id: num(o.manager_id),
+    username,
+    display_name: str(o.display_name, username) || username,
+    points: num(o.points),
+    exact: num(o.exact),
+    played: num(o.played),
+  };
+}
+
+export async function getLeaderboard(query: LeaderboardQuery, signal?: AbortSignal): Promise<Paginated<LeaderboardRow>> {
+  const scope = query.league ? 'league' : 'overall';
+  const raw = await request('/api/leaderboard', { query: { scope, ...query }, signal });
+  return paginated(raw, normalizeLeaderboardRow, query.page ?? 1);
+}
+
 export async function getChallenges(signal?: AbortSignal): Promise<Challenge[]> {
   return list(await request('/api/challenges', { signal })).map(normalizeChallenge);
 }
@@ -481,4 +565,35 @@ export async function getDirectorReports(
 ): Promise<Paginated<DirectorReport>> {
   const raw = await request('/api/director/reports', { query: { ...query }, signal });
   return paginated(raw, normalizeDirectorReport, query.page ?? 1);
+}
+
+// ---- share links (v0.3) ---------------------------------------------------
+
+function normalizeShareLink(raw: unknown): ShareLink {
+  const o = obj(raw);
+  return {
+    code: str(o.code),
+    path: str(o.path),
+    hits: num(o.hits),
+    created_at: strOrNull(o.created_at),
+    reused: o.reused === true,
+  };
+}
+
+/** Creates (or reuses) a short link to an in-app page; `path` is `location.pathname + search`. */
+export async function createShareLink(path: string): Promise<ShareLink> {
+  return normalizeShareLink(await request('/api/share', { method: 'POST', body: { path } }));
+}
+
+export async function getMyShareLinks(
+  query: { page?: number; page_size?: number } = {},
+  signal?: AbortSignal,
+): Promise<Paginated<ShareLink>> {
+  const raw = await request('/api/share/mine', { query: { ...query }, signal });
+  return paginated(raw, normalizeShareLink, query.page ?? 1);
+}
+
+/** The full URL of a share link on this origin. */
+export function shareLinkUrl(code: string): string {
+  return `${window.location.origin}/s/${encodeURIComponent(code)}`;
 }

@@ -266,3 +266,66 @@ export interface FixtureQuery {
   page?: number;
   page_size?: number;
 }
+
+/** GET /api/season: the season clock (the seed season replayed from the install date). */
+export interface SeasonClock {
+  season_now: string;
+  anchor: string;
+}
+
+/** One of your own predictions (GET /api/predictions/me). `points` is null until the fixture is finished. */
+export interface MyPrediction {
+  id: number;
+  fixture: Fixture & { locked: boolean };
+  home_goals: number;
+  away_goals: number;
+  points: number | null;
+  updated_at: string | null;
+}
+
+export interface SavedPrediction {
+  id: number;
+  fixture_id: number;
+  home_goals: number;
+  away_goals: number;
+  points: number | null;
+}
+
+/** Another manager's prediction, revealed at kickoff (GET /api/fixtures/:id/predictions). */
+export interface FixturePrediction {
+  id: number;
+  manager: ManagerRef | null;
+  home_goals: number;
+  away_goals: number;
+  points: number | null;
+}
+
+export type LeaderboardSort = 'points' | 'exact' | 'played';
+
+export interface LeaderboardQuery {
+  league?: string;
+  matchday?: number;
+  sort?: LeaderboardSort;
+  page?: number;
+  page_size?: number;
+}
+
+export interface LeaderboardRow {
+  rank: number;
+  manager_id: number;
+  username: string;
+  display_name: string;
+  points: number;
+  exact: number;
+  played: number;
+}
+
+/** A short link `/s/<code>` to an in-app page (POST /api/share, GET /api/share/mine). */
+export interface ShareLink {
+  code: string;
+  path: string;
+  hits: number;
+  created_at: string | null;
+  /** True when POST /api/share returned the link you already had for this page. */
+  reused?: boolean;
+}

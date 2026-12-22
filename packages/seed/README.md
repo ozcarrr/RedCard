@@ -20,7 +20,8 @@ app works with no network access and no football API keys.
 | `data/scouting_notes.json` | 3–6 scouting notes per manager, mostly private, in the manager's language |
 | `data/fixtures.json` | 760 fixtures: double round-robin, 38 matchdays per league |
 | `data/transfer_listings.json` | 30 open transfer listings |
-| `data/meta.json` | Generator version, PRNG seed, reference date, source files, counts |
+| `data/predictions.json` | Match predictions by the 11 managers on finished fixtures and on the week after the reference date (points are computed by the loader) |
+| `data/meta.json` | Generator version, PRNG seed, reference date, season anchor, source files, counts |
 | `badges/<club-slug>.svg` | 40 original, generic SVG badges (colours + initials) |
 | `sources/` | The curated openfootball snapshot and its provenance ([sources/README.md](sources/README.md)) |
 
@@ -60,7 +61,9 @@ Node ≥ 24 runs the TypeScript directly (native type stripping). The package ha
 no `Intl`/locale-dependent formatting, and all dates in UTC. The "current date"
 of the dataset is fixed at **2026-12-20** (`meta.reference_date`). Fixtures that
 kick off before it are `finished`, and later ones are `scheduled`. That date
-falls in the middle of matchday 19.
+falls in the middle of matchday 19. `meta.season_anchor` (`2026-12-20T12:00:00Z`)
+is the instant the app's season clock maps the install moment to (see
+`apps/api/src/lib/season-clock.ts`).
 
 `node src/generate.ts --out <dir>` writes to another directory (used by
 `validate.ts` for the determinism check).
@@ -88,6 +91,9 @@ fixtures:          { id, league_id, matchday 1–38, kickoff: ISO 8601 UTC, home
                      status: "finished"|"scheduled", home_goals: number|null, away_goals: number|null }
 transfer_listings: { id, player_id, seller_manager_id: number|null (null = the club sells),
                      asking_price: integer EUR, status: "open", created_at: ISO 8601 UTC }
+predictions:       { id, manager_id (role "manager"), fixture_id, home_goals 0–20, away_goals 0–20,
+                     created_at: ISO 8601 UTC (before kickoff and before meta.season_anchor) }
+                     one per manager and fixture
 ```
 
 Notes for loaders:

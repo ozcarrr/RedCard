@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { fetchHealth } from '../api/endpoints.ts';
 import { useAuth } from '../auth/AuthContext.tsx';
 import { useChallenges } from '../challenges/ChallengesContext.tsx';
-import { Loading } from '../components/Status.tsx';
+import { Alert, Loading } from '../components/Status.tsx';
 import { describeError } from '../lib/errors.ts';
 import { useAsync } from '../lib/useAsync.ts';
 
@@ -13,9 +13,13 @@ export function HomePage() {
   const { challenges } = useChallenges();
   const health = useAsync((signal) => fetchHealth(signal), []);
   const solved = challenges?.filter((c) => c.solved).length ?? 0;
+  // GET /s/:code sends unknown or no-longer-valid share links here.
+  const [params] = useSearchParams();
+  const shareMissing = params.get('share') === 'missing';
 
   return (
     <>
+      {shareMissing && <Alert kind="warn">{t('share.missing')}</Alert>}
       <section className="hero">
         <h1>{t('app.title')}</h1>
         <p>{t('app.tagline')}</p>

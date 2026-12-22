@@ -22,6 +22,8 @@
     "transfers": "Transfers",
     "squads": "Squads",
     "fixtures": "Fixtures",
+    "predictions": "Predictions",
+    "leaderboard": "Leaderboard",
     "mySquad": "My squad",
     "notes": "Scouting notes",
     "scout": "AI Scout",
@@ -30,7 +32,8 @@
     "budget": "Transfer budget",
     "login": "Log in",
     "register": "Sign up",
-    "logout": "Log out"
+    "logout": "Log out",
+    "offers": "Offers"
   },
   "common": {
     "loading": "Loading…",
@@ -68,7 +71,17 @@
       "LISTING_NOT_OPEN": "This listing is no longer available.",
       "CANNOT_BUY_OWN": "You cannot buy your own listing.",
       "PLAYER_NOT_IN_SQUAD": "That player is not in your squad. Sign new players on the transfer market.",
-      "BIO_TOO_LONG": "Each biography can be at most 2000 characters."
+      "BIO_TOO_LONG": "Each biography can be at most 2000 characters.",
+      "OFFER_NOT_PENDING": "This offer is no longer pending.",
+      "INSUFFICIENT_BUDGET": "Your budget doesn't cover this offer.",
+      "PLAYER_MOVED": "The player is no longer in the seller's squad. The offer has expired.",
+      "OWN_PLAYER": "That player is already in your squad.",
+      "PLAYER_NOT_OWNED": "No manager you can bid to has this player. Players without a manager are sold by their club on the transfer market.",
+      "NOT_PLAYER_OWNER": "That manager can't take offers for this player.",
+      "OWNER_REQUIRED": "Several managers have this player: choose which one to make the offer to.",
+      "OFFER_LIMIT_REACHED": "You can have at most 10 pending offers. Withdraw one first.",
+      "OFFER_ALREADY_PENDING": "You already have a pending offer for this player.",
+      "OFFER_UNAVAILABLE": "This offer can no longer be completed. It has expired."
     },
     "llmError": "The AI provider returned an error. Try again in a moment."
   },
@@ -448,6 +461,128 @@
     "username": "Username",
     "displayName": "Display name",
     "registered": "Registered"
+  },
+  "share": {
+    "button": "Share",
+    "creating": "Creating link…",
+    "ready": "Share link:",
+    "existing": "Your share link for this page:",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "copyFailed": "Could not copy automatically. The link is selected: press Ctrl+C (⌘C on a Mac).",
+    "errorInvalid": "This page can't be shared.",
+    "errorRateLimited": "You have created too many share links today. Try again tomorrow.",
+    "missing": "That share link doesn't exist or no longer works."
+  },
+  "offers": {
+    "title": "Transfer offers",
+    "intro": "Offers you have received for players in your squad, and offers you have made to other managers.",
+    "boxLabel": "Offer folder",
+    "tabs": {
+      "in": "Received",
+      "out": "Sent"
+    },
+    "statusFilter": "Status",
+    "statusAll": "All",
+    "status": {
+      "pending": "Pending",
+      "accepted": "Accepted",
+      "rejected": "Rejected",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired"
+    },
+    "noneIn": "Nobody has made you an offer yet.",
+    "noneOut": "You haven't made any offers yet. Open a player in another manager's squad to make one.",
+    "col": {
+      "player": "Player",
+      "from": "From",
+      "to": "To",
+      "amount": "Offer",
+      "status": "Status",
+      "date": "Date",
+      "actions": "Actions"
+    },
+    "marketValue": "Value {{value}}",
+    "accept": "Accept",
+    "reject": "Reject",
+    "withdraw": "Withdraw offer",
+    "confirmAccept": "Sell for {{amount}}",
+    "acceptLabel": "Accept the offer for {{name}}",
+    "rejectLabel": "Reject the offer for {{name}}",
+    "withdrawLabel": "Withdraw your offer for {{name}}",
+    "acceptedMsg": "Deal done: you sold {{name}} for {{amount}}.",
+    "rejectedMsg": "You rejected the offer for {{name}}.",
+    "withdrawnMsg": "You withdrew your offer for {{name}}.",
+    "declineReason": {
+      "BUYER_HAS_PLAYER": "Expired: the player was already in your squad when the seller accepted.",
+      "BUYER_SQUAD_FULL": "Expired: your squad was full (15 players) when the seller accepted.",
+      "INSUFFICIENT_BUDGET": "Expired: your budget didn't cover the offer when the seller accepted."
+    },
+    "pendingCount_one": "{{count}} pending offer",
+    "pendingCount_other": "{{count}} pending offers",
+    "make": {
+      "heading": "Make an offer",
+      "help": "This player is in another manager's squad. Their manager can accept or reject your offer; the money only leaves your budget if they accept.",
+      "owner": "Manager",
+      "chooseOwner": "Choose a manager…",
+      "to": "Offer to {{name}}",
+      "amount": "Offer (€)",
+      "overBudget": "more than your budget",
+      "message": "Message (optional)",
+      "submit": "Send offer",
+      "sent": "Offer sent to {{name}}.",
+      "pending": "You offered {{amount}} to {{name}}. Waiting for an answer.",
+      "viewAll": "See all your offers"
+    }
+  },
+  "predictions": {
+    "title": "Predictions",
+    "intro": "Predict the score of every match before it kicks off. Predictions lock at kickoff and are scored at full time.",
+    "rules": "Exact score: 3 points. Right result (win, draw or loss): 1 point.",
+    "toLeaderboard": "See the leaderboard",
+    "seasonNow": "Season clock: {{date}}",
+    "matchdayPoints_one": "{{count}} point on this matchday",
+    "matchdayPoints_other": "{{count}} points on this matchday",
+    "goalsFor": "Goals for {{club}}",
+    "save": "Predict",
+    "update": "Update",
+    "remove": "Remove",
+    "saved": "Prediction saved.",
+    "removed": "Prediction removed.",
+    "invalid": "Enter whole numbers from 0 to {{max}}.",
+    "locked": "Locked",
+    "lockedError": "Too late: this match has kicked off.",
+    "yours": "Your prediction: {{home}} – {{away}}",
+    "noPrediction": "You didn't predict this match.",
+    "pending": "Waiting for the final whistle.",
+    "points_one": "{{count}} pt",
+    "points_other": "{{count}} pts",
+    "showOthers": "Everyone's predictions",
+    "hideOthers": "Hide predictions",
+    "nobody": "Nobody predicted this match."
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "intro": "Managers ranked by the points their match predictions earned.",
+    "toPredictions": "Make your predictions",
+    "scope": "Competition",
+    "overall": "Overall (all leagues)",
+    "allMatchdays": "All matchdays",
+    "sortBy": "Sort by",
+    "sort": {
+      "points": "Points",
+      "exact": "Exact scores",
+      "played": "Predictions scored"
+    },
+    "col": {
+      "rank": "#",
+      "manager": "Manager",
+      "points": "Points",
+      "exact": "Exact",
+      "played": "Played"
+    },
+    "you": "You",
+    "empty": "No scored predictions yet."
   },
   "notFound": {
     "title": "404 — Off the pitch",

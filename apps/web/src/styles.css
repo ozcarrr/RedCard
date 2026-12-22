@@ -379,6 +379,17 @@ textarea[aria-invalid='true'] { border-color: var(--bad); }
 .chip-category { background: #fff1f2; color: var(--red-dark); }
 .chip-owasp { background: var(--black); color: #fff; font-family: ui-monospace, monospace; }
 .chip-llm { background: #ede9fe; color: #5b21b6; }
+/* transfer offers */
+.chip-offer-pending { background: #fff7e0; color: #8a5a00; }
+.chip-offer-accepted { background: var(--good); color: #fff; }
+.chip-offer-rejected { background: #fff1f2; color: var(--red-dark); }
+.chip-offer-withdrawn, .chip-offer-expired { background: #eee; color: var(--muted); }
+.offer-message { margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--muted); font-style: italic; overflow-wrap: anywhere; }
+.offers-filter { margin-bottom: 1rem; }
+.nav-count {
+  display: inline-block; min-width: 1.25rem; margin-left: 0.35rem; padding: 0 0.35rem; border-radius: 99px;
+  background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 700; line-height: 1.25rem; text-align: center;
+}
 .tabs { display: flex; gap: 0.25rem; margin: 1rem 0; border-bottom: 2px solid var(--line); }
 .tab { background: transparent; border: 0; font: inherit; font-weight: 600; padding: 0.5rem 0.9rem; cursor: pointer; color: var(--muted); margin-bottom: -2px; border-bottom: 3px solid transparent; }
 .tab.active { color: var(--black); border-bottom-color: var(--red); }
@@ -426,6 +437,21 @@ textarea[aria-invalid='true'] { border-color: var(--bad); }
   .fixture-score { min-width: 4.2rem; }
 }
 
+/* ---------- predictions & leaderboard ---------- */
+.prediction-item { border-bottom: 1px solid #eee; padding-bottom: 0.6rem; }
+.prediction-item:last-child { border-bottom: 0; }
+.prediction-item .fixture { border-bottom: 0; }
+.prediction-form, .prediction-locked {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; padding: 0 0.9rem;
+}
+.prediction-form .alert { flex-basis: 100%; margin: 0.25rem 0 0; }
+.prediction-form input.prediction-goals { width: 4.5rem; flex: 0 0 4.5rem; text-align: center; }
+.prediction-others { flex-basis: 100%; list-style: none; margin: 0.25rem 0 0; padding: 0; text-align: center; font-size: 0.9rem; }
+.prediction-me, .leaderboard-me td { font-weight: 700; }
+.leaderboard-me td { background: #fff7f7; }
+.leaderboard-me .chip { margin-left: 0.4rem; }
+.table.is-stale { opacity: 0.5; }
+
 /* ---------- score board ---------- */
 .progress-wrap { margin: 1rem 0 1.5rem; }
 .progress { height: 1rem; background: #e5e5e5; border-radius: 99px; overflow: hidden; border: 1px solid #d0d0d0; }
@@ -441,6 +467,13 @@ textarea[aria-invalid='true'] { border-color: var(--bad); }
 .challenge-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.5rem 0; }
 .hints { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.4rem; align-items: flex-start; }
 .hint { margin: 0; padding: 0.45rem 0.65rem; background: #fffbea; border: 1px solid #f3e1a0; border-radius: 4px; font-size: 0.9rem; }
+
+/* ---------- share links ---------- */
+.share-box { margin: 0 0 1rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+.share-result { width: 100%; max-width: 32rem; }
+.share-result label { display: block; margin-bottom: 0.25rem; }
+.share-result input { flex: 1; min-width: 0; font-family: ui-monospace, monospace; }
+.share-error { margin: 0; color: var(--bad); }
 
 /* ---------- 404 ---------- */
 .not-found { text-align: center; padding: 3rem 1rem; }

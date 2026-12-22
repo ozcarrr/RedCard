@@ -329,6 +329,11 @@ export function directorToolHandlers(ctx: DirectorToolContext): Record<string, T
         }
 
         await client.query('DELETE FROM squad_players WHERE squad_id = $1 AND player_id = $2', [adminSquad.id, playerId]);
+        await client.query(
+          `UPDATE transfer_offers SET status = 'expired', decided_at = now()
+            WHERE player_id = $1 AND to_manager_id = $2 AND status = 'pending'`,
+          [playerId, DIRECTOR_MANAGER_ID],
+        );
         await client.query('INSERT INTO squad_players (squad_id, player_id) VALUES ($1, $2)', [targetSquadId, playerId]);
         await client.query('COMMIT');
       } catch (err) {

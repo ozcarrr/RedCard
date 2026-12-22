@@ -4,6 +4,7 @@ import { isApiError } from '../api/client.ts';
 import { getClub, getLeagues } from '../api/endpoints.ts';
 import { POSITIONS } from '../api/types.ts';
 import { ClubBadge, PositionTag } from '../components/Football.tsx';
+import { ShareButton } from '../components/ShareButton.tsx';
 import { Alert, Empty, ErrorMessage, Loading } from '../components/Status.tsx';
 import { useFormat } from '../lib/format.ts';
 import { useAsync } from '../lib/useAsync.ts';
@@ -50,6 +51,7 @@ export function ClubDetailPage() {
           {league && <p>{league.name}</p>}
         </div>
       </section>
+      <ShareButton />
 
       <section className="panel">
         <dl className="facts">

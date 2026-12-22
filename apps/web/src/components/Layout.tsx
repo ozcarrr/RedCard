@@ -4,6 +4,7 @@ import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../auth/AuthContext.tsx';
 import { useFormat } from '../lib/format.ts';
 import { LanguageSwitcher } from './LanguageSwitcher.tsx';
+import { OffersNavLink } from './OffersNavLink.tsx';
 import { WarningBanner } from './WarningBanner.tsx';
 
 const PUBLIC_LINKS = [
@@ -12,11 +13,13 @@ const PUBLIC_LINKS = [
   { to: '/transfers', key: 'nav.transfers' },
   { to: '/squads', key: 'nav.squads' },
   { to: '/fixtures', key: 'nav.fixtures' },
+  { to: '/leaderboard', key: 'nav.leaderboard' },
 ] as const;
 
 const PRIVATE_LINKS = [
   { to: '/squad', key: 'nav.mySquad' },
   { to: '/notes', key: 'nav.notes' },
+  { to: '/predictions', key: 'nav.predictions' },
   { to: '/scout', key: 'nav.scout' },
 ] as const;
 
@@ -70,6 +73,11 @@ export function Layout() {
                     </NavLink>
                   </li>
                 ))}
+              {user && (
+                <li>
+                  <OffersNavLink className={navClass} />
+                </li>
+              )}
               {user?.role === 'admin' && (
                 <li>
                   <NavLink to="/admin" className={navClass}>

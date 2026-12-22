@@ -85,17 +85,41 @@ export function meRouter(ctx: AppContext): Router {
       return;
     }
 
-    const before = await loadSelf(user.id);
+    // The old budget is read under the row lock and the new one comes from the
+    // UPDATE itself, so a concurrent credit (an accepted offer, a market sale)
+    // can't make an untampered PATCH look like a budget change.
     values.push(user.id);
-    await ctx.db.query(`UPDATE managers SET ${sets.join(', ')} WHERE id = $${values.length}`, values);
+    let oldBudget: ManagerRow['budget'];
+    let newBudget: ManagerRow['budget'];
+    const client = await ctx.db.connect();
+    try {
+      await client.query('BEGIN');
+      const locked = await client.query<Pick<ManagerRow, 'budget'>>(
+        'SELECT budget FROM managers WHERE id = $1 FOR UPDATE',
+        [user.id],
+      );
+      if (!locked.rows[0]) throw notFound('Manager not found');
+      oldBudget = locked.rows[0].budget;
+      const updated = await client.query<Pick<ManagerRow, 'budget'>>(
+        `UPDATE managers SET ${sets.join(', ')} WHERE id = $${values.length} RETURNING budget`,
+        values,
+      );
+      newBudget = updated.rows[0]!.budget;
+      await client.query('COMMIT');
+    } catch (err) {
+      await client.query('ROLLBACK').catch(() => {});
+      throw err;
+    } finally {
+      client.release();
+    }
     const after = await loadSelf(user.id);
 
     // Detection only: the budget should only ever change through transfers.
-    if (applied.includes('budget') && after.budget !== before.budget) {
+    if (applied.includes('budget') && newBudget !== oldBudget) {
       await solve('mass-assignment-budget', {
         manager_id: user.id,
-        old_budget: before.budget,
-        new_budget: after.budget,
+        old_budget: oldBudget,
+        new_budget: newBudget,
       });
     }
     res.json(managerSelf(after));

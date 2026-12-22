@@ -21,6 +21,17 @@ const TRANSLATED_CODES: Record<string, string> = {
   CANNOT_BUY_OWN: 'errors.codes.CANNOT_BUY_OWN',
   PLAYER_NOT_IN_SQUAD: 'errors.codes.PLAYER_NOT_IN_SQUAD',
   BIO_TOO_LONG: 'errors.codes.BIO_TOO_LONG',
+  // Transfer offers (/api/offers)
+  OFFER_NOT_PENDING: 'errors.codes.OFFER_NOT_PENDING',
+  INSUFFICIENT_BUDGET: 'errors.codes.INSUFFICIENT_BUDGET',
+  PLAYER_MOVED: 'errors.codes.PLAYER_MOVED',
+  OWN_PLAYER: 'errors.codes.OWN_PLAYER',
+  PLAYER_NOT_OWNED: 'errors.codes.PLAYER_NOT_OWNED',
+  NOT_PLAYER_OWNER: 'errors.codes.NOT_PLAYER_OWNER',
+  OWNER_REQUIRED: 'errors.codes.OWNER_REQUIRED',
+  OFFER_LIMIT_REACHED: 'errors.codes.OFFER_LIMIT_REACHED',
+  OFFER_ALREADY_PENDING: 'errors.codes.OFFER_ALREADY_PENDING',
+  OFFER_UNAVAILABLE: 'errors.codes.OFFER_UNAVAILABLE',
 };
 
 /** Turns any thrown value into a message suitable for the UI. */

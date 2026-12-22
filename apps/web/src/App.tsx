@@ -8,12 +8,15 @@ import { AdminPage } from './pages/AdminPage.tsx';
 import { ClubDetailPage } from './pages/ClubDetailPage.tsx';
 import { ClubsPage } from './pages/ClubsPage.tsx';
 import { FixturesPage } from './pages/FixturesPage.tsx';
+import { LeaderboardPage } from './pages/LeaderboardPage.tsx';
+import { PredictionsPage } from './pages/PredictionsPage.tsx';
 import { HomePage } from './pages/HomePage.tsx';
 import { LoginPage } from './pages/LoginPage.tsx';
 import { MySquadPage } from './pages/MySquadPage.tsx';
 import { NoteDetailPage } from './pages/NoteDetailPage.tsx';
 import { NotesPage } from './pages/NotesPage.tsx';
 import { NotFoundPage } from './pages/NotFoundPage.tsx';
+import { OffersPage } from './pages/OffersPage.tsx';
 import { PlayerDetailPage } from './pages/PlayerDetailPage.tsx';
 import { PlayersPage } from './pages/PlayersPage.tsx';
 import { ProfilePage } from './pages/ProfilePage.tsx';
@@ -41,6 +44,15 @@ export function App() {
                 <Route path="clubs/:id" element={<ClubDetailPage />} />
                 <Route path="squads" element={<PublicSquadsPage />} />
                 <Route path="fixtures" element={<FixturesPage />} />
+                <Route path="leaderboard" element={<LeaderboardPage />} />
+                <Route
+                  path="predictions"
+                  element={
+                    <RequireAuth>
+                      <PredictionsPage />
+                    </RequireAuth>
+                  }
+                />
                 <Route path="transfers" element={<TransfersPage />} />
                 <Route path="score-board" element={<ScoreBoardPage />} />
                 <Route
@@ -64,6 +76,14 @@ export function App() {
                   element={
                     <RequireAuth>
                       <NoteDetailPage />
+                    </RequireAuth>
+                  }
+                />
+                <Route
+                  path="offers"
+                  element={
+                    <RequireAuth>
+                      <OffersPage />
                     </RequireAuth>
                   }
                 />

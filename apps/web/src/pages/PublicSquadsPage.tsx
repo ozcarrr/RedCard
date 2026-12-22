@@ -5,6 +5,7 @@ import { getPublicSquads, getSquad } from '../api/endpoints.ts';
 import type { PlayerSummary, Squad } from '../api/types.ts';
 import { useAuth } from '../auth/AuthContext.tsx';
 import { PositionTag } from '../components/Football.tsx';
+import { ShareButton } from '../components/ShareButton.tsx';
 import { Empty, ErrorMessage, Loading } from '../components/Status.tsx';
 import { useFormat } from '../lib/format.ts';
 import { useAsync } from '../lib/useAsync.ts';
@@ -17,6 +18,7 @@ export function PublicSquadsPage() {
     <>
       <h1>{t('publicSquads.title')}</h1>
       <p className="muted">{t('publicSquads.intro')}</p>
+      <ShareButton />
       {squads.status === 'error' && <ErrorMessage error={squads.error} onRetry={squads.reload} />}
       {squads.status === 'loading' && !squads.data && <Loading />}
       {squads.data &&

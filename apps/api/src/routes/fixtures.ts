@@ -5,6 +5,7 @@ import { solve } from '../challenges/engine.ts';
 import type { AppContext } from '../context.ts';
 import { badRequest } from '../http/errors.ts';
 import { pagination, queryInt, queryString } from '../http/params.ts';
+import { realNow, settleDueFixtures } from '../lib/season-clock.ts';
 
 /** The PostgreSQL error fields pg puts on a DatabaseError (all optional). */
 interface PgErrorFields {
@@ -32,6 +33,8 @@ export function fixturesRouter(ctx: AppContext): Router {
     const from = queryString(req, 'from') ?? null;
     const to = queryString(req, 'to') ?? null;
     const { page, pageSize, offset } = pagination(req);
+    // Season clock: finish fixtures whose kickoff + 2 h has passed (lib/season-clock.ts).
+    await settleDueFixtures(ctx.db, realNow(ctx));
 
     const where = `($1::text IS NULL OR l.slug = $1)
       AND ($2::int IS NULL OR f.matchday = $2)

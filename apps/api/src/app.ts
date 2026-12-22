@@ -14,9 +14,14 @@ import { playersRouter } from './routes/players.ts';
 import { squadsRouter } from './routes/squads.ts';
 import { notesRouter } from './routes/notes.ts';
 import { transfersRouter } from './routes/transfers.ts';
+import { offersRouter } from './routes/offers.ts';
 import { fixturesRouter } from './routes/fixtures.ts';
+import { fixturePredictionsRouter, predictionsRouter, seasonRouter } from './routes/predictions.ts';
+import { leaderboardRouter } from './routes/leaderboard.ts';
+import type { Clock } from './lib/season-clock.ts';
 import { directorRouter, scoutRouter } from './routes/scout.ts';
 import { adminRouter } from './routes/admin.ts';
+import { shareRedirect, shareRouter } from './routes/share.ts';
 import { challengesRouter } from './challenges/routes.ts';
 import { createProvider, type LlmProvider } from './llm/index.ts';
 
@@ -33,6 +38,8 @@ export interface AppOptions {
   pool?: pg.Pool;
   /** LLM provider for the AI features. Defaults to the one selected by `config.llm`; tests inject fakes. */
   llm?: LlmProvider;
+  /** Real-time source for the season clock (lib/season-clock.ts). Defaults to the system clock; tests move it. */
+  now?: Clock;
 }
 
 export function createApp(options: AppOptions = {}): Express {
@@ -41,7 +48,7 @@ export function createApp(options: AppOptions = {}): Express {
   const serveWeb = options.serveWeb ?? cfg.isProduction;
   const webDistDir = options.webDistDir ?? WEB_DIST_DIR;
 
-  const ctx: AppContext = { config: cfg, db: options.pool ?? getPool() };
+  const ctx: AppContext = { config: cfg, db: options.pool ?? getPool(), now: options.now };
 
   const app = express();
   // Read by the auth middleware (JWT secret, token registry), so tests can inject
@@ -92,8 +99,14 @@ export function createApp(options: AppOptions = {}): Express {
   api.use('/squads', squadsRouter(ctx));
   api.use('/scouting-notes', notesRouter(ctx));
   api.use('/transfers', transfersRouter(ctx));
+  api.use('/offers', offersRouter(ctx));
   api.use('/fixtures', fixturesRouter(ctx));
+  api.use('/fixtures', fixturePredictionsRouter(ctx));
+  api.use('/predictions', predictionsRouter(ctx));
+  api.use('/leaderboard', leaderboardRouter(ctx));
+  api.use('/season', seasonRouter(ctx));
   api.use('/admin', adminRouter(ctx));
+  api.use('/share', shareRouter(ctx));
   api.use('/challenges', challengesRouter(ctx));
   const llm = options.llm ?? createProvider(cfg.llm);
   api.use('/scout', scoutRouter(ctx, llm));
@@ -101,6 +114,9 @@ export function createApp(options: AppOptions = {}): Express {
 
   app.use('/api', api);
   app.use('/api', apiNotFound);
+
+  // ---- Share links (v0.3): /s/:code → 302 to an allow-listed in-app path -----
+  app.get('/s/:code', shareRedirect(ctx));
 
   // ---- SPA (production) --------------------------------------------------
   if (serveWeb) {

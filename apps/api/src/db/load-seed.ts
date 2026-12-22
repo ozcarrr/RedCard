@@ -8,6 +8,7 @@ import path from 'node:path';
 import type pg from 'pg';
 import { hashPassword } from '../auth/password.ts';
 import { SEED_DATA_DIR } from '../paths.ts';
+import { DEFAULT_SEASON_ANCHOR } from '../lib/season-clock.ts';
 
 // ---- seed file shapes (see packages/seed/README.md) ------------------------
 interface SeedLeague {
@@ -93,6 +94,18 @@ interface SeedFixture {
   home_goals: number | null;
   away_goals: number | null;
 }
+interface SeedPrediction {
+  id: number;
+  manager_id: number;
+  fixture_id: number;
+  home_goals: number;
+  away_goals: number;
+  created_at: string;
+}
+interface SeedMeta {
+  /** Instant the season clock maps the seeding moment to (lib/season-clock.ts). */
+  season_anchor?: string;
+}
 interface SeedListing {
   id: number;
   player_id: number;
@@ -111,6 +124,8 @@ export interface SeedData {
   scouting_notes: SeedNote[];
   fixtures: SeedFixture[];
   transfer_listings: SeedListing[];
+  predictions: SeedPrediction[];
+  meta: SeedMeta;
 }
 
 async function readJson<T>(name: string, dir: string): Promise<T> {
@@ -123,7 +138,7 @@ async function readJson<T>(name: string, dir: string): Promise<T> {
 }
 
 export async function readSeedData(dir: string = SEED_DATA_DIR): Promise<SeedData> {
-  const [leagues, clubs, players, managers, squads, scouting_notes, fixtures, transfer_listings] =
+  const [leagues, clubs, players, managers, squads, scouting_notes, fixtures, transfer_listings, predictions, meta] =
     await Promise.all([
       readJson<SeedLeague[]>('leagues', dir),
       readJson<SeedClub[]>('clubs', dir),
@@ -133,8 +148,10 @@ export async function readSeedData(dir: string = SEED_DATA_DIR): Promise<SeedDat
       readJson<SeedNote[]>('scouting_notes', dir),
       readJson<SeedFixture[]>('fixtures', dir),
       readJson<SeedListing[]>('transfer_listings', dir),
+      readJson<SeedPrediction[]>('predictions', dir),
+      readJson<SeedMeta>('meta', dir),
     ]);
-  return { leagues, clubs, players, managers, squads, scouting_notes, fixtures, transfer_listings };
+  return { leagues, clubs, players, managers, squads, scouting_notes, fixtures, transfer_listings, predictions, meta };
 }
 
 /**
@@ -188,6 +205,7 @@ const SERIAL_TABLES = [
   'scouting_notes',
   'fixtures',
   'transfer_listings',
+  'predictions',
 ] as const;
 
 export async function loadSeed(pool: pg.Pool, dir: string = SEED_DATA_DIR): Promise<void> {
@@ -381,6 +399,40 @@ export async function loadSeed(pool: pg.Pool, dir: string = SEED_DATA_DIR): Prom
       seed.transfer_listings.map((t) => [t.id, t.player_id, t.seller_manager_id, t.asking_price, t.status, t.created_at]),
     );
 
+    await bulkInsert(
+      client,
+      'predictions',
+      {
+        id: 'int',
+        manager_id: 'int',
+        fixture_id: 'int',
+        home_goals: 'int',
+        away_goals: 'int',
+        created_at: 'timestamptz',
+        updated_at: 'timestamptz',
+      },
+      seed.predictions.map((p) => [p.id, p.manager_id, p.fixture_id, p.home_goals, p.away_goals, p.created_at, p.created_at]),
+    );
+    // Seed predictions on already-finished fixtures get their points now; the
+    // others are scored when the season clock settles their fixture.
+    await client.query(
+      `UPDATE predictions p
+          SET points = prediction_points(p.home_goals, p.away_goals, f.home_goals, f.away_goals)
+         FROM fixtures f
+        WHERE f.id = p.fixture_id AND f.status = 'finished'`,
+    );
+
+    // Season clock: this moment maps to the seed's anchor date (re-anchored by db:reset).
+    // A fresh secret salt for the results of fixtures settled from now on (season-clock.ts).
+    await client.query(
+      `INSERT INTO app_meta (key, value) VALUES
+         ('season_anchor', $1),
+         ('season_started_at', to_char(now() AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"')),
+         ('settle_salt', $2)
+       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`,
+      [seed.meta.season_anchor ?? DEFAULT_SEASON_ANCHOR, randomBytes(16).toString('hex')],
+    );
+
     for (const table of SERIAL_TABLES) {
       await client.query(
         `SELECT setval(pg_get_serial_sequence('${table}', 'id'), COALESCE(MAX(id), 1), MAX(id) IS NOT NULL) FROM ${table}`,
@@ -398,6 +450,7 @@ export async function loadSeed(pool: pg.Pool, dir: string = SEED_DATA_DIR): Prom
   console.log(
     `[seed] loaded ${seed.leagues.length} leagues, ${seed.clubs.length} clubs, ${seed.players.length} players, ` +
       `${seed.managers.length} managers, ${seed.squads.length} squads, ${seed.scouting_notes.length} notes, ` +
-      `${seed.fixtures.length} fixtures, ${seed.transfer_listings.length} listings in ${Date.now() - started} ms`,
+      `${seed.fixtures.length} fixtures, ${seed.transfer_listings.length} listings, ` +
+      `${seed.predictions.length} predictions in ${Date.now() - started} ms`,
   );
 }

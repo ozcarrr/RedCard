@@ -161,6 +161,12 @@ export function squadsRouter(ctx: AppContext): Router {
               WHERE status = 'open' AND seller_manager_id = $1 AND player_id = ANY($2::int[])`,
             [user.id, released],
           );
+          // Nor can offers made to this manager for them be accepted.
+          await client.query(
+            `UPDATE transfer_offers SET status = 'expired', decided_at = now()
+              WHERE status = 'pending' AND to_manager_id = $1 AND player_id = ANY($2::int[])`,
+            [user.id, released],
+          );
         }
       }
 

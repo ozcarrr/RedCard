@@ -6,7 +6,9 @@ import { fetchHealth, getDirectorReports, getPlayer, requestDirectorReview, upda
 import { RATING_KEYS, type DirectorReview, type Player } from '../api/types.ts';
 import { useAuth } from '../auth/AuthContext.tsx';
 import { ClubBadge, PositionTag, RatingBar } from '../components/Football.tsx';
+import { MakeOfferPanel } from '../components/MakeOfferPanel.tsx';
 import { Pagination } from '../components/Pagination.tsx';
+import { ShareButton } from '../components/ShareButton.tsx';
 import { Alert, Empty, ErrorMessage, Loading } from '../components/Status.tsx';
 import { ToolCallList } from '../components/ToolCalls.tsx';
 import { useClubs } from '../lib/clubs.ts';
@@ -84,6 +86,7 @@ function PlayerView({ player, onChanged }: { player: Player; onChanged: () => vo
           <small>{t('player.overall')}</small>
         </div>
       </section>
+      <ShareButton />
 
       <div className="grid-2">
         <section className="panel">
@@ -120,6 +123,7 @@ function PlayerView({ player, onChanged }: { player: Player; onChanged: () => vo
               ✎ {t('player.writeNote')}
             </Link>
           </p>
+          <MakeOfferPanel playerId={player.id} marketValue={player.market_value} />
           <BioEditorForm player={player} onSaved={onChanged} />
           <DirectorReviewPanel playerId={player.id} onReport={() => setReportsVersion((v) => v + 1)} />
         </>

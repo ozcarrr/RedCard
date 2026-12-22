@@ -22,6 +22,8 @@
     "transfers": "Fichajes",
     "squads": "Plantillas",
     "fixtures": "Jornadas",
+    "predictions": "Pronósticos",
+    "leaderboard": "Clasificación",
     "mySquad": "Mi plantilla",
     "notes": "Informes de ojeo",
     "scout": "Ojeador IA",
@@ -30,7 +32,8 @@
     "budget": "Presupuesto de fichajes",
     "login": "Entrar",
     "register": "Registrarse",
-    "logout": "Salir"
+    "logout": "Salir",
+    "offers": "Ofertas"
   },
   "common": {
     "loading": "Cargando…",
@@ -68,7 +71,17 @@
       "LISTING_NOT_OPEN": "Esta oferta ya no está disponible.",
       "CANNOT_BUY_OWN": "No puedes fichar a tu propio jugador en venta.",
       "PLAYER_NOT_IN_SQUAD": "Ese jugador no está en tu plantilla. Ficha jugadores nuevos en el mercado.",
-      "BIO_TOO_LONG": "Cada biografía puede tener como máximo 2000 caracteres."
+      "BIO_TOO_LONG": "Cada biografía puede tener como máximo 2000 caracteres.",
+      "OFFER_NOT_PENDING": "Esta oferta ya no está pendiente.",
+      "INSUFFICIENT_BUDGET": "Tu presupuesto no cubre esta oferta.",
+      "PLAYER_MOVED": "El jugador ya no está en la plantilla del vendedor. La oferta ha caducado.",
+      "OWN_PLAYER": "Ese jugador ya está en tu plantilla.",
+      "PLAYER_NOT_OWNED": "Ningún mánager al que puedas ofertar tiene a este jugador. Los jugadores sin mánager los vende su club en el mercado de fichajes.",
+      "NOT_PLAYER_OWNER": "Ese mánager no puede recibir ofertas por este jugador.",
+      "OWNER_REQUIRED": "Varios mánagers tienen a este jugador: elige a cuál le haces la oferta.",
+      "OFFER_LIMIT_REACHED": "Puedes tener como máximo 10 ofertas pendientes. Retira alguna primero.",
+      "OFFER_ALREADY_PENDING": "Ya tienes una oferta pendiente por este jugador.",
+      "OFFER_UNAVAILABLE": "Esta oferta ya no se puede completar. Ha caducado."
     },
     "llmError": "El proveedor de IA devolvió un error. Vuelve a intentarlo en un momento."
   },
@@ -448,6 +461,128 @@
     "username": "Usuario",
     "displayName": "Nombre visible",
     "registered": "Registro"
+  },
+  "share": {
+    "button": "Compartir",
+    "creating": "Creando enlace…",
+    "ready": "Enlace para compartir:",
+    "existing": "Tu enlace para compartir esta página:",
+    "copy": "Copiar",
+    "copied": "¡Copiado!",
+    "copyFailed": "No se pudo copiar automáticamente. El enlace está seleccionado: pulsa Ctrl+C (⌘C en Mac).",
+    "errorInvalid": "Esta página no se puede compartir.",
+    "errorRateLimited": "Has creado demasiados enlaces hoy. Vuelve a intentarlo mañana.",
+    "missing": "Ese enlace compartido no existe o ya no funciona."
+  },
+  "offers": {
+    "title": "Ofertas de traspaso",
+    "intro": "Ofertas que has recibido por jugadores de tu plantilla y ofertas que has hecho a otros mánagers.",
+    "boxLabel": "Carpeta de ofertas",
+    "tabs": {
+      "in": "Recibidas",
+      "out": "Enviadas"
+    },
+    "statusFilter": "Estado",
+    "statusAll": "Todas",
+    "status": {
+      "pending": "Pendiente",
+      "accepted": "Aceptada",
+      "rejected": "Rechazada",
+      "withdrawn": "Retirada",
+      "expired": "Caducada"
+    },
+    "noneIn": "Todavía nadie te ha hecho una oferta.",
+    "noneOut": "Aún no has hecho ninguna oferta. Abre un jugador de la plantilla de otro mánager para hacer una.",
+    "col": {
+      "player": "Jugador",
+      "from": "De",
+      "to": "Para",
+      "amount": "Oferta",
+      "status": "Estado",
+      "date": "Fecha",
+      "actions": "Acciones"
+    },
+    "marketValue": "Valor {{value}}",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "withdraw": "Retirar oferta",
+    "confirmAccept": "Vender por {{amount}}",
+    "acceptLabel": "Aceptar la oferta por {{name}}",
+    "rejectLabel": "Rechazar la oferta por {{name}}",
+    "withdrawLabel": "Retirar tu oferta por {{name}}",
+    "acceptedMsg": "Trato hecho: has vendido a {{name}} por {{amount}}.",
+    "rejectedMsg": "Has rechazado la oferta por {{name}}.",
+    "withdrawnMsg": "Has retirado tu oferta por {{name}}.",
+    "declineReason": {
+      "BUYER_HAS_PLAYER": "Caducada: el jugador ya estaba en tu plantilla cuando el vendedor aceptó.",
+      "BUYER_SQUAD_FULL": "Caducada: tu plantilla estaba completa (15 jugadores) cuando el vendedor aceptó.",
+      "INSUFFICIENT_BUDGET": "Caducada: tu presupuesto no cubría la oferta cuando el vendedor aceptó."
+    },
+    "pendingCount_one": "{{count}} oferta pendiente",
+    "pendingCount_other": "{{count}} ofertas pendientes",
+    "make": {
+      "heading": "Hacer una oferta",
+      "help": "Este jugador está en la plantilla de otro mánager. Su mánager puede aceptar o rechazar tu oferta; el dinero solo sale de tu presupuesto si la acepta.",
+      "owner": "Mánager",
+      "chooseOwner": "Elige un mánager…",
+      "to": "Oferta para {{name}}",
+      "amount": "Oferta (€)",
+      "overBudget": "más que tu presupuesto",
+      "message": "Mensaje (opcional)",
+      "submit": "Enviar oferta",
+      "sent": "Oferta enviada a {{name}}.",
+      "pending": "Has ofrecido {{amount}} a {{name}}. Esperando respuesta.",
+      "viewAll": "Ver todas tus ofertas"
+    }
+  },
+  "predictions": {
+    "title": "Pronósticos",
+    "intro": "Pronostica el resultado de cada partido antes del pitido inicial. Los pronósticos se cierran al empezar el partido y se puntúan al final.",
+    "rules": "Resultado exacto: 3 puntos. Acertar el signo (victoria, empate o derrota): 1 punto.",
+    "toLeaderboard": "Ver la clasificación",
+    "seasonNow": "Reloj de la temporada: {{date}}",
+    "matchdayPoints_one": "{{count}} punto en esta jornada",
+    "matchdayPoints_other": "{{count}} puntos en esta jornada",
+    "goalsFor": "Goles de {{club}}",
+    "save": "Pronosticar",
+    "update": "Actualizar",
+    "remove": "Quitar",
+    "saved": "Pronóstico guardado.",
+    "removed": "Pronóstico eliminado.",
+    "invalid": "Introduce números enteros de 0 a {{max}}.",
+    "locked": "Cerrado",
+    "lockedError": "Demasiado tarde: el partido ya ha empezado.",
+    "yours": "Tu pronóstico: {{home}} – {{away}}",
+    "noPrediction": "No pronosticaste este partido.",
+    "pending": "Esperando el pitido final.",
+    "points_one": "{{count}} pt",
+    "points_other": "{{count}} pts",
+    "showOthers": "Pronósticos de todos",
+    "hideOthers": "Ocultar pronósticos",
+    "nobody": "Nadie pronosticó este partido."
+  },
+  "leaderboard": {
+    "title": "Clasificación",
+    "intro": "Mánagers ordenados por los puntos que han ganado con sus pronósticos.",
+    "toPredictions": "Haz tus pronósticos",
+    "scope": "Competición",
+    "overall": "General (todas las ligas)",
+    "allMatchdays": "Todas las jornadas",
+    "sortBy": "Ordenar por",
+    "sort": {
+      "points": "Puntos",
+      "exact": "Resultados exactos",
+      "played": "Pronósticos puntuados"
+    },
+    "col": {
+      "rank": "#",
+      "manager": "Mánager",
+      "points": "Puntos",
+      "exact": "Exactos",
+      "played": "Jugados"
+    },
+    "you": "Tú",
+    "empty": "Todavía no hay pronósticos puntuados."
   },
   "notFound": {
     "title": "404 — Fuera del campo",

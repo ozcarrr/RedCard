@@ -183,6 +183,12 @@ export function transfersRouter(ctx: AppContext): Router {
           [listing.seller_manager_id, listing.player_id],
         );
         if (!removed.rowCount) throw conflict('The seller no longer has this player', 'LISTING_NOT_OPEN');
+        // Pending offers to the seller for this player can never be accepted now.
+        await client.query(
+          `UPDATE transfer_offers SET status = 'expired', decided_at = now()
+            WHERE player_id = $1 AND to_manager_id = $2 AND status = 'pending'`,
+          [listing.player_id, listing.seller_manager_id],
+        );
         await client.query('UPDATE managers SET budget = budget + $1 WHERE id = $2', [
           listing.asking_price,
           listing.seller_manager_id,

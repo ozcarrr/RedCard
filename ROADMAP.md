@@ -15,10 +15,10 @@ RedCard! grows one challenge at a time. This file lists the planned milestones a
 - Challenge engine: YAML definitions, server-side `solve()`, scoreboard with hints, exploit tests.
 - **Starter challenges:** `idor-scouting-notes` (1★), `sqli-player-search` (2★), `ai-poisoned-bio` (3★).
 
-### v0.2 — Pre-season *(in progress: 3 challenges released 2026-12-20)*
+### v0.2 — Pre-season *(10 challenges released 2026-12-20/21; `jwt-alg-none`, `ai-output-xss` and Spanish docs still planned)*
 Challenges that only need the v0.1 features: stored XSS in bios, mass assignment, verbose errors, user enumeration, weak password hashing, JWT weak secret and `alg: none`, system prompt leakage, sensitive data disclosure through the scout, improper output handling in the scout chat. Spanish translations of the docs.
 
-### v0.3 — Matchday
+### v0.3 — Matchday *(in progress: features built, challenges next)*
 New features: match predictions, leaderboards, transfer bids and offers, share links. Challenges: race condition on bids, negative bids, CSRF on offers, leaderboard tampering, fixtures lock bypass, open redirect, blind SQL injection.
 
 ### v0.4 — Media day

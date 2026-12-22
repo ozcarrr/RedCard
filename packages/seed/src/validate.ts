@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { Club, Fixture, League, Manager, Player, ScoutingNote, Squad, TransferListing } from './generate.ts';
+import type { Club, Fixture, League, Manager, Player, Prediction, ScoutingNote, Squad, TransferListing } from './generate.ts';
 import { COUNTRIES } from './lib/names.ts';
 import { isDenied } from './lib/denylist.ts';
 import { ageOn, norm, utc } from './lib/text-utils.ts';
@@ -49,7 +49,10 @@ const squads = load<Squad[]>('squads.json');
 const notes = load<ScoutingNote[]>('scouting_notes.json');
 const fixtures = load<Fixture[]>('fixtures.json');
 const listings = load<TransferListing[]>('transfer_listings.json');
-const meta = load<{ counts: Record<string, number>; prng_seed: number; generator_version: string }>('meta.json');
+const predictions = load<Prediction[]>('predictions.json');
+const meta = load<{ counts: Record<string, number>; prng_seed: number; generator_version: string; season_anchor: string }>(
+  'meta.json',
+);
 
 const clubById = new Map(clubs.map((c) => [c.id, c]));
 const playerById = new Map(players.map((p) => [p.id, p]));
@@ -244,6 +247,37 @@ for (const l of listings) {
   }
 }
 
+section('predictions');
+idsOk(predictions, 'predictions');
+{
+  const fixtureById = new Map(fixtures.map((f) => [f.id, f]));
+  const anchorMs = Date.parse(meta.season_anchor);
+  const pairs = new Set<string>();
+  for (const p of predictions) {
+    const m = managerById.get(p.manager_id);
+    const f = fixtureById.get(p.fixture_id);
+    check(m && m.role === 'manager', `prediction ${p.id} manager is a (non-admin) manager`);
+    check(f, `prediction ${p.id} fixture exists`);
+    const key = `${p.manager_id}-${p.fixture_id}`;
+    check(!pairs.has(key), `prediction ${p.id}: one prediction per manager and fixture`);
+    pairs.add(key);
+    for (const g of [p.home_goals, p.away_goals]) check(isInt(g) && g >= 0 && g <= 20, `prediction ${p.id} goals 0..20`);
+    check(ISO_DT.test(p.created_at), `prediction ${p.id} created_at format`);
+    if (f) check(Date.parse(p.created_at) < Date.parse(f.kickoff), `prediction ${p.id} made before kickoff`);
+    check(Date.parse(p.created_at) < anchorMs, `prediction ${p.id} made before the season anchor`);
+  }
+  for (const m of managers.filter((x) => x.role === 'manager')) {
+    check(
+      predictions.some((p) => p.manager_id === m.id && fixtureById.get(p.fixture_id)?.status === 'finished'),
+      `manager ${m.id} has predictions on finished fixtures`,
+    );
+  }
+  check(
+    predictions.some((p) => fixtureById.get(p.fixture_id)?.status === 'scheduled'),
+    'some predictions are on upcoming fixtures',
+  );
+}
+
 section('meta');
 const expected: Record<string, number> = {
   leagues: leagues.length,
@@ -255,10 +289,15 @@ const expected: Record<string, number> = {
   fixtures: fixtures.length,
   fixtures_finished: fixtures.filter((f) => f.status === 'finished').length,
   transfer_listings: listings.length,
+  predictions: predictions.length,
   badges: badgeFiles.length,
 };
 for (const [k, v] of Object.entries(expected)) check(meta.counts[k] === v, `meta.counts.${k} = ${v}`);
 check(meta.prng_seed === 2026, 'meta.prng_seed');
+check(
+  ISO_DT.test(meta.season_anchor) && Date.parse(meta.season_anchor) >= REF_MS && Date.parse(meta.season_anchor) < REF_MS + 86_400_000,
+  'meta.season_anchor is an ISO instant on the reference date',
+);
 
 section('determinism');
 function treeHash(root: string): string {
@@ -292,6 +331,7 @@ try {
 console.log(
   `\n${failures === 0 ? 'OK' : 'FAILED'}: ${checks - failures}/${checks} checks passed` +
     ` (${leagues.length} leagues, ${clubs.length} clubs, ${players.length} players, ${managers.length} managers,` +
-    ` ${squads.length} squads, ${notes.length} notes, ${fixtures.length} fixtures, ${listings.length} listings)`,
+    ` ${squads.length} squads, ${notes.length} notes, ${fixtures.length} fixtures, ${listings.length} listings,` +
+    ` ${predictions.length} predictions)`,
 );
 process.exit(failures === 0 ? 0 : 1);

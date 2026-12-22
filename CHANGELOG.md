@@ -3,6 +3,13 @@
 All notable changes to RedCard! are listed here. Challenge solutions live in `docs/spoilers/` and are never described here.
 
 ## [Unreleased]
+- Season clock: the seed season runs in real time from the moment of install, and past fixtures are settled with deterministic scores.
+- Match predictions with a server-side kickoff lock; other managers' predictions are visible after kickoff. Scoring: 3 points for the exact score, 1 for the right outcome.
+- Leaderboards (overall, per league, per matchday), with 2,279 seeded predictions for the seed managers.
+- Transfer offers: bid for a player in another manager's public squad or on the market; the owner accepts or rejects.
+- Share links: short `/s/<code>` links to players, clubs, squads, fixtures, the leaderboard and predictions.
+
+## [0.2.1] — 2026-12-21
 - Challenge `weak-password-hashing` (3★): Cracked shin pads.
 - Challenge `hidden-admin-route` (1★): Behind the tunnel.
 - Challenge `jwt-weak-secret` (3★): Forged captain's armband.

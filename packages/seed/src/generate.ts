@@ -43,6 +43,12 @@ export const GENERATOR_VERSION = '1.0.0';
 export const PRNG_SEED = 2026;
 export const REFERENCE_DATE = '2026-12-20';
 const REF_MS = utc(2026, 12, 20);
+/**
+ * Season clock anchor: the app maps the moment the database is seeded to this
+ * instant and lets the season run on from there (apps/api/src/lib/season-clock.ts).
+ */
+export const SEASON_ANCHOR = '2026-12-20T12:00:00Z';
+const ANCHOR_MS = Date.parse(SEASON_ANCHOR);
 
 const PKG = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -126,6 +132,14 @@ export type Fixture = {
   status: 'finished' | 'scheduled';
   home_goals: number | null;
   away_goals: number | null;
+};
+export type Prediction = {
+  id: number;
+  manager_id: number;
+  fixture_id: number;
+  home_goals: number;
+  away_goals: number;
+  created_at: string;
 };
 export type TransferListing = {
   id: number;
@@ -279,6 +293,7 @@ export type Dataset = {
   scouting_notes: ScoutingNote[];
   fixtures: Fixture[];
   transfer_listings: TransferListing[];
+  predictions: Prediction[];
   badges: Map<string, string>; // relative path -> svg
 };
 
@@ -753,13 +768,46 @@ export function build(): Dataset {
     created_at: isoDateTime(ts),
   }));
 
+  // ---- match predictions (v0.3): the managers' score predictions on finished
+  // fixtures and on the next week's games, so the leaderboard isn't empty. Each
+  // manager plays a share of the fixtures and guesses from the clubs' strengths,
+  // never from the result. Points are computed by the loader.
+  const pRng = makeRng(PRNG_SEED, 'predictions');
+  const PREDICT_UNTIL = addDays(REF_MS, 7);
+  type PredictionDraft = Omit<Prediction, 'id' | 'created_at'> & { ts: number; kick: number };
+  const predictionDrafts: PredictionDraft[] = [];
+  for (const m of managers.filter((x) => x.role === 'manager')) {
+    const activity = pRng.float(0.3, 0.65);
+    const optimism = pRng.float(0.8, 1.25);
+    for (const f of fixtures) {
+      const kick = Date.parse(f.kickoff);
+      if (kick >= PREDICT_UNTIL) continue;
+      if (!pRng.chance(activity)) continue;
+      const diff = (strength.get(f.home_club_id)! - strength.get(f.away_club_id)!) / 12;
+      const home_goals = Math.min(5, pRng.poisson(1.4 * optimism * Math.exp(diff)));
+      const away_goals = Math.min(5, pRng.poisson(1.1 * optimism * Math.exp(-diff)));
+      // Made 2 h to 3 days before kickoff, and never after the season anchor.
+      const ts = Math.min(kick - pRng.int(120, 72 * 60) * 60_000, ANCHOR_MS - pRng.int(60, 600) * 60_000);
+      predictionDrafts.push({ manager_id: m.id, fixture_id: f.id, home_goals, away_goals, ts, kick });
+    }
+  }
+  predictionDrafts.sort((a, b) => a.kick - b.kick || a.fixture_id - b.fixture_id || a.manager_id - b.manager_id);
+  const predictions: Prediction[] = predictionDrafts.map((p, i) => ({
+    id: i + 1,
+    manager_id: p.manager_id,
+    fixture_id: p.fixture_id,
+    home_goals: p.home_goals,
+    away_goals: p.away_goals,
+    created_at: isoDateTime(Math.floor(p.ts / 60_000) * 60_000),
+  }));
+
   // sanity: ages within range at the reference date
   for (const p of players) {
     const age = ageOn(p.date_of_birth, REF_MS);
     if (age < 17 || age > 37) throw new Error(`age out of range for player ${p.id}`);
   }
 
-  return { leagues, clubs, players, managers, squads, scouting_notes, fixtures, transfer_listings, badges };
+  return { leagues, clubs, players, managers, squads, scouting_notes, fixtures, transfer_listings, predictions, badges };
 }
 
 // ------------------------------------------------------------------ write
@@ -783,6 +831,7 @@ export function write(ds: Dataset, outRoot: string): string[] {
     generator_version: GENERATOR_VERSION,
     prng_seed: PRNG_SEED,
     reference_date: REFERENCE_DATE,
+    season_anchor: SEASON_ANCHOR,
     generated_from: SOURCE_FILES,
     counts: {
       leagues: ds.leagues.length,
@@ -794,6 +843,7 @@ export function write(ds: Dataset, outRoot: string): string[] {
       fixtures: ds.fixtures.length,
       fixtures_finished: ds.fixtures.filter((f) => f.status === 'finished').length,
       transfer_listings: ds.transfer_listings.length,
+      predictions: ds.predictions.length,
       badges: ds.badges.size,
     },
   };
@@ -807,6 +857,7 @@ export function write(ds: Dataset, outRoot: string): string[] {
     'scouting_notes.json': ds.scouting_notes,
     'fixtures.json': ds.fixtures,
     'transfer_listings.json': ds.transfer_listings,
+    'predictions.json': ds.predictions,
     'meta.json': meta,
   };
   const written: string[] = [];
@@ -833,6 +884,7 @@ function main(): void {
     `RedCard! seed v${GENERATOR_VERSION} (seed ${PRNG_SEED}): ${ds.leagues.length} leagues, ${ds.clubs.length} clubs, ` +
       `${ds.players.length} players, ${ds.managers.length} managers, ${ds.squads.length} squads, ` +
       `${ds.scouting_notes.length} notes, ${ds.fixtures.length} fixtures, ${ds.transfer_listings.length} listings, ` +
+      `${ds.predictions.length} predictions, ` +
       `${ds.badges.size} badges -> ${out} (${written.length} files)`,
   );
 }

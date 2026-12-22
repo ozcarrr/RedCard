@@ -2,6 +2,7 @@
   "generator_version": "1.0.0",
   "prng_seed": 2026,
   "reference_date": "2026-12-20",
+  "season_anchor": "2026-12-20T12:00:00Z",
   "generated_from": [
     "sources/clubs.curated.json",
     "sources/openfootball/football.json/2026-27/en.1.json",
@@ -20,6 +21,7 @@
     "fixtures": 760,
     "fixtures_finished": 372,
     "transfer_listings": 30,
+    "predictions": 2279,
     "badges": 40
   }
 }
