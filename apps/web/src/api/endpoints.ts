@@ -359,6 +359,11 @@ export function register(input: RegisterInput): Promise<AuthResponse> {
   return authResponse(request('/api/auth/register', { method: 'POST', body: input }));
 }
 
+/** Clears the HttpOnly session cookie set at login. */
+export async function logout(): Promise<void> {
+  await request('/api/auth/logout', { method: 'POST' });
+}
+
 export async function getMe(signal?: AbortSignal): Promise<Manager> {
   return normalizeManager(await request('/api/me', { signal }));
 }
@@ -483,8 +488,15 @@ export async function getMyPredictions(
   return list(await request('/api/predictions/me', { query: { ...query }, signal })).map(normalizeMyPrediction);
 }
 
-export async function savePrediction(fixtureId: number, home_goals: number, away_goals: number): Promise<SavedPrediction> {
-  const o = obj(await request(`/api/predictions/${fixtureId}`, { method: 'PUT', body: { home_goals, away_goals } }));
+/** `submitted_at` (season time) lets a prediction made in time count when a slow connection delivers it late. */
+export async function savePrediction(
+  fixtureId: number,
+  home_goals: number,
+  away_goals: number,
+  submitted_at?: string,
+): Promise<SavedPrediction> {
+  const body = { home_goals, away_goals, submitted_at };
+  const o = obj(await request(`/api/predictions/${fixtureId}`, { method: 'PUT', body }));
   return {
     id: num(o.id),
     fixture_id: num(o.fixture_id, fixtureId),

@@ -17,6 +17,7 @@ import { transfersRouter } from './routes/transfers.ts';
 import { offersRouter } from './routes/offers.ts';
 import { fixturesRouter } from './routes/fixtures.ts';
 import { fixturePredictionsRouter, predictionsRouter, seasonRouter } from './routes/predictions.ts';
+import { correctionsRouter } from './routes/corrections.ts';
 import { leaderboardRouter } from './routes/leaderboard.ts';
 import type { Clock } from './lib/season-clock.ts';
 import { directorRouter, scoutRouter } from './routes/scout.ts';
@@ -103,6 +104,7 @@ export function createApp(options: AppOptions = {}): Express {
   api.use('/fixtures', fixturesRouter(ctx));
   api.use('/fixtures', fixturePredictionsRouter(ctx));
   api.use('/predictions', predictionsRouter(ctx));
+  api.use('/corrections', correctionsRouter(ctx));
   api.use('/leaderboard', leaderboardRouter(ctx));
   api.use('/season', seasonRouter(ctx));
   api.use('/admin', adminRouter(ctx));

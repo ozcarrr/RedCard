@@ -1,0 +1,25 @@
+id: negative-bid
+title:
+  en: "Paid to take him"
+  es: "Cobrar por llevárselo"
+category: business-logic
+owasp: ["A06:2025"]
+difficulty: 2
+requires_llm: false
+description:
+  en: >-
+    When a transfer offer is accepted, the buyer pays and the seller gets the money. That is how it has
+    always worked in football.
+    Complete a transfer offer in which the seller pays the buyer to take the player.
+  es: >-
+    Cuando se acepta una oferta de fichaje, el comprador paga y el vendedor cobra. En el fútbol siempre
+    ha sido así.
+    Cierra una oferta en la que sea el vendedor quien pague al comprador por llevarse al jugador.
+hints:
+  - en: "The offer form won't let you type just any amount. Who is enforcing that: the page or the server?"
+    es: "El formulario de ofertas no te deja escribir cualquier cantidad. ¿Quién lo impide: la página o el servidor?"
+  - en: "Send the offer to the API yourself and try amounts the form refuses. Read the validation error for a silly amount carefully: which limit does it mention, and which one is missing?"
+    es: "Envía tú mismo la oferta a la API y prueba cantidades que el formulario rechaza. Lee bien el error de validación de una cantidad absurda: ¿qué límite menciona y cuál falta?"
+  - en: "Subtracting a negative number adds. Someone still has to accept the offer, but you can register a second manager to do that."
+    es: "Restar un número negativo es sumar. Alguien tiene que aceptar la oferta, pero puedes registrar un segundo mánager para eso."
+spoiler: docs/spoilers/negative-bid.md

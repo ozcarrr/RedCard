@@ -1,0 +1,23 @@
+id: fixtures-lock-bypass
+title:
+  en: "Late run in behind"
+  es: "Desmarque a destiempo"
+category: business-logic
+owasp: ["A06:2025"]
+difficulty: 4
+requires_llm: false
+description:
+  en: >-
+    Predictions close at kickoff. Anyone can call the score once the match is over, so the app won't let you.
+    Save a prediction for a match that has already kicked off.
+  es: >-
+    Los pronósticos se cierran con el saque inicial. Acertar el marcador con el partido terminado no tiene mérito, y la aplicación no te deja.
+    Guarda un pronóstico para un partido que ya ha empezado.
+hints:
+  - en: "Save a prediction for an upcoming match with the network tab open. The page sends more than two numbers."
+    es: "Guarda un pronóstico para un partido próximo con la pestaña de red abierta. La página envía algo más que dos números."
+  - en: "A prediction made in time should still count when a slow connection delivers it late. How does the server know when you made yours?"
+    es: "Un pronóstico hecho a tiempo debería contar aunque una conexión lenta lo entregue tarde. ¿Cómo sabe el servidor cuándo hiciste el tuyo?"
+  - en: "The server believes the time you send. Replay the request for a match that has already been played, and claim you sent it before kickoff."
+    es: "El servidor se cree la hora que le envías. Repite la petición para un partido ya jugado y di que lo enviaste antes del saque inicial."
+spoiler: docs/spoilers/fixtures-lock-bypass.md

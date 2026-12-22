@@ -1,0 +1,25 @@
+id: csrf-accept-offer
+title:
+  en: "Signed without reading"
+  es: "Firmado sin leer"
+category: csrf
+owasp: ["A01:2025"]
+difficulty: 3
+requires_llm: false
+description:
+  en: >-
+    You bid €1 for a star. No manager in their right mind would accept that, but they do open links.
+    Make a logged-in manager accept a transfer offer just by visiting a page that isn't part of RedCard!.
+    Play both parts: host the page on your own machine and open it in the browser where the victim is logged in.
+  es: >-
+    Ofreces 1 € por una estrella. Ningún mánager en su sano juicio lo aceptaría, pero sí que abre enlaces.
+    Haz que un mánager con la sesión iniciada acepte una oferta con solo visitar una página ajena a RedCard!.
+    Haz los dos papeles: sirve la página desde tu propio equipo y ábrela en el navegador donde la víctima tiene la sesión iniciada.
+hints:
+  - en: "The app keeps its token in local storage, which other sites can't read or send. Look closely at the login response headers: is that the only thing the browser stores?"
+    es: "La aplicación guarda su token en el almacenamiento local, que otros sitios no pueden leer ni enviar. Mira bien las cabeceras de la respuesta del inicio de sesión: ¿es lo único que guarda el navegador?"
+  - en: "Browsers attach cookies by themselves. Only a few requests get this one: check its path, then find out which action works without the Authorization header."
+    es: "Los navegadores adjuntan las cookies por su cuenta. Esta solo viaja en algunas peticiones: mira su ruta y averigua qué acción funciona sin la cabecera Authorization."
+  - en: "The cookie's SameSite setting stops other sites, but a site is not the same as an origin: the port doesn't count. An HTML form that submits itself, served from the same host name on another port, is enough."
+    es: "El atributo SameSite de la cookie frena a otros sitios, pero un sitio no es lo mismo que un origen: el puerto no cuenta. Basta un formulario HTML que se envíe solo, servido desde el mismo nombre de host en otro puerto."
+spoiler: docs/spoilers/csrf-accept-offer.md

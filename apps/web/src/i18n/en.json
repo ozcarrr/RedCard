@@ -584,6 +584,26 @@
     "you": "You",
     "empty": "No scored predictions yet."
   },
+  "corrections": {
+    "open": "Wrong score?",
+    "close": "Close score correction",
+    "intro": "Results come from an automatic feed. If one is wrong, propose the right score: it is applied once {{count}} managers confirm it, and everyone's points are worked out again.",
+    "proposed": "{{name}} proposes {{home}} – {{away}}.",
+    "progress": "{{count}} of {{needed}} confirmations",
+    "confirm": "Confirm",
+    "confirmed": "You confirmed this.",
+    "withdraw": "Withdraw",
+    "propose": "Propose score",
+    "homeGoals": "Home goals",
+    "awayGoals": "Away goals",
+    "invalid": "Enter whole numbers from 0 to {{max}}.",
+    "applied": "Correction applied. The table has been updated.",
+    "errors": {
+      "SCORE_UNCHANGED": "That is already the recorded score.",
+      "CORRECTION_ALREADY_OPEN": "This match already has an open correction.",
+      "CORRECTION_NOT_OPEN": "This correction is no longer open."
+    }
+  },
   "notFound": {
     "title": "404 — Off the pitch",
     "body": "This page doesn't exist. Maybe it was sent off.",

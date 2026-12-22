@@ -157,7 +157,7 @@ describe('POST /api/offers — validation', () => {
   it('rejects bad amounts, player ids and messages', async () => {
     const [seller, buyer] = await Promise.all([registerManager(app), registerManager(app)]);
     const pid = await give(seller);
-    const amounts: unknown[] = [0, -1, -5_000_000, 1.5, 0.1, '100', '1e6', 1e11, MAX_OFFER_AMOUNT + 1, 2 ** 53, null, true, [], {}];
+    const amounts: unknown[] = [1.5, -0.5, 0.1, '100', '1e6', 1e11, MAX_OFFER_AMOUNT + 1, 2 ** 53, null, true, [], {}];
     for (const amount of amounts) {
       const res = await offer(buyer, { player_id: pid, amount });
       expect(res.status, JSON.stringify(amount)).toBe(400);
@@ -180,7 +180,7 @@ describe('POST /api/offers — validation', () => {
     expect(broke.status).toBe(400);
     expect(broke.body.error.code).toBe('INSUFFICIENT_BUDGET');
 
-    // Edges that are fine: €1, exactly the whole budget, a 280-character message.
+    // Edges that are fine: exactly the whole budget, a 280-character message.
     const ok = await offer(buyer, { player_id: pid, amount: START_BUDGET, message: 'y'.repeat(280) });
     expect(ok.status).toBe(201);
     expect(ok.body.message).toHaveLength(280);
@@ -544,31 +544,40 @@ describe('concurrency', () => {
     }
   });
 
-  it('concurrent accepts never overdraw the same buyer', async () => {
+  // Whether the buyer can be overdrawn is the `race-bid-budget` challenge (test/exploits); this
+  // checks what must hold either way.
+  it('concurrent accepts for the same buyer create no money and sell each player once', async () => {
     const buyer = await registerManager(app);
     const sellers = await Promise.all(Array.from({ length: 4 }, () => registerManager(app)));
     const offers: number[] = [];
     for (const s of sellers) {
-      const pid = await give(s);
-      const res = await offer(buyer, { player_id: pid, amount: 70_000_000 });
+      const res = await offer(buyer, { player_id: await give(s), amount: 70_000_000 });
       expect(res.status).toBe(201);
       offers.push(res.body.id);
     }
 
     const results = await Promise.all(sellers.map((s, i) => act(s, offers[i]!, 'accept')));
-    const statuses = results.map((r) => r.status).sort();
-    expect(statuses).toEqual([200, 409, 409, 409]);
-    for (const r of results.filter((x) => x.status === 409)) expect(r.body.error.code).toBe('OFFER_UNAVAILABLE');
-    const reasons = await db().query(
-      `SELECT status, decline_reason FROM transfer_offers WHERE id = ANY($1::int[]) AND status <> 'accepted'`,
-      [offers],
-    );
-    expect(reasons.rows).toEqual(Array(3).fill({ status: 'expired', decline_reason: 'INSUFFICIENT_BUDGET' }));
-    expect(await budgetOf(buyer.manager.id)).toBe(START_BUDGET - 70_000_000);
-    expect(await squadPlayerIds(buyer.manager.id)).toHaveLength(1);
+    const accepted = results.filter((r) => r.status === 200).length;
+    expect(accepted).toBeGreaterThanOrEqual(1);
+    for (const r of results.filter((x) => x.status !== 200)) {
+      expect(r.status).toBe(409);
+      expect(r.body.error.code).toBe('OFFER_UNAVAILABLE');
+    }
+    expect(await budgetOf(buyer.manager.id)).toBe(START_BUDGET - accepted * 70_000_000);
+    expect(await squadPlayerIds(buyer.manager.id)).toHaveLength(accepted);
     const credited = await Promise.all(sellers.map((s) => budgetOf(s.manager.id)));
-    expect(credited.filter((v) => v === START_BUDGET + 70_000_000)).toHaveLength(1);
-    expect(credited.filter((v) => v === START_BUDGET)).toHaveLength(3);
+    expect(credited.filter((v) => v === START_BUDGET + 70_000_000)).toHaveLength(accepted);
+    expect(credited.filter((v) => v === START_BUDGET)).toHaveLength(4 - accepted);
+  });
+
+  it('concurrent accepts of the same offer: it is accepted once', async () => {
+    const [seller, buyer] = await Promise.all([registerManager(app), registerManager(app)]);
+    const made = await offer(buyer, { player_id: await give(seller), amount: 70_000_000 });
+    const results = await Promise.all([1, 2, 3].map(() => act(seller, made.body.id, 'accept')));
+    expect(results.map((r) => r.status).sort()).toEqual([200, 409, 409]);
+    expect(await offerStatus(made.body.id)).toBe('accepted');
+    expect(await budgetOf(buyer.manager.id)).toBe(START_BUDGET - 70_000_000);
+    expect(await budgetOf(seller.manager.id)).toBe(START_BUDGET + 70_000_000);
   });
 
   it('an accept racing a market purchase of the same listed player does not deadlock or double-sell', async () => {

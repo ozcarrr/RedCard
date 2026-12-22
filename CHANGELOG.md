@@ -3,6 +3,16 @@
 All notable changes to RedCard! are listed here. Challenge solutions live in `docs/spoilers/` and are never described here.
 
 ## [Unreleased]
+- Challenge `race-bid-budget` (4★): Deadline-day double deal.
+- Challenge `fixtures-lock-bypass` (4★): Late run in behind.
+- Challenge `leaderboard-tampering` (4★): Fixing the table.
+- Challenge `csrf-accept-offer` (3★): Signed without reading.
+- Challenge `negative-bid` (2★): Paid to take him.
+- Challenge `open-redirect-share-link` (2★): Long ball over the top.
+- Login and registration also set a session cookie, used only when accepting a transfer offer; new `POST /api/auth/logout` clears it.
+- Score corrections: managers can propose a corrected result for a finished match; it applies after three confirmations and its predictions are scored again.
+- Predictions carry an optional `submitted_at`, so one made in time still counts when it arrives late.
+- Share links accept any page of the app, not just a fixed list.
 - Season clock: the seed season runs in real time from the moment of install, and past fixtures are settled with deterministic scores.
 - Match predictions with a server-side kickoff lock; other managers' predictions are visible after kickoff. Scoring: 3 points for the exact score, 1 for the right outcome.
 - Leaderboards (overall, per league, per matchday), with 2,279 seeded predictions for the seed managers.

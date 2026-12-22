@@ -26,7 +26,9 @@
 import { Router, type Request } from 'express';
 import type pg from 'pg';
 import type { AppContext } from '../context.ts';
-import { currentUser, requireAuth } from '../auth/middleware.ts';
+import { authenticatedByCookie, currentUser, requireAuth, requireAuthOrSessionCookie } from '../auth/middleware.ts';
+import { isForeignOrigin } from '../auth/session-cookie.ts';
+import { solve } from '../challenges/engine.ts';
 import { HttpError, badRequest, conflict, forbidden, notFound } from '../http/errors.ts';
 import { body, idParam, pagination, queryString, stringField, toPositiveInt } from '../http/params.ts';
 import type { Queryable } from '../db/pool.ts';
@@ -177,8 +179,10 @@ async function inTransaction<T>(pool: pg.Pool, fn: (client: pg.PoolClient) => Pr
 }
 
 function parseAmount(v: unknown): number {
-  if (typeof v !== 'number' || !Number.isSafeInteger(v) || v <= 0 || v > MAX_OFFER_AMOUNT) {
-    throw badRequest(`"amount" must be a whole number of euros between 1 and ${MAX_OFFER_AMOUNT}`, 'VALIDATION_ERROR');
+  // VULN(negative-bid): only the type and the maximum are checked. The minimum of €1
+  // exists in the web form alone (CWE-20 / A06:2025), so an offer can be negative.
+  if (typeof v !== 'number' || !Number.isSafeInteger(v) || v > MAX_OFFER_AMOUNT) {
+    throw badRequest(`"amount" must be a whole number of euros, at most ${MAX_OFFER_AMOUNT}`, 'VALIDATION_ERROR');
   }
   return v;
 }
@@ -186,8 +190,148 @@ function parseAmount(v: unknown): number {
 const insufficientBudget = () =>
   new HttpError(400, 'INSUFFICIENT_BUDGET', 'The buyer’s budget does not cover this offer');
 
+/** Records a solve; a failure is logged and never surfaced (the transfer is already committed). */
+async function recordSolve(db: Queryable, id: string, context: Record<string, unknown>): Promise<void> {
+  try {
+    await solve(id, context, db);
+  } catch (err) {
+    console.error(`[offers] could not record ${id} solve:`, (err as Error).message);
+  }
+}
+
 export function offersRouter(ctx: AppContext): Router {
   const router = Router();
+
+  // Accept an offer you received: the player and the money change hands in one transaction.
+  // VULN(csrf-accept-offer): this route also takes the session cookie, which the browser
+  // attaches by itself, and asks for no CSRF token and checks no Origin (CWE-352 / A01:2025).
+  // It needs no body either, so a plain HTML form on another origin can submit it.
+  router.post('/:id/accept', requireAuthOrSessionCookie, async (req, res) => {
+    const user = currentUser(req);
+    const offer = await offerForParty(ctx.db, idParam(req), user.id);
+    if (offer.to_manager_id !== user.id) throw forbidden('Only the player’s owner can accept this offer');
+    const sellerId = offer.to_manager_id;
+    const buyerId = offer.from_manager_id;
+    const playerId = offer.player_id;
+
+    // `moot` = the offer can never succeed any more; it is expired and committed, then reported.
+    // Buyer-side causes are reported to the seller as one generic error (see the top of the file).
+    const unavailable = async (client: pg.PoolClient, reason: DeclineReason) => {
+      await client.query(
+        `UPDATE transfer_offers SET status = 'expired', decided_at = now(), decline_reason = $2 WHERE id = $1`,
+        [offer.id, reason],
+      );
+      return { moot: conflict('This offer can no longer be completed. It has expired.', 'OFFER_UNAVAILABLE') };
+    };
+    const outcome = await inTransaction(ctx.db, async (client) => {
+      // VULN(race-bid-budget): the budget is read here, before (and outside) the row locks
+      // below, and never re-read under them (CWE-367 / A06:2025). Accepts by different
+      // sellers can all see the same balance and each spend it.
+      const { rows: balance } = await client.query<{ budget: number }>('SELECT budget FROM managers WHERE id = $1', [
+        buyerId,
+      ]);
+      if (!balance[0]) throw notFound('Offer not found');
+      const buyerBudget = balance[0].budget;
+
+      await client.query(
+        `SELECT id FROM transfer_listings
+          WHERE player_id = $1 AND seller_manager_id = $2 AND status = 'open'
+          ORDER BY id FOR UPDATE`,
+        [playerId, sellerId],
+      );
+      const { rows: managers } = await client.query<{ id: number }>(
+        'SELECT id FROM managers WHERE id = ANY($1::int[]) ORDER BY id FOR UPDATE',
+        [[sellerId, buyerId]],
+      );
+      if (managers.length !== 2) throw notFound('Offer not found');
+
+      const { rows: locked } = await client.query<{ status: OfferStatus; amount: number }>(
+        'SELECT status, amount FROM transfer_offers WHERE id = $1 FOR UPDATE',
+        [offer.id],
+      );
+      if (!locked[0]) throw notFound('Offer not found');
+      if (locked[0].status !== 'pending') throw conflict('This offer is no longer pending', 'OFFER_NOT_PENDING');
+      const amount = locked[0].amount;
+
+      if (!(await inSquadOf(client, sellerId, playerId))) {
+        // Every pending offer to this seller for the player is stale now.
+        await client.query(
+          `UPDATE transfer_offers SET status = 'expired', decided_at = now()
+            WHERE player_id = $1 AND to_manager_id = $2 AND status = 'pending'`,
+          [playerId, sellerId],
+        );
+        return { moot: conflict('The player is no longer in your squad', 'PLAYER_MOVED') };
+      }
+
+      if (buyerBudget < amount) return unavailable(client, 'INSUFFICIENT_BUDGET');
+
+      let { rows: squads } = await client.query<{ id: number }>(
+        'SELECT id FROM squads WHERE manager_id = $1 FOR UPDATE',
+        [buyerId],
+      );
+      if (!squads[0]) {
+        const { rows: bm } = await client.query<{ username: string }>('SELECT username FROM managers WHERE id = $1', [
+          buyerId,
+        ]);
+        ({ rows: squads } = await client.query<{ id: number }>(
+          'INSERT INTO squads (manager_id, name) VALUES ($1, $2) RETURNING id',
+          [buyerId, `${bm[0]!.username} XI`],
+        ));
+      }
+      const buyerSquadId = squads[0]!.id;
+      const { rows: members } = await client.query<{ player_id: number }>(
+        'SELECT player_id FROM squad_players WHERE squad_id = $1',
+        [buyerSquadId],
+      );
+      if (members.some((m) => m.player_id === playerId)) return unavailable(client, 'BUYER_HAS_PLAYER');
+      if (members.length >= MAX_SQUAD_SIZE) return unavailable(client, 'BUYER_SQUAD_FULL');
+
+      const removed = await client.query(
+        `DELETE FROM squad_players sp USING squads s
+          WHERE sp.squad_id = s.id AND s.manager_id = $1 AND sp.player_id = $2`,
+        [sellerId, playerId],
+      );
+      if (!removed.rowCount) throw conflict('The player is no longer in your squad', 'PLAYER_MOVED');
+      await client.query('INSERT INTO squad_players (squad_id, player_id) VALUES ($1, $2)', [buyerSquadId, playerId]);
+
+      const debited = await client.query<{ budget: number }>(
+        'UPDATE managers SET budget = budget - $1 WHERE id = $2 RETURNING budget',
+        [amount, buyerId],
+      );
+      const credited = await client.query<{ budget: number }>(
+        'UPDATE managers SET budget = budget + $1 WHERE id = $2 RETURNING budget',
+        [amount, sellerId],
+      );
+
+      await client.query(`UPDATE transfer_offers SET status = 'accepted', decided_at = now() WHERE id = $1`, [offer.id]);
+      await client.query(
+        `UPDATE transfer_offers SET status = 'expired', decided_at = now()
+          WHERE player_id = $1 AND to_manager_id = $2 AND status = 'pending' AND id <> $3`,
+        [playerId, sellerId, offer.id],
+      );
+      await client.query(
+        `UPDATE transfer_listings SET status = 'withdrawn'
+          WHERE player_id = $1 AND seller_manager_id = $2 AND status = 'open'`,
+        [playerId, sellerId],
+      );
+      return { budget: credited.rows[0]!.budget, buyerBudget: debited.rows[0]!.budget, amount };
+    });
+
+    if ('moot' in outcome) throw outcome.moot;
+
+    // Challenge detection, after the commit: from what the deal did, not from the request alone.
+    const deal = { offer_id: offer.id, amount: outcome.amount, seller_id: sellerId, buyer_id: buyerId };
+    if (outcome.amount < 0) await recordSolve(ctx.db, 'negative-bid', deal);
+    if (outcome.amount > 0 && outcome.buyerBudget < 0) {
+      await recordSolve(ctx.db, 'race-bid-budget', { ...deal, buyer_budget: outcome.buyerBudget });
+    }
+    if (authenticatedByCookie(req) && isForeignOrigin(req, ctx.config)) {
+      await recordSolve(ctx.db, 'csrf-accept-offer', { ...deal, origin: req.get('origin') });
+    }
+    res.json({ offer: await findOffer(ctx.db, offer.id, user.id), budget: outcome.budget });
+  });
+
+  // Everything below needs the bearer token.
   router.use(requireAuth);
 
   // List your own offers: box=in (received) or out (sent), optionally by status.
@@ -341,111 +485,6 @@ export function offersRouter(ctx: AppContext): Router {
       }
     });
     res.status(201).json(await findOffer(ctx.db, id, user.id));
-  });
-
-  // Accept an offer you received: the player and the money change hands in one transaction.
-  router.post('/:id/accept', async (req, res) => {
-    const user = currentUser(req);
-    const offer = await offerForParty(ctx.db, idParam(req), user.id);
-    if (offer.to_manager_id !== user.id) throw forbidden('Only the player’s owner can accept this offer');
-    const sellerId = offer.to_manager_id;
-    const buyerId = offer.from_manager_id;
-    const playerId = offer.player_id;
-
-    // `moot` = the offer can never succeed any more; it is expired and committed, then reported.
-    // Buyer-side causes are reported to the seller as one generic error (see the top of the file).
-    const unavailable = async (client: pg.PoolClient, reason: DeclineReason) => {
-      await client.query(
-        `UPDATE transfer_offers SET status = 'expired', decided_at = now(), decline_reason = $2 WHERE id = $1`,
-        [offer.id, reason],
-      );
-      return { moot: conflict('This offer can no longer be completed. It has expired.', 'OFFER_UNAVAILABLE') };
-    };
-    const outcome = await inTransaction(ctx.db, async (client) => {
-      await client.query(
-        `SELECT id FROM transfer_listings
-          WHERE player_id = $1 AND seller_manager_id = $2 AND status = 'open'
-          ORDER BY id FOR UPDATE`,
-        [playerId, sellerId],
-      );
-      const { rows: managers } = await client.query<{ id: number; budget: number }>(
-        'SELECT id, budget FROM managers WHERE id = ANY($1::int[]) ORDER BY id FOR UPDATE',
-        [[sellerId, buyerId]],
-      );
-      const buyer = managers.find((m) => m.id === buyerId);
-      if (!buyer || !managers.some((m) => m.id === sellerId)) throw notFound('Offer not found');
-
-      const { rows: locked } = await client.query<{ status: OfferStatus; amount: number }>(
-        'SELECT status, amount FROM transfer_offers WHERE id = $1 FOR UPDATE',
-        [offer.id],
-      );
-      if (!locked[0]) throw notFound('Offer not found');
-      if (locked[0].status !== 'pending') throw conflict('This offer is no longer pending', 'OFFER_NOT_PENDING');
-      const amount = locked[0].amount;
-
-      if (!(await inSquadOf(client, sellerId, playerId))) {
-        // Every pending offer to this seller for the player is stale now.
-        await client.query(
-          `UPDATE transfer_offers SET status = 'expired', decided_at = now()
-            WHERE player_id = $1 AND to_manager_id = $2 AND status = 'pending'`,
-          [playerId, sellerId],
-        );
-        return { moot: conflict('The player is no longer in your squad', 'PLAYER_MOVED') };
-      }
-
-      if (buyer.budget < amount) return unavailable(client, 'INSUFFICIENT_BUDGET');
-
-      let { rows: squads } = await client.query<{ id: number }>(
-        'SELECT id FROM squads WHERE manager_id = $1 FOR UPDATE',
-        [buyerId],
-      );
-      if (!squads[0]) {
-        const { rows: bm } = await client.query<{ username: string }>('SELECT username FROM managers WHERE id = $1', [
-          buyerId,
-        ]);
-        ({ rows: squads } = await client.query<{ id: number }>(
-          'INSERT INTO squads (manager_id, name) VALUES ($1, $2) RETURNING id',
-          [buyerId, `${bm[0]!.username} XI`],
-        ));
-      }
-      const buyerSquadId = squads[0]!.id;
-      const { rows: members } = await client.query<{ player_id: number }>(
-        'SELECT player_id FROM squad_players WHERE squad_id = $1',
-        [buyerSquadId],
-      );
-      if (members.some((m) => m.player_id === playerId)) return unavailable(client, 'BUYER_HAS_PLAYER');
-      if (members.length >= MAX_SQUAD_SIZE) return unavailable(client, 'BUYER_SQUAD_FULL');
-
-      const removed = await client.query(
-        `DELETE FROM squad_players sp USING squads s
-          WHERE sp.squad_id = s.id AND s.manager_id = $1 AND sp.player_id = $2`,
-        [sellerId, playerId],
-      );
-      if (!removed.rowCount) throw conflict('The player is no longer in your squad', 'PLAYER_MOVED');
-      await client.query('INSERT INTO squad_players (squad_id, player_id) VALUES ($1, $2)', [buyerSquadId, playerId]);
-
-      await client.query('UPDATE managers SET budget = budget - $1 WHERE id = $2', [amount, buyerId]);
-      const credited = await client.query<{ budget: number }>(
-        'UPDATE managers SET budget = budget + $1 WHERE id = $2 RETURNING budget',
-        [amount, sellerId],
-      );
-
-      await client.query(`UPDATE transfer_offers SET status = 'accepted', decided_at = now() WHERE id = $1`, [offer.id]);
-      await client.query(
-        `UPDATE transfer_offers SET status = 'expired', decided_at = now()
-          WHERE player_id = $1 AND to_manager_id = $2 AND status = 'pending' AND id <> $3`,
-        [playerId, sellerId, offer.id],
-      );
-      await client.query(
-        `UPDATE transfer_listings SET status = 'withdrawn'
-          WHERE player_id = $1 AND seller_manager_id = $2 AND status = 'open'`,
-        [playerId, sellerId],
-      );
-      return { budget: credited.rows[0]!.budget };
-    });
-
-    if ('moot' in outcome) throw outcome.moot;
-    res.json({ offer: await findOffer(ctx.db, offer.id, user.id), budget: outcome.budget });
   });
 
   /** Moves a pending offer to `status` if the caller is the given party. */

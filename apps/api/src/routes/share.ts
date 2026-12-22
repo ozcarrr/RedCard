@@ -1,9 +1,10 @@
 // Share links (v0.3): POST /api/share, GET /api/share/mine, and the GET /s/:code
 // redirect (mounted in app.ts, outside /api, before the SPA fallback).
 import { randomInt } from 'node:crypto';
-import { Router, type RequestHandler } from 'express';
+import { Router, type Request, type RequestHandler } from 'express';
 import type { AppContext } from '../context.ts';
 import { currentUser, requireAuth } from '../auth/middleware.ts';
+import { solve } from '../challenges/engine.ts';
 import { badRequest, HttpError } from '../http/errors.ts';
 import { body, pagination } from '../http/params.ts';
 import { normalizeSharePath } from '../lib/share-path.ts';
@@ -45,7 +46,7 @@ export function shareRouter(ctx: AppContext): Router {
     const user = currentUser(req);
     const path = normalizeSharePath(body(req).path);
     if (path === null) {
-      throw badRequest('"path" must be a link to a player, club, squads, fixtures, leaderboard or predictions page', 'INVALID_SHARE_PATH');
+      throw badRequest('"path" must be the path of a page in this app', 'INVALID_SHARE_PATH');
     }
 
     const client = await ctx.db.connect();
@@ -122,8 +123,25 @@ export function shareRouter(ctx: AppContext): Router {
 }
 
 /**
- * GET /s/:code. Always a 302 to a relative in-app path: the stored target if it
- * still passes the allow-list, `/?share=missing` otherwise.
+ * Detection for `open-redirect-share-link`: resolves the redirect target the way
+ * a browser does and marks the challenge solved when it lands on another origin.
+ * Never throws: scoreboard bookkeeping must not break the redirect.
+ */
+async function detectOffSiteRedirect(ctx: AppContext, req: Request, code: string, target: string): Promise<void> {
+  try {
+    const here = new URL(`${req.protocol}://${req.get('host')}${req.originalUrl}`);
+    if (!URL.canParse(target, here)) return; // the browser can't follow it either
+    const destination = new URL(target, here);
+    if (destination.origin === here.origin) return;
+    await solve('open-redirect-share-link', { code, target, destination: destination.href }, ctx.db);
+  } catch (err) {
+    console.error('[share] could not record open-redirect-share-link solve:', (err as Error).message);
+  }
+}
+
+/**
+ * GET /s/:code. A 302 to the stored target if normalizeSharePath still accepts
+ * it, to `/?share=missing` otherwise.
  */
 export function shareRedirect(ctx: AppContext): RequestHandler {
   return async (req, res) => {
@@ -137,10 +155,12 @@ export function shareRedirect(ctx: AppContext): RequestHandler {
         'SELECT target_path FROM share_links WHERE code = $1',
         [code],
       );
-      // Defence in depth: re-check the stored path; a row changed behind our back is not followed.
+      // Re-check the stored path, in case the row was changed behind our back.
+      // VULN(open-redirect-share-link): same incomplete check as on create, so `/\host` is followed off-site.
       target = rows[0] ? normalizeSharePath(rows[0].target_path) : null;
       if (target !== null && req.method === 'GET') {
         await ctx.db.query('UPDATE share_links SET hits = hits + 1 WHERE code = $1', [code]);
+        await detectOffSiteRedirect(ctx, req, code, target);
       }
     }
     res.redirect(302, target ?? SHARE_MISSING_PATH);

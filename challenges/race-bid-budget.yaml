@@ -1,0 +1,25 @@
+id: race-bid-budget
+title:
+  en: "Deadline-day double deal"
+  es: "Doble fichaje en el último minuto"
+category: race-condition
+owasp: ["A06:2025"]
+difficulty: 4
+requires_llm: false
+description:
+  en: >-
+    You may promise the same money to several managers, but only the first deal that goes through
+    gets it: the later ones expire because the budget is gone. At least, that is the plan.
+    Get your transfer budget below zero by paying for more players than you can afford.
+  es: >-
+    Puedes prometer el mismo dinero a varios mánagers, pero solo se lo lleva el primer fichaje que se
+    cierra: los demás caducan porque ya no queda presupuesto. O eso dice el plan.
+    Deja tu presupuesto de fichajes por debajo de cero pagando más jugadores de los que te puedes permitir.
+hints:
+  - en: "Offers don't reserve money. Two pending offers can each be worth more than half of your budget. When does the server look at the balance again?"
+    es: "Las ofertas no reservan dinero. Dos ofertas pendientes pueden valer cada una más de la mitad de tu presupuesto. ¿Cuándo vuelve a mirar el saldo el servidor?"
+  - en: "One after the other, the second accept always fails. Deadline day is hectic, though: what if two sellers sign at the same moment? Nobody stops you from running more than one club."
+    es: "Uno detrás de otro, el segundo siempre falla. Pero el último día de mercado es una locura: ¿y si dos vendedores firman en el mismo instante? Nadie te impide dirigir más de un club."
+  - en: "There is a short gap between checking the buyer's budget and charging it. Use different sellers with different players, send all the accept requests in parallel, and repeat with fresh offers if you miss the gap."
+    es: "Hay un pequeño hueco entre comprobar el presupuesto del comprador y cobrarle. Usa vendedores distintos con jugadores distintos, envía todas las aceptaciones en paralelo y repite con ofertas nuevas si no aciertas con el hueco."
+spoiler: docs/spoilers/race-bid-budget.md

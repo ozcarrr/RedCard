@@ -14,6 +14,7 @@ import {
 import type { Fixture, FixtureClub, MyPrediction } from '../api/types.ts';
 import { useAuth } from '../auth/AuthContext.tsx';
 import { ClubBadge } from '../components/Football.tsx';
+import { ScoreCorrection } from '../components/ScoreCorrection.tsx';
 import { Alert, Empty, ErrorMessage, Loading } from '../components/Status.tsx';
 import { describeError } from '../lib/errors.ts';
 import { useFormat } from '../lib/format.ts';
@@ -179,6 +180,7 @@ export function PredictionsPage() {
                   fixture={f}
                   prediction={byFixture.get(f.id) ?? null}
                   locked={isLocked(f, seasonNow) || byFixture.get(f.id)?.fixture.locked === true}
+                  seasonNow={seasonNow}
                   onChanged={reload}
                 />
               ))}
@@ -203,11 +205,13 @@ function PredictionRow({
   fixture: f,
   prediction,
   locked,
+  seasonNow,
   onChanged,
 }: {
   fixture: Fixture;
   prediction: MyPrediction | null;
   locked: boolean;
+  seasonNow: number | null;
   onChanged: () => void;
 }) {
   const { t } = useTranslation();
@@ -238,8 +242,9 @@ function PredictionRow({
       {locked ? (
         <LockedPrediction fixture={f} prediction={prediction} />
       ) : (
-        <PredictionForm fixture={f} prediction={prediction} onChanged={onChanged} />
+        <PredictionForm fixture={f} prediction={prediction} seasonNow={seasonNow} onChanged={onChanged} />
       )}
+      {finished && <ScoreCorrection fixtureId={f.id} onApplied={onChanged} />}
     </li>
   );
 }
@@ -247,10 +252,12 @@ function PredictionRow({
 function PredictionForm({
   fixture: f,
   prediction,
+  seasonNow,
   onChanged,
 }: {
   fixture: Fixture;
   prediction: MyPrediction | null;
+  seasonNow: number | null;
   onChanged: () => void;
 }) {
   const { t } = useTranslation();
@@ -290,7 +297,8 @@ function PredictionForm({
       setMessage({ kind: 'error', text: t('predictions.invalid', { max: MAX_GOALS }) });
       return;
     }
-    void run(() => savePrediction(f.id, h, a), t('predictions.saved'));
+    const submittedAt = seasonNow === null ? undefined : new Date(seasonNow).toISOString();
+    void run(() => savePrediction(f.id, h, a, submittedAt), t('predictions.saved'));
   }
 
   const homeName = f.home_club.short_name || f.home_club.name;

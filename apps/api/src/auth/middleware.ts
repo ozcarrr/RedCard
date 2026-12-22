@@ -9,6 +9,7 @@ import { solve } from '../challenges/engine.ts';
 import type { AuthUser } from './types.ts';
 import { verifyToken } from './jwt.ts';
 import { tokenOrigin } from './registry.ts';
+import { sessionCookie } from './session-cookie.ts';
 
 function bearerToken(req: Request): string | undefined {
   const header = req.get('authorization');
@@ -20,7 +21,11 @@ function bearerToken(req: Request): string | undefined {
 /** Decodes the bearer token if present and valid; null otherwise (including stale tokens). */
 export async function userFromRequest(req: Request): Promise<AuthUser | null> {
   const token = bearerToken(req);
-  if (!token) return null;
+  return token ? userFromToken(req, token) : null;
+}
+
+/** The manager a session token names, or null if it is invalid, expired or stale. */
+async function userFromToken(req: Request, token: string): Promise<AuthUser | null> {
   const cfg = req.app.locals.config as Config;
   const db = req.app.locals.db as pg.Pool;
   const verified = verifyToken(token, cfg.jwtSecret);
@@ -55,6 +60,38 @@ export const requireAuth: RequestHandler = async (req, _res, next) => {
       return;
     }
     req.user = user;
+    next();
+  } catch (err) {
+    next(err as Error);
+  }
+};
+
+const cookieRequests = new WeakSet<Request>();
+
+/** True when requireAuthOrSessionCookie authenticated this request by its cookie. */
+export function authenticatedByCookie(req: Request): boolean {
+  return cookieRequests.has(req);
+}
+
+/**
+ * Like requireAuth, but a request with no Authorization header at all may use the
+ * session cookie instead (auth/session-cookie.ts). A bad header is still a 401: it
+ * never falls back to the cookie. Only for routes that must work without the SPA.
+ */
+export const requireAuthOrSessionCookie: RequestHandler = async (req, res, next) => {
+  const token = req.get('authorization') === undefined ? sessionCookie(req) : undefined;
+  if (!token) {
+    await requireAuth(req, res, next);
+    return;
+  }
+  try {
+    const user = await userFromToken(req, token);
+    if (!user) {
+      next(unauthorized('Your session has expired. Log in again.', 'UNAUTHORIZED'));
+      return;
+    }
+    req.user = user;
+    cookieRequests.add(req);
     next();
   } catch (err) {
     next(err as Error);

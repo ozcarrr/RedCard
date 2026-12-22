@@ -584,6 +584,26 @@
     "you": "Tú",
     "empty": "Todavía no hay pronósticos puntuados."
   },
+  "corrections": {
+    "open": "¿Marcador incorrecto?",
+    "close": "Cerrar corrección",
+    "intro": "Los resultados llegan de forma automática. Si uno está mal, propón el marcador correcto: se aplica cuando lo confirman {{count}} mánagers, y se vuelven a calcular los puntos de todos.",
+    "proposed": "{{name}} propone {{home}} – {{away}}.",
+    "progress": "{{count}} de {{needed}} confirmaciones",
+    "confirm": "Confirmar",
+    "confirmed": "Ya lo has confirmado.",
+    "withdraw": "Retirar",
+    "propose": "Proponer marcador",
+    "homeGoals": "Goles del local",
+    "awayGoals": "Goles del visitante",
+    "invalid": "Introduce números enteros de 0 a {{max}}.",
+    "applied": "Corrección aplicada. La clasificación se ha actualizado.",
+    "errors": {
+      "SCORE_UNCHANGED": "Ese ya es el marcador registrado.",
+      "CORRECTION_ALREADY_OPEN": "Este partido ya tiene una corrección abierta.",
+      "CORRECTION_NOT_OPEN": "Esta corrección ya no está abierta."
+    }
+  },
   "notFound": {
     "title": "404 — Fuera del campo",
     "body": "Esta página no existe. A lo mejor la han expulsado.",

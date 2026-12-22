@@ -1,0 +1,23 @@
+id: open-redirect-share-link
+title:
+  en: "Long ball over the top"
+  es: "Balón largo a la espalda"
+category: broken-access-control
+owasp: ["A01:2025"]
+difficulty: 2
+requires_llm: false
+description:
+  en: >-
+    Share links are meant to lead to pages of RedCard! and nowhere else, so managers click them without thinking.
+    Make a share link that sends whoever opens it to a different site.
+  es: >-
+    Los enlaces para compartir solo deberían llevar a páginas de RedCard!, así que los mánagers los abren sin pensar.
+    Crea un enlace para compartir que envíe a quien lo abra a un sitio distinto.
+hints:
+  - en: "Share a player page with the network tab open. Who decides where the short link points: the server or the page?"
+    es: "Comparte la página de un jugador con la pestaña de red abierta. ¿Quién decide adónde apunta el enlace corto: el servidor o la página?"
+  - en: "Full URLs are rejected, and so is the classic trick of a path that starts with two slashes. The server and your browser don't read every path the same way, though."
+    es: "Las URL completas se rechazan, y también el truco clásico de una ruta que empieza con dos barras. Pero el servidor y tu navegador no leen todas las rutas de la misma manera."
+  - en: "Browsers are forgiving about which way a slash leans. Any other origin counts, so a second web server on your own machine, on another port, is enough."
+    es: "Los navegadores perdonan hacia qué lado se inclina una barra. Vale cualquier otro origen, así que basta con un segundo servidor web en tu propia máquina, en otro puerto."
+spoiler: docs/spoilers/open-redirect-share-link.md

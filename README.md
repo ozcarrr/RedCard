@@ -13,7 +13,7 @@ RedCard! is a football (soccer) fantasy-manager web app with a scout chatbot, bu
 ## Features
 
 - **Fantasy squads**: build and manage your squad within a transfer budget.
-- **Transfer market**: list players and buy them from other managers *(bids and offers are planned)*.
+- **Transfer market**: list players and buy them from other managers, or make offers for players in their squads.
 - **Match predictions and leaderboards**: predict scores before kickoff, earn points at full time (3 for the exact score, 1 for the right result) and climb the overall or per-league leaderboard. A season clock replays the 2026/27 season from the day you install, so there are always upcoming matches.
 - **Player and club profiles**: real clubs, fictional players, community-edited player bios and private or public scouting notes.
 - **AI scout**: an LLM chatbot that answers questions about players and clubs by reading bios and scouting notes, plus a "Sporting Director" bot that reviews players.

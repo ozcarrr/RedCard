@@ -1,27 +1,47 @@
 // Match predictions (v0.3 "Matchday").
 //   GET    /api/season                      season clock (public)
 //   GET    /api/predictions/me?league=&matchday=
-//   PUT    /api/predictions/:fixtureId      { home_goals, away_goals }; create or update your own
+//   PUT    /api/predictions/:fixtureId      { home_goals, away_goals, submitted_at? }; create or update your own
 //   DELETE /api/predictions/:fixtureId      only before kickoff
 //   GET    /api/fixtures/:id/predictions    everyone's predictions, revealed at kickoff (public)
 //
-// The kickoff lock uses the season clock (lib/season-clock.ts) and is checked
-// inside the same SQL statement that writes, so a request can't slip past it.
+// The kickoff lock is checked inside the same SQL statement that writes. It uses
+// the season clock (lib/season-clock.ts), or for PUT the `submitted_at` the page
+// sends, so a prediction made in time still counts when a slow connection
+// delivers it after kickoff.
 import { Router } from 'express';
 import type { AppContext } from '../context.ts';
 import { currentUser, requireAuth } from '../auth/middleware.ts';
+import { solve } from '../challenges/engine.ts';
 import { badRequest, conflict, forbidden, notFound } from '../http/errors.ts';
 import { body, idParam, queryInt, queryString } from '../http/params.ts';
 import { realNow, seasonInfo, settleDueFixtures } from '../lib/season-clock.ts';
 
 export const MAX_PREDICTED_GOALS = 20;
 
-function goals(b: Record<string, unknown>, name: 'home_goals' | 'away_goals'): number {
+/** A goals field of the body: a whole number from 0 to MAX_PREDICTED_GOALS, else 400. */
+export function goals(b: Record<string, unknown>, name: 'home_goals' | 'away_goals'): number {
   const v = b[name];
   if (typeof v !== 'number' || !Number.isInteger(v) || v < 0 || v > MAX_PREDICTED_GOALS) {
     throw badRequest(`"${name}" must be a whole number from 0 to ${MAX_PREDICTED_GOALS}`, 'VALIDATION_ERROR');
   }
   return v;
+}
+
+/** Writes this long after the real kickoff can't be explained by a slow connection (detection only). */
+const LATE_WRITE_MS = 5 * 60 * 1000;
+
+const ISO_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-]\d{2}:\d{2})$/;
+
+/** Optional `submitted_at`: the season time at which the manager pressed "Predict". */
+function submittedAt(b: Record<string, unknown>): Date | null {
+  const v = b.submitted_at;
+  if (v === undefined || v === null) return null;
+  const at = typeof v === 'string' && ISO_TIMESTAMP.test(v) ? new Date(v) : null;
+  if (!at || Number.isNaN(at.getTime())) {
+    throw badRequest('"submitted_at" must be an ISO 8601 date and time', 'VALIDATION_ERROR');
+  }
+  return at;
 }
 
 const locked = () => conflict('Predictions for this fixture are closed: it has kicked off', 'PREDICTION_LOCKED');
@@ -121,8 +141,17 @@ export function predictionsRouter(ctx: AppContext): Router {
     const home = goals(b, 'home_goals');
     const away = goals(b, 'away_goals');
 
+    const submitted = submittedAt(b);
+    const now = realNow(ctx);
+    await settleDueFixtures(ctx.db, now);
+
     // The lock is part of the write: no row is inserted or updated unless the
-    // fixture is still scheduled and its kickoff is in the (season) future.
+    // prediction was made before kickoff. On a fixture that already has a result
+    // it is scored right away; FOR SHARE keeps that result from changing meanwhile.
+    // VULN(fixtures-lock-bypass): "before kickoff" is decided by the client's own
+    // `submitted_at` whenever it is sent, and it is never compared with the server's
+    // season clock. A backdated value reopens any fixture, finished ones included
+    // (CWE-807 / CWE-602, A06:2025).
     const { rows } = await ctx.db.query<{
       id: number;
       fixture_id: number;
@@ -133,20 +162,40 @@ export function predictionsRouter(ctx: AppContext): Router {
       updated_at: Date;
       inserted: boolean;
     }>(
-      `INSERT INTO predictions (manager_id, fixture_id, home_goals, away_goals)
-       SELECT $1::int, f.id, $3::int, $4::int
+      `INSERT INTO predictions (manager_id, fixture_id, home_goals, away_goals, points)
+       SELECT $1::int, f.id, $3::int, $4::int,
+              CASE WHEN f.status = 'finished'
+                   THEN prediction_points($3::int, $4::int, f.home_goals, f.away_goals) END
          FROM fixtures f
-        WHERE f.id = $2 AND f.status = 'scheduled' AND f.kickoff > season_now($5::timestamptz)
+        WHERE f.id = $2 AND f.kickoff > COALESCE($6::timestamptz, season_now($5::timestamptz))
+          FOR SHARE
        ON CONFLICT (manager_id, fixture_id) DO UPDATE
-          SET home_goals = EXCLUDED.home_goals, away_goals = EXCLUDED.away_goals, updated_at = now()
+          SET home_goals = EXCLUDED.home_goals, away_goals = EXCLUDED.away_goals,
+              points = EXCLUDED.points, updated_at = now()
        RETURNING id, fixture_id, home_goals, away_goals, points, created_at, updated_at, (xmax = 0) AS inserted`,
-      [user.id, fixtureId, home, away, realNow(ctx)],
+      [user.id, fixtureId, home, away, now, submitted],
     );
     const row = rows[0];
     if (!row) {
       const exists = await ctx.db.query('SELECT 1 FROM fixtures WHERE id = $1', [fixtureId]);
       if (!exists.rowCount) throw notFound('Fixture not found');
       throw locked();
+    }
+    if (submitted) {
+      // Detection only: the write landed well after the real kickoff (season clock).
+      const { rows: late } = await ctx.db.query<{ kickoff: Date; season_now: Date }>(
+        `SELECT kickoff, season_now($2::timestamptz) AS season_now FROM fixtures
+          WHERE id = $1 AND kickoff + $3 * interval '1 millisecond' < season_now($2::timestamptz)`,
+        [fixtureId, now, LATE_WRITE_MS],
+      );
+      if (late[0]) {
+        try {
+          await solve('fixtures-lock-bypass', { manager_id: user.id, fixture_id: fixtureId, submitted_at: submitted, ...late[0] }, ctx.db);
+        } catch (err) {
+          // Scoreboard bookkeeping must never turn a saved prediction into a 500.
+          console.error('[predictions] could not record fixtures-lock-bypass solve:', (err as Error).message);
+        }
+      }
     }
     const { inserted, ...prediction } = row;
     res.status(inserted ? 201 : 200).json(prediction);

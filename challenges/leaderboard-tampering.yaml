@@ -1,0 +1,25 @@
+id: leaderboard-tampering
+title:
+  en: "Fixing the table"
+  es: "La clasificación amañada"
+category: business-logic
+owasp: ["A06:2025"]
+difficulty: 4
+requires_llm: false
+description:
+  en: >-
+    Results sometimes come in wrong, so managers can correct them together: once three of them agree on
+    a score, the match is updated and everyone's leaderboard points are worked out again.
+    Rewrite the result of a finished match, and the table with it, without three managers agreeing.
+  es: >-
+    A veces llega un resultado equivocado, así que los mánagers pueden corregirlo entre todos: cuando tres
+    están de acuerdo en un marcador, el partido se actualiza y se recalculan los puntos de la clasificación.
+    Reescribe el resultado de un partido terminado, y con él la clasificación, sin que tres mánagers estén de acuerdo.
+hints:
+  - en: "Open a finished match on the predictions page and propose another score. What changes on the page once you have confirmed it?"
+    es: "Abre un partido terminado en la página de pronósticos y propón otro marcador. ¿Qué cambia en la página después de confirmarlo?"
+  - en: "The page remembers that you already confirmed. Does the server care? Look at the confirm request in the network tab."
+    es: "La página recuerda que ya has confirmado. ¿Le importa al servidor? Mira la petición de confirmación en la pestaña de red."
+  - en: "Three confirmations are not the same thing as three managers. Send the same request again and watch the count."
+    es: "Tres confirmaciones no son lo mismo que tres mánagers. Vuelve a enviar la misma petición y fíjate en el contador."
+spoiler: docs/spoilers/leaderboard-tampering.md

@@ -46,6 +46,13 @@ describe('POST /api/share — allowed paths', () => {
     ['/fixtures?matchday=3&league=primera-division', '/fixtures?league=primera-division&matchday=3'],
     ['/leaderboard', '/leaderboard'],
     ['/predictions', '/predictions'],
+    // Other pages of the app are kept as they are (existing or not).
+    ['/transfers', '/transfers'],
+    ['/players/', '/players'],
+    ['/players?position=GK&page=2', '/players?position=GK&page=2'],
+    ['/score-board', '/score-board'],
+    ['/players/1/edit', '/players/1/edit'],
+    ['/no-such-page', '/no-such-page'],
   ];
 
   it.each(ALLOWED)('accepts %s', async (input, canonical) => {
@@ -95,7 +102,6 @@ describe('POST /api/share — rejected paths', () => {
     '//evil.test',
     '///evil.test',
     '//evil.test/players/1',
-    '/\\evil.test',
     '\\\\evil.test',
     '\\/evil.test',
     '/players/1\\..\\..\\x',
@@ -124,23 +130,15 @@ describe('POST /api/share — rejected paths', () => {
     '?league=x',
     '/',
     '#/players/1',
-    // Unknown routes
-    '/admin',
-    '/profile',
-    '/notes/1',
-    '/squad',
-    '/transfers',
-    '/score-board',
+    // Server endpoints, not pages
+    '/api',
     '/api/players/1',
+    '/API/players/1',
+    '/api\\players\\1',
     '/s/Ab3dE9xQ',
-    '/PLAYERS/1',
-    '/players',
-    '/players/',
-    '/players/1/edit',
+    // Empty segments
     '/players//1',
-    '/leaderboard/1',
     '/leaderboard//',
-    '/squads/1',
     // Bad ids
     '/players/abc',
     '/players/-1',
@@ -261,12 +259,11 @@ describe('GET /s/:code', () => {
   const TAMPERED = [
     'https://evil.test',
     '//evil.test',
-    '/\\evil.test',
     '/%2F%2Fevil.test',
     '/players/1/../../x',
     'javascript:alert(1)',
     '/players/1\r\nSet-Cookie: x=1',
-    '/admin',
+    '/api/me',
     '/players/abc',
   ];
 

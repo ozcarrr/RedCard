@@ -1,4 +1,4 @@
-// POST /api/auth/register, POST /api/auth/login
+// POST /api/auth/register, POST /api/auth/login, POST /api/auth/logout
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { Router } from 'express';
@@ -6,6 +6,7 @@ import type { AppContext } from '../context.ts';
 import { hashPassword, verifyPassword } from '../auth/password.ts';
 import { signToken } from '../auth/jwt.ts';
 import { recordIssuedToken } from '../auth/registry.ts';
+import { clearSessionCookie, setSessionCookie } from '../auth/session-cookie.ts';
 import type { Queryable } from '../db/pool.ts';
 import { solve } from '../challenges/engine.ts';
 import { HttpError, badRequest, conflict } from '../http/errors.ts';
@@ -177,6 +178,7 @@ export function authRouter(ctx: AppContext): Router {
 
     const signed = signToken({ id: manager.id, username: manager.username, role: manager.role }, ctx.config.jwtSecret);
     await recordIssuedToken(ctx.db, signed, manager.id);
+    setSessionCookie(res, signed.token);
     res.status(201).json({ token: signed.token, manager: managerSelf(manager) });
   });
 
@@ -204,7 +206,14 @@ export function authRouter(ctx: AppContext): Router {
     await detectCrackedLogin(ctx.db, row);
     const signed = signToken({ id: row.id, username: row.username, role: row.role }, ctx.config.jwtSecret);
     await recordIssuedToken(ctx.db, signed, row.id);
+    setSessionCookie(res, signed.token);
     res.json({ token: signed.token, manager: managerSelf(row) });
+  });
+
+  // Clears the session cookie (HttpOnly, so the SPA can't). The SPA drops its own token itself.
+  router.post('/logout', (_req, res) => {
+    clearSessionCookie(res);
+    res.status(204).end();
   });
 
   return router;

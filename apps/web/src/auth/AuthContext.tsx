@@ -28,6 +28,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     setToken(null);
+    // Best effort: the local session ends even if the server can't be reached.
+    api.logout().catch(() => {});
     setUserState(null);
   }, []);
 

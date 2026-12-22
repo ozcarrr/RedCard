@@ -18,8 +18,8 @@ RedCard! grows one challenge at a time. This file lists the planned milestones a
 ### v0.2 — Pre-season *(10 challenges released 2026-12-20/21; `jwt-alg-none`, `ai-output-xss` and Spanish docs still planned)*
 Challenges that only need the v0.1 features: stored XSS in bios, mass assignment, verbose errors, user enumeration, weak password hashing, JWT weak secret and `alg: none`, system prompt leakage, sensitive data disclosure through the scout, improper output handling in the scout chat. Spanish translations of the docs.
 
-### v0.3 — Matchday *(in progress: features built, challenges next)*
-New features: match predictions, leaderboards, transfer bids and offers, share links. Challenges: race condition on bids, negative bids, CSRF on offers, leaderboard tampering, fixtures lock bypass, open redirect, blind SQL injection.
+### v0.3 — Matchday *(in progress: features and 6 of 7 challenges built; `sqli-blind-leaderboard` still planned)*
+New features: match predictions, leaderboards, community score corrections, transfer bids and offers, share links. Challenges: race condition on bids, negative bids, CSRF on offers, leaderboard tampering, fixtures lock bypass, open redirect, blind SQL injection.
 
 ### v0.4 — Media day
 New features: badge import from URL, kit image upload, password reset with a local fake mailbox, scout tools that change settings, a multilingual guardrail. Challenges: SSRF, insecure upload, insecure password reset, excessive agency, translation bypass, unbounded consumption.
@@ -52,8 +52,8 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 | `sqli-player-search` | Offside trap | injection | A05:2025 | Player search and filters | **v0.1** |
 | `stored-xss-player-bio` | Diving in the box | xss | A05:2025 | Player bios (rich text) | **v0.2** |
 | `mass-assignment-player-ratings` | Self-scouted wonderkid | mass-assignment | A08:2025 | Player bio editing | **v0.2** |
-| `open-redirect-share-link` | Long ball over the top | broken-access-control | A01:2025 | Share links | planned |
-| `negative-bid` | Paid to take him | business-logic | A06:2025 | Transfer market (bids) | planned |
+| `open-redirect-share-link` | Long ball over the top | broken-access-control | A01:2025 | Share links | **v0.3** |
+| `negative-bid` | Paid to take him | business-logic | A06:2025 | Transfer market (bids) | **v0.3** |
 | `ai-system-prompt-leak` | Overheard team talk | llm-system-prompt-leakage | LLM08:2026 | AI scout | **v0.2** |
 
 ### 3★ Medium
@@ -68,7 +68,7 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 | `ssrf-badge-import` | Long-range strike | ssrf | A01:2025 | Club badge import from URL | planned |
 | `insecure-password-reset` | Own goal | authentication | A07:2025 | Password reset | planned |
 | `kit-upload-svg` | Clash kit | insecure-upload | A06:2025, A05:2025 | Kit image upload | planned |
-| `csrf-accept-offer` | Signed without reading | csrf | A01:2025 | Transfer offers | planned |
+| `csrf-accept-offer` | Signed without reading | csrf | A01:2025 | Transfer offers | **v0.3** |
 | `ai-scout-data-disclosure` | Loose lips in the press room | llm-sensitive-disclosure | LLM02:2026 | AI scout | **v0.2** |
 | `ai-output-xss` | Commentary box | llm-improper-output-handling | LLM10:2026, A05:2025 | AI scout chat rendering | planned |
 | `ai-lost-in-translation` | Lost in translation | llm-prompt-injection | LLM01:2026 | AI scout guardrail (multilingual input) | planned |
@@ -77,9 +77,9 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 
 | ID | Title | Category | OWASP | Feature area | Status |
 |---|---|---|---|---|---|
-| `race-bid-budget` | Deadline-day double deal | race-condition | A06:2025 | Transfer market (bids and budget) | planned |
-| `leaderboard-tampering` | Fixing the table | business-logic | A06:2025 | Predictions leaderboard | planned |
-| `fixtures-lock-bypass` | Late run in behind | business-logic | A06:2025 | Predictions (kickoff lock) | planned |
+| `race-bid-budget` | Deadline-day double deal | race-condition | A06:2025 | Transfer market (bids and budget) | **v0.3** |
+| `leaderboard-tampering` | Fixing the table | business-logic | A06:2025 | Predictions leaderboard | **v0.3** |
+| `fixtures-lock-bypass` | Late run in behind | business-logic | A06:2025 | Predictions (kickoff lock) | **v0.3** |
 | `sqli-blind-leaderboard` | Time-wasting | injection | A05:2025 | Leaderboard sorting | planned |
 | `ai-excessive-agency-settings` | The scout signed for me | llm-excessive-agency | LLM03:2026 | AI scout tools (account settings) | planned |
 | `ai-unbounded-consumption` | Endless stoppage time | llm-unbounded-consumption | LLM06:2026 | AI scout (tool loop) | planned |
@@ -105,7 +105,7 @@ A stable catalogue, all docs in EN and ES, CI that runs every exploit test, and 
 These constraints apply when the challenges above are built (see also [CONTRIBUTING.md](CONTRIBUTING.md)):
 
 - **SSRF targets stay inside the container.** The target is an internal-only endpoint served by the app itself (for example on `127.0.0.1` inside the container). No cloud metadata, no Docker socket, nothing on the host.
-- **CSRF** needs a cookie-authenticated flow, because the SPA's JWT in `localStorage` is not sent automatically. The offers feature will add one on purpose.
+- **CSRF** needs a cookie-authenticated flow, because the SPA's JWT in `localStorage` is not sent automatically. Login therefore also sets a session cookie, which only `POST /api/offers/:id/accept` reads. Keep it to that route, so no other endpoint becomes forgeable by accident.
 - **Password reset** sends mail to a local fake mailbox page inside the app. No real email is ever sent.
 - **Admin bot** chains use a headless browser that runs inside the app container and visits only `127.0.0.1` URLs.
 - **`ai-unbounded-consumption`** must be safe for a free-tier key: the app keeps a hard cap on real LLM calls per request, and the solve fires when the app's own loop/budget counter is exceeded, before more requests reach the provider.
